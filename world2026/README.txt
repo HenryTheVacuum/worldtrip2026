@@ -20,4 +20,4 @@ Route rebuilt 19 Dec 2026 from booking confirmations. Everything up to
 Port Barton (13 Jan) is flown or booked; after that the dates are estimates.
 Stop status (done / now / booked / planned) updates itself from today's date.
 If you uploaded an earlier version, delete countries/_deferred/ from the server.
-Map coastlines: Natural Earth 1:50m land (public domain).
+Map coastlines and country borders: Natural Earth 1:50m (public domain).
