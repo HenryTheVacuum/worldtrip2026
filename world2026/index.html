@@ -147,28 +147,27 @@ a{color:var(--amber);text-underline-offset:3px}
 .wpnode.on .wp-lab{fill:#fff;font-weight:700;letter-spacing:.05em;
   paint-order:stroke;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;
   animation:labPop .2s cubic-bezier(.34,1.56,.64,1) forwards, labBreathe 1.15s ease-in-out .2s infinite}
-.wpnode.on .wp-flag{animation:flagPop .2s cubic-bezier(.34,1.56,.64,1) forwards, flagBreathe 1.15s ease-in-out .2s infinite}
+/* flags: no outline and no animated size; Safari draws a colour emoji with a text stroke as blank */
+.wpnode.on .wp-flag,.wpnode.off .wp-flag{stroke:none;stroke-width:0;paint-order:normal;fill:initial}
+.wpnode.on .wp-flag{font-size:17px}
 .wpnode.on .wp-num{fill:#FFC86B;paint-order:stroke;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;
   animation:numPop .2s cubic-bezier(.34,1.56,.64,1) forwards}
 @keyframes labPop{from{font-size:11px}to{font-size:16px}}
 @keyframes labBreathe{0%,100%{font-size:16px}50%{font-size:17.4px}}
-@keyframes flagPop{from{font-size:12px}to{font-size:17px}}
-@keyframes flagBreathe{0%,100%{font-size:17px}50%{font-size:18.4px}}
 @keyframes numPop{from{font-size:9.5px}to{font-size:11.5px}}
 @keyframes wpPulse{0%{r:5;opacity:.9;stroke-width:2}100%{r:17;opacity:0;stroke-width:.5}}
 .leg,.wp{transition:stroke-width .15s,opacity .15s,fill .15s}
-.wp-lab,.wp-num,.wp-flag{transition:fill .16s,letter-spacing .16s}
+.wp-lab,.wp-num{transition:fill .16s,letter-spacing .16s}
 @media (prefers-reduced-motion:reduce){
   .leg.on,.leg-arrow.on,.wpnode.on .wp-pulse{animation:none}
   .wpnode.on .wp-pulse{opacity:.8}
   .wpnode.on .wp-lab{animation:none;font-size:16px}
-  .wpnode.on .wp-flag{animation:none;font-size:17px}
   .wpnode.on .wp-num{animation:none;font-size:11.5px}
     .leg.on-out,.leg-arrow.on-out,.leg-arrow.on-in{animation:none}
   .leg-flow{animation:none;opacity:.6}
   .leg-flow.dim{animation:none;opacity:.28}
   .leg.off,.leg-arrow.off,.legtime.off .leg-time-bg,.legtime.off .leg-time,
-  .wpnode.off .wp-pulse,.wpnode.off .wp,.wpnode.off .wp-lab,.wpnode.off .wp-flag,.wpnode.off .wp-num{animation:none}
+  .wpnode.off .wp-pulse,.wpnode.off .wp,.wpnode.off .wp-lab,.wpnode.off .wp-num{animation:none}
 }
 .leg-long{stroke:var(--magenta);stroke-dasharray:6 4}
 .wp{fill:var(--ink);stroke:var(--amber);stroke-width:2;cursor:pointer}
@@ -181,7 +180,7 @@ a{color:var(--amber);text-underline-offset:3px}
 .wp-hit:hover~.wp,.wp-hit:focus-visible~.wp{fill:var(--amber)}
 .wp-home{stroke:var(--paper);fill:var(--paper)}
 .wp-lab{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--paper);text-transform:uppercase;pointer-events:all;cursor:pointer}
-.wp-flag{font-size:12px}
+.wp-flag{font-size:12px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-weight:400;letter-spacing:0;text-transform:none;stroke:none}
 .wp-num{font-family:var(--mono);font-size:9.5px;fill:var(--amber);pointer-events:all;cursor:pointer}
 .wp-date{fill:var(--paper-dim)}
 .t-day{fill:var(--amber)}
@@ -200,7 +199,6 @@ a{color:var(--amber);text-underline-offset:3px}
 .wpnode.off .wp{animation:dotOut .26s ease forwards}
 .wpnode.off .wp-lab{fill:#fff;font-weight:700;paint-order:stroke;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;
   animation:labOut .26s ease forwards}
-.wpnode.off .wp-flag{animation:flagOut .26s ease forwards}
 .wpnode.off .wp-num{paint-order:stroke;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;
   animation:numOut .26s ease forwards}
 .legtime.off .leg-time-bg{animation:pillBgOut .26s ease forwards}
@@ -210,7 +208,6 @@ a{color:var(--amber);text-underline-offset:3px}
 @keyframes ringOut{from{opacity:.55;r:11;stroke-width:1.2}to{opacity:0;r:4.6;stroke-width:1.6}}
 @keyframes dotOut{from{r:6;fill:var(--paper)}to{r:4.6;fill:var(--amber)}}
 @keyframes labOut{from{font-size:16px;fill:#fff}to{font-size:11px;fill:var(--paper)}}
-@keyframes flagOut{from{font-size:17px}to{font-size:12px}}
 @keyframes numOut{from{font-size:11.5px;fill:#FFC86B}to{font-size:9.5px;fill:var(--amber)}}
 @keyframes pillBgOut{from{fill:var(--jade);stroke:var(--jade)}to{fill:var(--ink-2);stroke:var(--rule-soft)}}
 @keyframes pillTextOut{from{font-size:11px;fill:var(--ink);font-weight:700}to{font-size:9.5px;fill:var(--jade);font-weight:500}}
