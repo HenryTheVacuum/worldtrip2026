@@ -475,7 +475,7 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
       <thead><tr><th>Item</th><th>What to do</th><th>When</th></tr></thead>
       <tbody>
         <tr><td>Entry</td><td>Free 30-day visa on arrival for Canadians — no application, no fee. Passport needs a machine-readable zone and at least one month's validity. Immigration can ask for an onward ticket, proof of funds, and a <b>prepaid confirmed booking at a registered facility</b> — have the guesthouse voucher on your phone.</td><td class="t">Nothing to file</td></tr>
-        <tr class="flag"><td>IMUGA declaration</td><td>Every traveller must submit a Traveller Declaration through the IMUGA portal <b>within 96 hours before arrival</b>. It's free and takes minutes. You need a second one before you fly out. Do not pay a third-party site for this.</td><td class="t">23–24 Dec</td></tr>
+        <tr class="flag"><td>IMUGA declaration</td><td>Compulsory and free: a Traveller Declaration at <a href="https://imuga.immigration.gov.mv/traveller" target="_blank" rel="noopener">imuga.immigration.gov.mv</a>, no more than <b>96 hours before your flight</b>. One each. The airline may ask for it at check-in. <b>You don’t need one to leave;</b> that was dropped in August 2024. Don’t pay a third-party site.</td><td class="t">7–11 Feb</td></tr>
         <tr class="flag"><td>Exit charges</td><td>USD 50 departure tax plus USD 50 airport development fee per foreign passenger in economy, since 1 Dec 2024. Collected in the ticket price — so buy the MLE→BOM flight knowing USD 100 of it isn't the fare.</td><td class="t">In the ticket</td></tr>
         <tr class="flag"><td>Green tax</td><td>USD 6 per person per night at guesthouses with 50 rooms or fewer on inhabited islands; USD 12 at resorts and larger properties. Doubled on 1 Jan 2025. Under-2s exempt. Usually charged at checkout in cash or card.</td><td class="t">≈$30 for the week</td></tr>
         <tr><td>TGST &amp; service</td><td>17% tourism GST since 1 Jul 2025, plus a legally mandated 10% service charge at tourist establishments, with TGST applied on top of the service charge. Assume any quoted rate grows by roughly 29%.</td><td class="t">On every bill</td></tr>
@@ -515,7 +515,7 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
 const DAYS_DHIGURAH=[
 {d:'Thu 24',w:'Arrive',name:'Out to South Ari',sub:'Colombo → Malé → the boat',meta:'Night 1',
  slots:[
-  {m:1,h:'07:20 · CMB → MLE',p:'SriLankan UL101, 1h40, and you gain half an hour going west. Lands around <b>08:30 Malé time</b>. Submit both IMUGA declarations before you leave Colombo.'},
+  {m:1,h:'07:20 · CMB → MLE',p:'SriLankan UL101, 1h40, and you gain half an hour going west. Lands around <b>08:30 Malé time</b>. Submit your IMUGA declaration before you leave Colombo.'},
   {m:1,h:'08:30 · Velana Terminal 1',p:'The new terminal, open since July 2025 and quoted at 75–90 minutes to the arrivals hall at busy times. Christmas week is busy. Buy a Dhiraagu or Ooredoo data eSIM in the hall.'},
   {m:1,h:'11:00 or 16:30 · Shared speedboat',p:'Two hours to Dhigurah, USD 60–70. The 11:00 is the good one <b>if</b> immigration is quick — otherwise take the 16:30 and don’t fight it. Booked through the guesthouse, weeks ahead.'},
   {h:'18:30 · The long beach',p:'Drop the bags, walk south. Dhigurah is three kilometres of sand and about 800 metres of village, and the sandbank runs off the far end. Eat whatever the guesthouse is cooking.'}
@@ -551,7 +551,7 @@ const DAYS_DHIGURAH=[
 {d:'Tue 29',w:'Depart',name:'To Mumbai',sub:'One slow morning',meta:'Fly out',
  slots:[
   {h:'07:00 · Hulhumalé beach',p:'A long artificial beach with almost no tourists on it, five minutes from your room. This is the last warm ocean of the trip until Zanzibar — use it.'},
-  {m:1,h:'11:30 · Velana Terminal 1',p:'Second IMUGA declaration done. The USD 100 in departure tax and airport development fee is already inside your ticket; nothing to pay at the counter.'},
+  {m:1,h:'11:30 · Velana Terminal 1',p:'No form to leave. The USD 100 in departure tax and airport development fee is already inside your ticket; nothing to pay at the counter.'},
   {m:1,h:'14:10 · MLE → BOM',p:'Stop 18. IndiGo 6E1132, non-stop to Mumbai Terminal 2, about 2h50 on an A321neo. Confirm it is operating on this exact date before the rest of the week is locked.'}
 ]}
 ];
@@ -559,7 +559,7 @@ const DAYS_DHIGURAH=[
 const DAYS_MAAFUSHI=[
 {d:'Thu 24',w:'Arrive',name:'Out to Maafushi',sub:'Colombo → Malé → 40 minutes',meta:'Night 1',
  slots:[
-  {m:1,h:'07:20 · CMB → MLE',p:'SriLankan UL101, 1h40, half an hour back on the clock. Lands around 08:30 Malé time. Both IMUGA declarations submitted before leaving Colombo.'},
+  {m:1,h:'07:20 · CMB → MLE',p:'SriLankan UL101, 1h40, half an hour back on the clock. Lands around 08:30 Malé time. IMUGA declaration submitted before leaving Colombo.'},
   {m:1,h:'11:00 · Shared speedboat',p:'From the Hulhule jetty beside arrivals — no need to reach Malé city at all. Thirty to forty-five minutes, USD 20–40, three operators running daily. The 15:00 public ferry from Malé is USD 1.50 but needs you across to the capital first.'},
   {h:'13:00 · Bikini beach',p:'Check in, find the marked swimming beach on the western shore, and stay there. Swimwear is confined to it — the eastern shore is the village’s.'},
   {h:'18:30 · Dinner',p:'Maafushi has actual restaurants, several with rooftops. No alcohol on the island; the floating bar is moored offshore and runs a free tender.'}
@@ -594,7 +594,7 @@ const DAYS_MAAFUSHI=[
 {d:'Tue 29',w:'Depart',name:'To Mumbai',sub:'One slow morning',meta:'Fly out',
  slots:[
   {h:'07:00 · Hulhumalé beach',p:'Long, artificial, nearly empty, five minutes from the room. Last warm ocean until Zanzibar.'},
-  {m:1,h:'11:30 · Velana Terminal 1',p:'Second IMUGA declaration filed. The USD 100 exit charge is already inside the ticket.'},
+  {m:1,h:'11:30 · Velana Terminal 1',p:'No form to leave. The USD 100 exit charge is already inside the ticket.'},
   {m:1,h:'14:10 · MLE → BOM',p:'Stop 18. IndiGo 6E1132, non-stop, about 2h50. Confirm it operates on this exact date.'}
 ]}
 ];
