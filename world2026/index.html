@@ -322,6 +322,11 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 .stag-planned{color:var(--amber);border-color:rgba(242,169,60,.4);border-style:dashed}
 .wpnode.st-now .wp{fill:var(--jade);stroke:var(--jade)}
 .wpnode.st-now .wp-pulse{opacity:.9;stroke:var(--jade);animation:wpPulse 1.6s ease-out infinite}
+/* phones: the map runs edge to edge; its legend keeps the page margin */
+@media (max-width:720px){
+  .mapwrap{margin-inline:calc(-1*var(--gut));border-inline:0}
+  .map-legend{padding-inline:var(--gut)}
+}
 </style>
 </head>
 <body>
