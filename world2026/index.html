@@ -799,10 +799,11 @@ function buildMap(){
       mx:(x1+2*qx+x2)/4, my:(y1+2*qy+y2)/4};
   };
   const arc=(a,b,bend=0.14)=>arcPts(a,b,bend).d;
-  // the ship keeps to the water: [lat, lon] waypoints between the two dots, joined with a smooth curve
+  // the ship's lanes: [lat, lon] waypoints between the dots, joined with a smooth curve. The two are kept apart
+  // in the narrow Strait of Malacca, so each clips a little coast
   const LANE={
-    cruise:[[1.02,103.45],[1.62,102.55],[2.45,101.25],[3.25,100.35],[4.6,99.75],[6.2,99.0]],
-    bali:[[6.6,97.95],[4.9,98.75],[3.45,99.65],[2.55,100.7],[1.8,102.0],[1.1,103.35],[0.85,104.1],[0.6,105.1],[-1.0,106.9],[-3.1,108.6],[-5.0,111.0],[-6.3,113.6],[-7.4,115.1]]
+    cruise:[[1.4,103.3],[2.05,102.6],[2.85,101.4],[3.75,100.55],[5.0,99.95],[6.5,99.2]],
+    bali:[[6.5,97.55],[4.6,98.2],[3.0,99.2],[2.0,100.35],[1.1,101.75],[0.35,103.0],[0.05,104.1],[-0.1,105.3],[-1.4,106.9],[-3.2,108.6],[-5.0,111.0],[-6.3,113.6],[-7.4,115.1]]
   };
   const lanePts=(a,b,way)=>{
     const P=[PXY(a),...way.map(([la,lo])=>[mx(lo),my(la,lo)]),PXY(b)], S=[];
@@ -916,7 +917,7 @@ function buildMap(){
   g=`<defs>${defs}</defs>`+g;
   g+=legHits;                    // hover targets sit above the lines, below the dots
 
-  const LABNUDGE={korea:[0, -7],malaysia:[-17, 9],vietnam:[16, -6],singapore:[2,-7],laos:[0,0],bhutan:[4,-1],algeria:[-10, -14],uae:[0, -10],tunisia:[2, -1],jordan:[0, -4]};
+  const LABNUDGE={korea:[0, -7],malaysia:[-23, 17],vietnam:[16, -6],singapore:[2,-7],laos:[0,0],bhutan:[4,-1],algeria:[-10, -14],uae:[0, -10],tunisia:[2, -1],jordan:[0, -4]};
   const off={n:[0,-12],s:[0,18],e:[10,4],w:[-10,4],ne:[8,-8],nw:[-8,-8],sw:[-8,13],se:[8,13]};
   const anch={n:'middle',s:'middle',e:'start',w:'end',ne:'start',nw:'end',sw:'end',se:'start'};
   STOPS.forEach((s,i)=>{
