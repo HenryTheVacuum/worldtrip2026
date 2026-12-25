@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>Jordan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;450;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --ink:#05161D;--ink-2:#0A2029;--ink-3:#0E2A35;
+  --rule:#194150;--rule-soft:rgba(25,65,80,.6);
+  --paper:#E2EEED;--paper-dim:#A6C2C6;--muted:#6C8F98;
+  --amber:#F2A93C;--magenta:#E7649B;--jade:#58C4A3;--red:#E05555;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --body:'Inter',system-ui,sans-serif;
+  --gut:clamp(18px,4vw,64px);--maxw:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+.section{padding-block:clamp(34px,4.4vw,58px);border-top:1px solid var(--rule-soft);position:relative}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--rule)}
+.eyebrow .n{color:var(--amber)}
+h2.head{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.6vw,66px);line-height:.92;margin:0 0 14px;text-transform:uppercase}
+.lede{max-width:66ch;color:var(--paper-dim);font-size:clamp(15px,1.5vw,17px);margin:0 0 26px}
+.lede b{color:var(--paper);font-weight:600}
+a{color:var(--amber);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.hint{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+@media (min-width:980px){.hint.wide{display:none}}
+.scroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.scroller::-webkit-scrollbar{height:6px}
+.scroller::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
+.scroller>svg{display:block;width:100%;height:auto}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(30px,5vw,58px) clamp(24px,4vw,40px);overflow:hidden}
+.gridbg{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(to right,var(--rule-soft) 1px,transparent 1px),linear-gradient(to bottom,var(--rule-soft) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(120% 90% at 50% 0%,#000 15%,transparent 78%);-webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 15%,transparent 78%)}
+.back{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:20px}
+.back:hover{color:var(--amber)}
+.strip{font-family:var(--mono);font-size:clamp(10px,1.15vw,12px);letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-block:1px solid var(--rule);padding-block:11px;margin-bottom:clamp(26px,4vw,44px)}
+.strip .k{color:var(--muted)}.strip .amb{color:var(--amber)}
+.title{font-family:var(--display);text-transform:uppercase;margin:0;line-height:.82;position:relative}
+.title .l1{display:block;font-weight:400;font-size:clamp(34px,7.4vw,96px);color:transparent;-webkit-text-stroke:1.2px var(--paper-dim)}
+.title .l2{display:block;font-weight:800;font-size:clamp(72px,17vw,232px);letter-spacing:-.015em;color:var(--paper)}
+.subline{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;margin-top:clamp(18px,3vw,30px);font-family:var(--mono);font-size:clamp(11px,1.25vw,13px);letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim)}
+.subline .sep{color:var(--rule)}
+
+/* instruments */
+.instr{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));border:1px solid var(--rule);background:var(--ink-2);margin:clamp(24px,3.4vw,38px) 0 0}
+.instr div{padding:15px 17px;border-right:1px solid var(--rule-soft)}
+.instr div:last-child{border-right:0}
+.instr dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.instr dd{margin:0;font-family:var(--display);font-weight:600;font-size:31px;line-height:1}
+.instr dd span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--paper-dim);margin-left:3px}
+.instr dd.hot{color:var(--amber)}
+.instr dd.warn{color:var(--magenta)}
+
+/* chart frames */
+.figcap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:9px;margin:0 0 8px}
+.figcap b{color:var(--amber);font-weight:500}
+.fignote{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.fignote i{display:inline-block;width:14px;height:9px;margin:0 5px 0 14px;vertical-align:middle;border-radius:1px}
+.fignote i:first-child{margin-left:0}
+.ax{stroke:var(--rule);stroke-width:1}
+.axs{stroke:var(--rule-soft);stroke-width:1}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--muted)}
+.lbl-p{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;fill:var(--paper)}
+.lbl-a{font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:var(--amber)}
+
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:0 0 6px}
+.card{border:1px solid var(--rule);background:var(--ink-2);padding:18px 20px;position:relative}
+.card.bad{border-color:var(--red)}
+.card.good{border-color:var(--jade)}
+.card h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;color:var(--paper)}
+.card .verdict{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:11px}
+.card .verdict.bad{color:var(--red)}
+.card .verdict.ok{color:var(--jade)}
+.card p{margin:0 0 10px;font-size:13.5px;color:var(--paper-dim);line-height:1.62}
+.card p:last-child{margin-bottom:0}
+.card p b{color:var(--paper);font-weight:600}
+.fix{border-left:2px solid var(--amber);padding-left:12px;margin:12px 0 0;font-size:12.8px;color:var(--paper-dim);line-height:1.6}
+.fix b{display:block;color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;font-weight:500}
+.fix strong{color:var(--paper);font-weight:600}
+
+/* shape cards */
+.shapes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.shape{border:1px solid var(--rule);background:var(--ink-2);padding:0;display:flex;flex-direction:column}
+.shape.pick{border-color:var(--amber);box-shadow:inset 0 0 0 1px rgba(242,169,60,.25)}
+.shape-hd{padding:16px 20px 14px;border-bottom:1px solid var(--rule-soft)}
+.shape-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.shape.pick .shape-tag{color:var(--amber)}
+.shape-name{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(24px,3vw,32px);line-height:.95;margin:0}
+.chainrow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--paper);padding:13px 20px;border-bottom:1px solid var(--rule-soft);background:rgba(5,22,29,.5)}
+.chainrow .a{color:var(--rule)}
+.chainrow .n{color:var(--amber);font-size:9.5px}
+.shape-body{padding:15px 20px 18px;flex:1}
+.shape-body p{margin:0 0 10px;font-size:13.3px;color:var(--paper-dim);line-height:1.6}
+.shape-body p:last-child{margin-bottom:0}
+.shape-body p b{color:var(--paper);font-weight:600}
+.shape-meta{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--rule-soft)}
+.shape-meta div{flex:1;min-width:88px;padding:11px 20px;border-right:1px solid var(--rule-soft)}
+.shape-meta div:last-child{border-right:0}
+.shape-meta dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.shape-meta dd{margin:0;font-family:var(--mono);font-size:13px;color:var(--paper)}
+.shape-meta dd.g{color:var(--jade)}
+.shape-meta dd.r{color:var(--red)}
+
+/* day accordion */
+.days{border-top:1px solid var(--rule)}
+.day{border-bottom:1px solid var(--rule)}
+.day-btn{all:unset;box-sizing:border-box;display:grid;width:100%;cursor:pointer;grid-template-columns:76px 1fr auto;gap:0 clamp(14px,2.4vw,30px);align-items:baseline;padding:clamp(13px,1.8vw,18px) 4px;transition:background .18s ease}
+.day-btn:hover{background:rgba(242,169,60,.05)}
+.day-btn:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.day-date{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.1em}
+.day-date small{display:block;color:var(--muted);font-size:9.5px;letter-spacing:.14em;margin-top:3px}
+.day-btn>span:nth-child(2){display:flex;flex-direction:column;gap:6px}
+.day-name{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,3.2vw,34px);line-height:.95;margin:0}
+.day-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.day-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--paper-dim);text-align:right;white-space:nowrap}
+.day-meta .chev{display:inline-block;margin-left:12px;color:var(--muted);transition:transform .25s ease}
+.day.open .day-meta .chev{transform:rotate(180deg)}
+@media (max-width:720px){.day-btn{grid-template-columns:64px 1fr;row-gap:8px}.day-meta{grid-column:2;text-align:left}}
+.day-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.3,.8,.3,1)}
+.day.open .day-body{grid-template-rows:1fr}
+.day-inner{overflow:hidden}
+.day-pad{padding:2px 4px clamp(22px,3vw,32px)}
+.slots{display:grid;gap:0;border-left:1px solid var(--rule)}
+.slot{padding:0 0 16px 16px;position:relative}
+.slot:last-child{padding-bottom:2px}
+.slot::before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;background:var(--amber);border-radius:50%}
+.slot.move::before{background:var(--magenta)}
+.slot h4{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 5px;font-weight:500}
+.slot.move h4{color:var(--magenta)}
+.slot p{margin:0;font-size:14px;line-height:1.62;color:var(--paper-dim);max-width:72ch}
+.slot p b{color:var(--paper);font-weight:600}
+
+/* worth doing */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.fbtn{all:unset;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border:1px solid var(--rule);color:var(--paper-dim);border-radius:2px;transition:.15s}
+.fbtn:hover{background:var(--ink-3);color:var(--paper)}
+.fbtn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.fbtn[aria-pressed="true"]{background:var(--amber);color:var(--ink);border-color:var(--amber);font-weight:600}
+.fdiv{width:1px;background:var(--rule);margin:2px 6px}
+.items{display:grid;gap:1px;background:var(--rule-soft);border:1px solid var(--rule)}
+.item{background:var(--ink-2);padding:13px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:baseline}
+.item .tier{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px 2px;border-radius:2px;white-space:nowrap;align-self:start;margin-top:2px}
+.tier.do{background:rgba(88,196,163,.14);color:var(--jade);border:1px solid rgba(88,196,163,.35)}
+.tier.opt{background:rgba(242,169,60,.12);color:var(--amber);border:1px solid rgba(242,169,60,.3)}
+.tier.skip{background:rgba(224,85,85,.1);color:var(--red);border:1px solid rgba(224,85,85,.3)}
+.item .nm{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:20px;line-height:1.05;color:var(--paper)}
+.item .why{grid-column:2;font-size:13.3px;color:var(--paper-dim);line-height:1.55;max-width:74ch}
+.item .why b{color:var(--paper);font-weight:600}
+.item .when{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-align:right;white-space:nowrap;align-self:start;margin-top:4px}
+.item .when.book{color:var(--magenta)}
+@media (max-width:640px){.item{grid-template-columns:auto 1fr}.item .when{grid-column:2;text-align:left;margin-top:2px}.item .why{grid-column:1/-1}}
+.empty{background:var(--ink-2);padding:22px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* rail calc */
+.calc{border:1px solid var(--rule);background:var(--ink-2)}
+.calc-legs{display:grid}
+.leg-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule-soft);cursor:pointer}
+.leg-row:hover{background:rgba(242,169,60,.04)}
+.leg-row input{accent-color:var(--amber);width:15px;height:15px;cursor:pointer}
+.leg-row .lname{font-family:var(--mono);font-size:12.5px;color:var(--paper-dim)}
+.leg-row input:checked+.lname{color:var(--paper)}
+.leg-row .lyen{font-family:var(--mono);font-size:12.5px;color:var(--amber);font-variant-numeric:tabular-nums;white-space:nowrap}
+.leg-row .lnote{grid-column:2/-1;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:-4px}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule-soft)}
+.calc-out div{background:var(--ink-3);padding:15px 17px}
+.calc-out dt{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.calc-out dd{margin:0;font-family:var(--display);font-weight:700;font-size:27px;line-height:1;font-variant-numeric:tabular-nums}
+.calc-out dd small{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--paper-dim);margin-left:4px;letter-spacing:.06em}
+#verdict{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
+#verdict.win{color:var(--jade)}
+#verdict.lose{color:var(--red)}
+
+/* panels / tables */
+.panel{border:1px solid var(--rule);background:var(--ink-2);padding:clamp(17px,2.4vw,24px);margin-top:22px}
+.panel h3{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 12px;font-weight:500}
+.panel p{margin:0 0 12px;font-size:13.6px;color:var(--paper-dim);line-height:1.62}
+.panel p:last-child{margin-bottom:0}
+.panel p b{color:var(--paper);font-weight:600}
+table.ref{width:100%;border-collapse:collapse;font-size:13.4px}
+table.ref th{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:500;padding:0 14px 10px 0;border-bottom:1px solid var(--rule)}
+table.ref td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule-soft);color:var(--paper-dim);vertical-align:top}
+table.ref td:first-child{font-family:var(--display);font-size:17px;font-weight:600;text-transform:uppercase;color:var(--paper);white-space:nowrap;width:1%}
+table.ref td.t{font-family:var(--mono);font-size:11px;letter-spacing:.06em;white-space:nowrap;color:var(--amber)}
+table.ref tr.flag td.t{color:var(--magenta)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.cols{display:grid;gap:16px 34px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:20px}
+.cols p{margin:0;font-size:13.6px;color:var(--paper-dim);line-height:1.6}
+.cols p b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:5px;font-weight:500}
+
+footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--muted)}
+.foot-grid{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-end}
+.foot-grid p{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
+.foot-mark{font-family:var(--display);font-size:clamp(40px,9vw,110px);font-weight:800;text-transform:uppercase;line-height:.8;color:transparent;-webkit-text-stroke:1px var(--rule);margin:30px 0 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="gridbg"></div>
+  <div class="wrap">
+    <a class="back" href="../index.html">← Westbound · the dossier</a>
+    <p class="strip">
+      <span><span class="k">In</span> MCT · Muscat</span>
+      <span><span class="k">Fly Jordan</span> <span class="amb">AMM</span></span>
+      <span><span class="k">Out</span> CAI · Cairo</span>
+      <span><span class="k">Window</span> 6–11 Mar 2027</span>
+      <span><span class="k">Clock</span> UTC+3</span>
+    </p>
+    <h1 class="title">
+      <span class="l1">Between the feasts</span>
+      <span class="l2">Jordan</span>
+    </h1>
+    <p class="subline">
+      <span>Petra by both doors</span><span class="sep">/</span><span>Ramadan, then Eid</span><span class="sep">/</span><span>Book the desert now</span>
+    </p>
+    <dl class="instr">
+      <div><dt>Dates</dt><dd>6</dd></div>
+      <div><dt>Full days</dt><dd class="hot">4</dd></div>
+      <div><dt>Nights</dt><dd>5</dd></div>
+      <div><dt>Bases</dt><dd>4</dd></div>
+      <div><dt>In the car</dt><dd>≈11<span>hrs</span></dd></div>
+      <div><dt>Eid begins</dt><dd class="warn">9–10<span>Mar</span></dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="section" id="audit">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">01</span> The time audit</p>
+    <h2 class="head">Six dates,<br>four days</h2>
+    <p class="lede">You land from Muscat on Saturday 6 March and leave for Cairo on Thursday 11 March. That is <b>five nights, four full days</b> and a scrap at either end. It is enough for Petra done properly, one night in Wadi Rum and one at the Dead Sea. It is not enough for those three plus Jerash and Amman.</p>
+
+    <div class="figcap"><span>Fig. 1 — What the stop really contains</span><span><b>6–11 Mar · day by day</b></span></div>
+    <div class="scroller"><svg id="audit-chart" viewBox="0 0 1400 160" role="img" aria-label="Timeline of 6 to 11 March: a travel day, two Ramadan days at Petra, the Eid holiday from about the 9th in Wadi Rum and at the Dead Sea, and a departure day." style="min-width:760px"></svg></div>
+    <p class="fignote"><i style="background:rgba(231,100,155,.6)"></i>In transit<i style="background:rgba(242,169,60,.35)"></i>Part day<i style="background:var(--amber)"></i>Full day, Ramadan<i style="background:var(--jade)"></i>Full day, Eid holiday</p>
+    <div class="cols">
+      <p><b>One hour back</b>Muscat is UTC+4, Jordan is UTC+3 all year. Cairo is UTC+2, so you gain another hour on the way out.</p>
+      <p><b>Long, usable days</b>Sunrise is about 06:55 and sunset about 18:35. Petra opens at 06:00, which is the point of sleeping next to it.</p>
+      <p><b>Cold nights, warm salt</b>About 17°/8° in Amman, 16°/6° at Petra, 22°/6° in Wadi Rum with clear nights near freezing, and 26°/16° down at the Dead Sea. You need a real jacket and a swimsuit in the same bag. Climate: <a href="https://weatherspark.com/" target="_blank" rel="noopener">WeatherSpark</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="flags">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">02</span> What doesn’t move</p>
+    <h2 class="head">Read these<br>before booking</h2>
+    <p class="lede">Two things shape this stop: the calendar, and the news.</p>
+
+    <div class="cards">
+      <div class="card bad">
+        <h3>Ramadan ends in the middle of it</h3>
+        <div class="verdict bad">Unavoidable — plan the order around it</div>
+        <p>Ramadan is expected to finish on <b>Monday 8 or Tuesday 9 March</b>, with Eid al-Fitr on <b>Tuesday 9 or Wednesday 10 March</b>. Jordan confirms it by moon sighting the evening before. The public holiday then runs to about 12 March, so <b>your departure day is inside it</b>.</p>
+        <p>Before Eid: local restaurants shut in daylight, eating or drinking in public by day is against the law, and most places stop selling alcohol. Hotels keep feeding guests. After Eid: everything reopens and Jordanian families head for the Dead Sea, Wadi Rum, Aqaba and Petra all at once.</p>
+        <div class="fix"><b>What to do</b><strong>See Petra first, while it is quiet</strong> (7–8 March), then be in the desert and at the Dead Sea when the holiday starts, with both <strong>booked now</strong>. Don’t rely on JETT buses from the 9th: they thin out and sell out.</div>
+      </div>
+      <div class="card bad">
+        <h3>The advisory has moved four times this year</h3>
+        <div class="verdict bad">Check again 72 hours out</div>
+        <p>Canada has Jordan at <b>“exercise a high degree of caution”</b> (updated 28 October 2026), with “avoid all travel” only near the Syrian and Iraqi borders. None of your stops is close to those. But it was raised to “avoid non-essential travel” in March and again on 20 July 2026, when missiles were intercepted over the country and Aqaba’s airport was evacuated.</p>
+        <p>Many travel policies won’t cover a place that is at “avoid non-essential travel” when you buy or when you arrive.</p>
+        <div class="fix"><b>What to do</b>Get your insurer to confirm Jordan <strong>in writing</strong>, including what happens if the level goes back up before 6 March. Keep the Muscat and Cairo flights changeable. If it closes, Muscat–Cairo flies non-stop every day.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shapes">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">03</span> The open question</p>
+    <h2 class="head">Desert, or<br>the old road</h2>
+    <p class="lede">Everyone goes to Petra. The choice is what you pair it with: a night in Wadi Rum, or Jerash and the castles of the King’s Highway.</p>
+
+    <div class="shapes">
+      <div class="shape pick">
+        <div class="shape-hd"><div class="shape-tag">Recommended</div><p class="shape-name">Petra &amp; Wadi Rum</p></div>
+        <div class="chainrow"><span class="n">AMM</span><span class="a">→</span><span>Amman <span class="n">×1</span></span><span class="a">→</span><span>Petra <span class="n">×2</span></span><span class="a">→</span><span>Wadi Rum <span class="n">×1</span></span><span class="a">→</span><span>Dead Sea <span class="n">×1</span></span><span class="a">→</span><span class="n">AMM</span></div>
+        <div class="shape-body"><p>Straight down the Desert Highway on Sunday morning, <b>a day and a half in Petra</b> before the holiday crowds, then dunes, then salt water.</p><p>Petra gets both its doors: the Siq on Sunday, and the back trail to the Monastery on Monday, which turns 850 steps up into 850 steps down.</p><p>What goes: Jerash and nearly all of Amman, which is at its quietest by day in Ramadan anyway.</p></div>
+        <dl class="shape-meta"><div><dt>Bases</dt><dd>4</dd></div><div><dt>Petra</dt><dd class="g">1½ days</dd></div><div><dt>Desert night</dt><dd class="g">Yes</dd></div><div><dt>Driving</dt><dd>≈11 h</dd></div></dl>
+      </div>
+      <div class="shape">
+        <div class="shape-hd"><div class="shape-tag">If camps are full or too dear</div><p class="shape-name">The King’s Highway</p></div>
+        <div class="chainrow"><span class="n">AMM</span><span class="a">→</span><span>Amman <span class="n">×2</span></span><span class="a">→</span><span>Petra <span class="n">×2</span></span><span class="a">→</span><span>Dead Sea <span class="n">×1</span></span><span class="a">→</span><span class="n">AMM</span></div>
+        <div class="shape-body"><p>Jerash on Sunday, then the slow road south on Monday past Madaba, Mount Nebo and Kerak.</p><p>One full day in Petra, on the first day of the holiday, then back up to the Dead Sea.</p><p>What goes: Wadi Rum. Worth it only if Eid prices there are silly, or if you’d rather have Roman columns than dunes.</p></div>
+        <dl class="shape-meta"><div><dt>Bases</dt><dd>3</dd></div><div><dt>Petra</dt><dd class="r">1 day</dd></div><div><dt>Desert night</dt><dd class="r">No</dd></div><div><dt>Driving</dt><dd>≈13 h</dd></div></dl>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>How to get around</h3>
+      <p><b>A private driver for the whole loop</b> is the right answer over a holiday weekend: roughly JD 450–550 for the car, not per person. Ask your Amman hotel or a licensed agency. <b>A rental car</b> is about JD 35–60 a day and the roads are good, but Eid traffic and checkpoints are yours to deal with.</p>
+      <p><b>JETT</b> runs Amman–Petra once each morning for about JD 10–11. Fine on the 7th, not to be trusted from the 9th.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="run">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">04</span> Day by day</p>
+    <h2 class="head">Both versions,<br>laid out</h2>
+    <p class="lede">Drive times are normal ones; add an hour on 9–11 March. Prices and hours are the latest published ones, and Jordan sets Ramadan hours for state sites year by year.</p>
+
+    <div class="filters" id="dayToggle" style="margin-bottom:6px">
+      <button class="fbtn" data-plan="a" aria-pressed="true">Petra & Wadi Rum</button>
+      <button class="fbtn" data-plan="b" aria-pressed="false">King’s Highway</button>
+    </div>
+    <div class="days" id="days"></div>
+    <p class="fignote" style="margin-top:16px">Amber = on foot · <span style="color:var(--magenta)">Magenta = a road or air move</span> · <span style="color:var(--jade)">Jade = after dark</span></p>
+    <div class="figcap"><span>Fig. 2 — Hours in the car, by day</span><span><b>Sat → Thu</b></span></div>
+    <div class="scroller"><svg id="drive-chart" viewBox="0 0 1400 300" role="img" aria-label="Bar chart comparing daily driving hours for the two plans." style="min-width:760px"></svg></div>
+    <p class="fignote">Estimates without stops · switch plans above to light the other set</p>
+  </div>
+</section>
+
+<section class="section" id="petra">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">05</span> Petra, properly</p>
+    <h2 class="head">Two doors,<br>two mornings</h2>
+    <p class="lede">Petra is about eight kilometres end to end and most people see the first two. The trick is to use the two-day ticket to go in by a different door each day.</p>
+
+    <div class="cards">
+      <div class="card good">
+        <h3>The front door: the Siq</h3>
+        <div class="verdict ok">Sunday afternoon</div>
+        <p>Published summer hours are <b>06:00–18:00</b> and in 2025 they started on 2 March, so expect them for your dates. After about 15:00 the day-trippers have gone and the Treasury is in warm light.</p>
+        <p>Walk past it. The Street of Facades, the Royal Tombs and the theatre are the next kilometre.</p>
+      </div>
+      <div class="card good">
+        <h3>The back door: Little Petra</h3>
+        <div class="verdict ok">Monday morning</div>
+        <p>From the <b>Nabataean Cultural Village</b> beside Little Petra, a park truck runs to the trailhead for <b>JD 5 a person, 07:30–15:00</b>. From there it’s a mostly level walk with a short climb to the Monastery. Then you go <b>down</b> the 850 steps, through the city and out by the Siq.</p>
+        <p>Jordan Pass holders must show the pass at the ticket office in the Cultural Village first. A guide isn’t required, but early sections are poorly marked.</p>
+      </div>
+      <div class="card ">
+        <h3>Petra by Night</h3>
+        <div class="verdict">Maybe — decide on the day</div>
+        <p>Now <b>Sunday to Thursday, 20:30–22:30, JD 30</b>, with projections as well as the 1,500-odd candles. The Jordan Pass doesn’t include it, but you need a day ticket or pass to buy one.</p>
+        <p>Your two nights are Sunday and Monday. Nobody publishes whether it runs in the last nights of Ramadan, so ask at the Visitor Centre when you arrive.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>The Jordan Pass, for this exact stay</h3>
+      <p>Buy the <b>Explorer, JD 75</b>, before you fly. It covers two consecutive days in Petra (JD 55), Wadi Rum (JD 5), Amman’s Citadel (JD 3) and <b>waives the JD 40 visa</b> because you stay at least three nights. That’s about JD 103 of tickets, or roughly <b>JD 28 saved each</b>.</p>
+      <p>The two Petra days must be consecutive. Sunday and Monday are.</p>
+    </div>
+    <div class="panel">
+      <h3>Rain closes it</h3>
+      <p>Petra and Wadi Rum are slot canyons in a desert and March still gets storms. The site has been evacuated for flash floods before. If rain is forecast, ask at the gate, do the high trails rather than the Siq, and never shelter in a wadi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="worth">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">06</span> What’s actually worth doing</p>
+    <h2 class="head">Do, maybe,<br>don’t bother</h2>
+    <p class="lede">Sorted by place. The <b>don’t bother</b> entries are mostly fine things that lose to something better in the same hour.</p>
+
+    <div class="filters" id="filters">
+      <button class="fbtn" data-city="all" aria-pressed="true">All</button>
+      <button class="fbtn" data-city="Petra" aria-pressed="false">Petra</button>
+      <button class="fbtn" data-city="Wadi Rum" aria-pressed="false">Wadi Rum</button>
+      <button class="fbtn" data-city="Dead Sea" aria-pressed="false">Dead Sea</button>
+      <button class="fbtn" data-city="Amman" aria-pressed="false">Amman</button>
+      <button class="fbtn" data-city="On the road" aria-pressed="false">On the road</button>
+      <span class="fdiv"></span>
+      <button class="fbtn" data-tier="do" aria-pressed="false">Do</button>
+      <button class="fbtn" data-tier="opt" aria-pressed="false">Maybe</button>
+      <button class="fbtn" data-tier="skip" aria-pressed="false">Don't bother</button>
+      <span class="fdiv"></span>
+      <button class="fbtn" data-book="1" aria-pressed="false">Needs booking</button>
+    </div>
+    <div class="items" id="items"></div>
+  </div>
+</section>
+
+<section class="section" id="sleep">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">07</span> Where to sleep and eat</p>
+    <h2 class="head">Book the<br>Eid nights now</h2>
+    <p class="lede">Prices are planning estimates per room, not quotes, and the holiday nights (from the 9th) will run higher. The first in each place is the pick.</p>
+
+    <div class="tablewrap">
+    <table class="ref">
+      <thead><tr><th>Where</th><th>Hotel</th><th>About</th></tr></thead>
+      <tbody>
+        <tr><td>Amman</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=W+Amman+Hotel" target="_blank" rel="noopener">W Amman</a><br>In Abdali, with the city’s busiest hotel bars and rooftop. Expect them quiet or dry until Eid.</td><td class="t">JD 160–250</td></tr>
+        <tr><td>Amman</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Hyatt+Amman" target="_blank" rel="noopener">Grand Hyatt Amman</a><br>On 3rd Circle, a short taxi or a walk from Rainbow Street.</td><td class="t">JD 140–200</td></tr>
+        <tr class="flag"><td>Petra</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%B6venpick+Resort+Petra" target="_blank" rel="noopener">Mövenpick Resort Petra</a><br>Across the road from the gate. For a 06:00 start or Petra by Night, nothing else matters as much.</td><td class="t">JD 150–250</td></tr>
+        <tr class="flag"><td>Petra</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Old+Village+Hotel+and+Resort+Petra" target="_blank" rel="noopener">The Old Village Resort</a><br>A restored stone village above Wadi Musa: prettier, but you’ll need taxis.</td><td class="t">JD 120–200</td></tr>
+        <tr><td>Petra</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Petra+Guest+House+Hotel" target="_blank" rel="noopener">Petra Guest House Hotel</a><br>Also at the gate, simpler and cheaper, with the Cave Bar attached.</td><td class="t">JD 80–130</td></tr>
+        <tr class="flag"><td>Wadi Rum</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Memories+Aicha+Luxury+Camp+Wadi+Rum" target="_blank" rel="noopener">Memories Aicha</a><br>Domes with proper bathrooms and heating. Heating matters in March.</td><td class="t">JD 150–280</td></tr>
+        <tr class="flag"><td>Wadi Rum</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Sun+City+Camp+Wadi+Rum" target="_blank" rel="noopener">Sun City Camp</a><br>The panoramic “Martian” domes.</td><td class="t">JD 150–300</td></tr>
+        <tr class="flag"><td>Dead Sea</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Kempinski+Hotel+Ishtar+Dead+Sea" target="_blank" rel="noopener">Kempinski Hotel Ishtar Dead Sea</a><br>The best pools and bars on the strip. There’s no town here; the resort is the evening.</td><td class="t">JD 220–380</td></tr>
+        <tr class="flag"><td>Dead Sea</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Hilton+Dead+Sea+Resort+%26+Spa" target="_blank" rel="noopener">Hilton Dead Sea Resort & Spa</a><br>Newer and usually cheaper.</td><td class="t">JD 150–250</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cols">
+      <p><b>Eat: Amman</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Hashem+Restaurant+Amman" target="_blank" rel="noopener">Hashem</a> for falafel and fuul downtown, <a href="https://www.google.com/maps/search/?api=1&amp;query=Habibah+Sweets+Downtown+Amman" target="_blank" rel="noopener">Habibah</a> for knafeh, <a href="https://www.google.com/maps/search/?api=1&amp;query=Sufra+Restaurant+Rainbow+Street+Amman" target="_blank" rel="noopener">Sufra</a> on Rainbow Street for mansaf, <a href="https://www.google.com/maps/search/?api=1&amp;query=Fakhr+El-Din+Restaurant+Amman" target="_blank" rel="noopener">Fakhr El-Din</a> for the big mezze dinner. In Ramadan, go at sunset: an iftar buffet runs about JD 15–25.</p>
+      <p><b>Eat: Petra</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Petra+Kitchen+Wadi+Musa" target="_blank" rel="noopener">Petra Kitchen</a> is a cooking class that is also dinner, about JD 40–45. <a href="https://www.google.com/maps/search/?api=1&amp;query=Al+Qantarah+Restaurant+Wadi+Musa" target="_blank" rel="noopener">Al Qantarah</a> does a solid local lunch. <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Cave+Bar+Petra" target="_blank" rel="noopener">The Cave Bar</a> is a drink inside a Nabataean tomb, once bars are serving again.</p>
+      <p><b>Eat: the desert</b>Dinner is <strong>zarb</strong>, meat and vegetables cooked for hours in a pit under the sand. The camp includes it.</p>
+      <p><b>Drink</b>Assume dry until Eid outside big hotels. In Amman the reliable strip afterwards is <a href="https://www.google.com/maps/search/?api=1&amp;query=Rainbow+Street+Amman" target="_blank" rel="noopener">Rainbow Street</a> and the rooftop at <a href="https://www.google.com/maps/search/?api=1&amp;query=Cantaloupe+Gastro+Pub+Amman" target="_blank" rel="noopener">Cantaloupe</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="money">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">08</span> The dinar maths</p>
+    <h2 class="head">Small numbers,<br>big money</h2>
+    <p class="lede">The dinar is pegged to the US dollar and worth close to <b>two Canadian dollars</b>, so everything costs about double what it looks like. Tick what you’ll do. Figures are for two people.</p>
+
+    <div class="calc">
+      <div class="calc-legs" id="legs"></div>
+      <dl class="calc-out">
+        <div><dt>Ticked, for two</dt><dd id="ptp"></dd></div>
+        <div><dt>In Canadian dollars</dt><dd id="cad"></dd></div>
+        <div><dt>Per night, 5 nights</dt><dd id="perday"></dd></div>
+      </dl>
+    </div>
+    <p class="fignote">Excludes hotels, meals and flights · driver, tour and class prices are estimates · about 1.95 CAD to the dinar</p>
+    <div class="panel">
+      <h3>Cards and cash</h3>
+      <p>Cards work in hotels and restaurants in Amman, Petra and the Dead Sea. Carry cash for Wadi Rum, taxis, tips and small shops. ATMs are common and most charge JD 3–5. Tip about 10% in restaurants if service isn’t added, and JD 5–10 a day for a driver.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="admin">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">09</span> Ground rules</p>
+    <h2 class="head">Before you land</h2>
+    <p class="lede">What to sort, and when.</p>
+
+    <div class="tablewrap">
+    <table class="ref">
+      <thead><tr><th>Item</th><th>What to do</th><th>When</th></tr></thead>
+      <tbody>
+        <tr class="flag"><td>Desert camp &amp; Dead Sea</td><td>Book both, free-cancellation if you can. These are the two nights the whole country wants.</td><td class="t">Now</td></tr>
+        <tr class="flag"><td>Insurance</td><td>Written confirmation that Jordan is covered at today’s advisory level, and what happens if it rises.</td><td class="t">Now</td></tr>
+        <tr><td>Driver</td><td>Fix the car and the holiday rate for 7–11 March.</td><td class="t">By 31 Jan</td></tr>
+        <tr><td>Jordan Pass</td><td>Explorer, JD 75, at <a href="https://www.jordanpass.jo/" target="_blank" rel="noopener">jordanpass.jo</a>. It must be bought before you land to waive the visa.</td><td class="t">Before flying</td></tr>
+        <tr><td>Visa</td><td>On arrival, JD 40, waived with the pass and three or more nights.</td><td class="t">On arrival</td></tr>
+        <tr><td>Airport</td><td>Queen Alia is about 35 km out, 40–50 minutes. A taxi is roughly JD 25–30. Careem and Uber both work.</td><td class="t">On the day</td></tr>
+        <tr><td>SIM</td><td>Zain, Orange and Umniah have desks in arrivals. Tourist bundles are roughly JD 10–25.</td><td class="t">On arrival</td></tr>
+        <tr><td>Clothes</td><td>Covered shoulders and knees in towns. Swimwear is fine at Dead Sea resorts.</td><td class="t">Every day</td></tr>
+        <tr><td>Rides at Petra</td><td>You’ll be offered donkeys, camels and horses all day. The animals are often badly kept, and the steps are walkable. A horse “included” in your ticket still expects a tip.</td><td class="t">Say no early</td></tr>
+        <tr><td>Photos</td><td>Not of soldiers, checkpoints or bases.</td><td class="t">Always</td></tr>
+        <tr><td>Emergency</td><td>911 for everything.</td><td class="t">—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cols">
+      <p><b>The surprise</b>It is two different countries in five days. Until Eid it’s hushed streets, empty ruins and long, loud, happy evenings. After it, half of Amman is in the next lounge chair at the Dead Sea.</p>
+      <p><b>The Algeria question</b>If the Algerian embassy in Amman agrees to take your visa application, the only workday that fits is <strong>Sunday 7 March</strong>. Hand it in at opening and leave for Petra at noon. See the Algeria page.</p>
+    </div>
+    <div class="panel">
+      <h3>Sources</h3>
+      <p><a href="https://www.visitpetra.jo/en/Openinghours" target="_blank" rel="noopener">Petra hours</a> · <a href="https://visitpetra.jo/en/Petrafees" target="_blank" rel="noopener">Petra fees and back trail</a> · <a href="https://www.visitpetra.jo/en/Event/25" target="_blank" rel="noopener">Petra by Night</a> · <a href="https://international.visitjordan.com/blog/28/" target="_blank" rel="noopener">Visit Jordan</a> · <a href="https://blog.wego.com/ramadan-in-jordan/" target="_blank" rel="noopener">Ramadan 2027 dates</a> · <a href="https://www.timeanddate.com/holidays/jordan/eid-al-fitr-1" target="_blank" rel="noopener">Eid holidays</a> · <a href="https://travel.gc.ca/travelling/advisories" target="_blank" rel="noopener">Canada advisories</a> · <a href="https://www.travelweek.ca/news/destinations/federal-govt-reinstates-orange-level-3-advisories-for-jordan-the-uae/" target="_blank" rel="noopener">July advisory change</a>. Hotel, driver, tour and restaurant prices are estimates and weren’t confirmed for March 2027.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid"><p>Westbound · Jordan</p><p>6–11 Mar 2027 · Muscat in, Cairo out</p><p>Checked 25 Dec 2026 — recheck the advisory and Eid date</p></div>
+    <p class="foot-mark">Petra → Rum → Salt</p>
+  </div>
+</footer>
+<script>
+const DAYS_A=[{"d": "Sat 6", "w": "Arrive", "name": "Amman", "sub": "Muscat → Amman, about 3½ hours", "meta": "Night 1", "slots": [{"h": "Queen Alia", "p": "Taxi or driver to the hotel, 40–50 minutes. If you land early enough, the <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Amman+Citadel\" target=\"_blank\" rel=\"noopener\">Amman Citadel<\/a> is the one sight to squeeze in: check its Ramadan closing time first.", "m": 1}, {"h": "Sunset · about 18:35", "p": "The city stops, eats, and then comes out. Iftar at Sufra or your hotel, then walk Rainbow Street and downtown among the lanterns. Knafeh at Habibah.", "n": 1}]}, {"d": "Sun 7", "w": "Move", "name": "To Petra", "sub": "Desert Highway, in by early afternoon", "meta": "Night 2", "slots": [{"h": "08:30 · South", "p": "About 3 hours, 240 km. Eat at the hotel first; nothing on the road serves food in daylight.", "m": 1}, {"h": "13:30 · The Siq", "p": "Scan the Jordan Pass at the Visitor Centre and walk in. The Treasury, the Street of Facades, the theatre, the Royal Tombs. The light is best and the crowd thinnest after three."}, {"h": "20:30 · Petra by Night", "p": "If it’s running and the sky is clear. JD 30 each. Otherwise save your legs.", "n": 1}]}, {"d": "Mon 8", "w": "Full", "name": "The Monastery", "sub": "In by the back door", "meta": "Night 3", "slots": [{"h": "07:30 · Little Petra", "p": "Show the pass at the Nabataean Cultural Village, then the first JD 5 truck to the trailhead. Look into Little Petra on the way; it’s free."}, {"h": "09:30 · Ad Deir", "p": "The Monastery is bigger than the Treasury and has a tea stall facing it. Then down the 850 steps while everyone else is climbing them."}, {"h": "13:00 · High Place of Sacrifice", "p": "If you have anything left: 800-odd steps, the best view over the city, and a quiet way down the far side past the Garden Triclinium."}, {"h": "19:00 · Petra Kitchen", "p": "Cook your own dinner in Wadi Musa. Confirm it’s open in Ramadan when you book.", "n": 1}]}, {"d": "Tue 9", "w": "Move", "name": "Wadi Rum", "sub": "Probably the first day of Eid", "meta": "Night 4", "slots": [{"h": "09:30 · To the desert", "p": "About 1¾ hours. Families are visiting this morning, so the road is easier than it will be tomorrow.", "m": 1}, {"h": "13:00 · Jeep tour", "p": "Three to four hours: Khazali Canyon’s carvings, the red dunes, a rock bridge. About JD 60–90 for the vehicle."}, {"h": "Sunset, and after", "p": "Zarb from the pit, then the stars. Wear everything you own; it can drop to 2–5°.", "n": 1}]}, {"d": "Wed 10", "w": "Move", "name": "The Dead Sea", "sub": "Down to 430 metres below the sea", "meta": "Night 5", "slots": [{"h": "08:30 · North", "p": "About 4 hours on a holiday road. Start early.", "m": 1}, {"h": "14:00 · Float", "p": "Ten minutes at a time, no splashing, no shaving that morning. Then the mud, then the pool. The resorts will be full and cheerful."}, {"h": "Sunset over the far shore", "p": "Bars are serving again.", "n": 1}]}, {"d": "Thu 11", "w": "Depart", "name": "To Cairo", "sub": "Eid week flight", "meta": "Fly out", "slots": [{"h": "Morning", "p": "One more float."}, {"h": "To the airport", "p": "About an hour from the resorts, but give it two today. Amman to Cairo is roughly 1½ hours, and you gain an hour.", "m": 1}]}];
+const DAYS_B=[{"d": "Sat 6", "w": "Arrive", "name": "Amman", "sub": "Muscat → Amman, about 3½ hours", "meta": "Night 1", "slots": [{"h": "Queen Alia", "p": "Taxi or driver to the hotel, 40–50 minutes. If you land early enough, the <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Amman+Citadel\" target=\"_blank\" rel=\"noopener\">Amman Citadel<\/a> is the one sight to squeeze in: check its Ramadan closing time first.", "m": 1}, {"h": "Sunset · about 18:35", "p": "The city stops, eats, and then comes out. Iftar at Sufra or your hotel, then walk Rainbow Street and downtown among the lanterns. Knafeh at Habibah.", "n": 1}]}, {"d": "Sun 7", "w": "Full", "name": "Jerash", "sub": "Roman city, then the Citadel", "meta": "Night 2", "slots": [{"h": "09:00 · North", "p": "About 50 minutes to <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Jerash+Archaeological+Site\" target=\"_blank\" rel=\"noopener\">Jerash<\/a>. In past years state sites opened at 10:00 in Ramadan, so check.", "m": 1}, {"h": "Three hours in Jerash", "p": "Hadrian’s Arch, the oval plaza, a colonnaded street you can still see cart ruts in. In the last days of Ramadan you may have it nearly alone."}, {"h": "15:00 · Amman Citadel", "p": "The Temple of Hercules and the Umayyad palace, with the Roman Theatre straight below."}, {"h": "Iftar downtown", "p": "Hashem, elbow to elbow with everyone.", "n": 1}]}, {"d": "Mon 8", "w": "Move", "name": "King’s Highway", "sub": "Madaba, Nebo, Kerak", "meta": "Night 3", "slots": [{"h": "08:30 · The slow road", "p": "Six to seven hours with stops. This only works with a driver.", "m": 1}, {"h": "Madaba and Mount Nebo", "p": "The sixth-century <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Saint+George+Church+Madaba\" target=\"_blank\" rel=\"noopener\">mosaic map<\/a>, then the view Moses got."}, {"h": "Kerak Castle", "p": "A Crusader hulk with vaulted stables you can walk through. Then Wadi Mujib and on to Petra by dark."}]}, {"d": "Tue 9", "w": "Full", "name": "Petra", "sub": "One day, both ends", "meta": "Night 4", "slots": [{"h": "06:00 · In at opening", "p": "Siq and Treasury before the buses, straight through to the Monastery, back past the Royal Tombs in the afternoon."}, {"h": "It may be Eid", "p": "Expect a cheerful crowd from late morning. Early is the whole strategy."}, {"h": "Petra by Night", "p": "Tuesday is on the schedule; ask at the Visitor Centre whether it runs on the holiday.", "n": 1}]}, {"d": "Wed 10", "w": "Move", "name": "The Dead Sea", "sub": "Little Petra first", "meta": "Night 5", "slots": [{"h": "08:00 · Little Petra", "p": "An hour, free, and quiet."}, {"h": "10:00 · North", "p": "About 3 hours, more on a holiday road.", "m": 1}, {"h": "Afternoon · Float", "p": "Then mud, pool and a drink."}]}, {"d": "Thu 11", "w": "Depart", "name": "To Cairo", "sub": "Eid week flight", "meta": "Fly out", "slots": [{"h": "Morning", "p": "One more float."}, {"h": "To the airport", "p": "About an hour from the resorts, but give it two today. Amman to Cairo is roughly 1½ hours, and you gain an hour.", "m": 1}]}];
+const ITEMS=[{"c": "Petra", "t": "do", "n": "The Treasury, late", "w": "Everyone photographs it at ten in the morning. By four it’s warm-lit and half empty.", "when": "After 15:00", "q": "Al-Khazneh Petra"}, {"c": "Petra", "t": "do", "n": "The Monastery by the back trail", "w": "JD 5 truck from the Nabataean Cultural Village, a scenic walk, and the steps downhill instead of up.", "when": "07:30", "q": "Ad Deir Monastery Petra"}, {"c": "Petra", "t": "do", "n": "Royal Tombs", "w": "The striped sandstone ceilings are better than anything on a postcard. Ten minutes off the main path.", "when": "Afternoon", "q": "Royal Tombs Petra"}, {"c": "Petra", "t": "do", "n": "High Place of Sacrifice", "w": "A stiff climb to an altar and the best overview in Petra, then down the quiet back side.", "when": "2–3 hours", "q": "High Place of Sacrifice Petra"}, {"c": "Petra", "t": "do", "n": "Petra Kitchen", "w": "A cooking class that doubles as dinner, about JD 40–45 each.", "when": "Evening", "q": "Petra Kitchen Wadi Musa", "b": 1}, {"c": "Petra", "t": "opt", "n": "Petra by Night", "w": "JD 30, Sunday to Thursday. Lovely walk in, crowded courtyard, short show. Go if the sky’s clear and you aren’t wrecked.", "when": "20:30", "q": "Petra Visitor Center", "b": 1}, {"c": "Petra", "t": "opt", "n": "Little Petra", "w": "A miniature Siq with a painted ceiling. Free, and on the way to the back trail.", "when": "1 hour", "q": "Little Petra Siq al-Barid"}, {"c": "Petra", "t": "skip", "n": "Donkeys, camels and carriages", "w": "Hard on badly kept animals, and you’ll be asked for more at the far end. The park’s electric carts do the Siq for JD 15 if someone can’t walk.", "when": ""}, {"c": "Wadi Rum", "t": "do", "n": "A night in a camp", "w": "The desert empties at sunset when the day tours leave. Everything good happens after that.", "when": "Book now", "q": "Wadi Rum Village", "b": 1}, {"c": "Wadi Rum", "t": "do", "n": "Half-day jeep tour", "w": "Three to four hours covers the canyon, the dunes and a rock bridge. A full day repeats itself.", "when": "JD 60–90", "q": "Khazali Canyon Wadi Rum", "b": 1}, {"c": "Wadi Rum", "t": "opt", "n": "Sunrise on foot", "w": "Climb whatever rock is behind your camp. Free, and better than the camel version.", "when": "06:30"}, {"c": "Wadi Rum", "t": "skip", "n": "Overnight without heating", "w": "The cheap tents are canvas and March nights can hit 2–5°. Pay for walls.", "when": ""}, {"c": "Dead Sea", "t": "do", "n": "The float", "w": "Sterile, bitter, absurd, and unlike anything else on the trip. Resort guests have it at the door; day passes run about JD 35–75.", "when": "Afternoon", "q": "Dead Sea Jordan resorts"}, {"c": "Dead Sea", "t": "opt", "n": "Wadi Mujib canyon", "w": "The famous water hike usually only opens for the warm season, from around April. Assume it’s shut.", "when": "Check", "q": "Mujib Biosphere Reserve"}, {"c": "Amman", "t": "do", "n": "Rainbow Street after iftar", "w": "The best of Ramadan: families, sweets, noise until late.", "when": "After 19:30", "q": "Rainbow Street Amman"}, {"c": "Amman", "t": "do", "n": "Amman Citadel", "w": "JD 3 or free with the pass. An hour and a half, and the whole city laid out.", "when": "If time", "q": "Amman Citadel"}, {"c": "Amman", "t": "opt", "n": "Al Pasha Turkish Bath", "w": "A proper scrub for about JD 30–40. Best saved for after a desert night, if you were coming back.", "when": "2 hours", "q": "Al Pasha Turkish Bath Amman", "b": 1}, {"c": "Amman", "t": "opt", "n": "The Jordan Museum", "w": "Holds some of the oldest human statues known. Check Ramadan and Eid opening before you go.", "when": "2 hours", "q": "The Jordan Museum Amman"}, {"c": "On the road", "t": "do", "n": "Jerash", "w": "One of the best-preserved Roman towns anywhere. Only fits the King’s Highway plan.", "when": "3 hours", "q": "Jerash Archaeological Site"}, {"c": "On the road", "t": "opt", "n": "Madaba mosaic map", "w": "A sixth-century floor map of the Holy Land. Quick, and good.", "when": "45 min", "q": "Saint George Church Madaba"}, {"c": "On the road", "t": "opt", "n": "Kerak Castle", "w": "Atmospheric and mostly empty, and the only reason to take the slow road.", "when": "1½ hours", "q": "Kerak Castle"}, {"c": "On the road", "t": "skip", "n": "Aqaba", "w": "Beach town, packed for Eid, and its airport was evacuated in July. You’ve just had ten nights in the Maldives.", "when": ""}];
+const COSTS=[{"n": "Jordan Pass, Explorer ×2", "d": 150, "note": "Visa, two Petra days, Wadi Rum, Citadel", "def": true}, {"n": "Driver and car, 7–11 March", "d": 500, "note": "Estimate · for the vehicle", "def": true}, {"n": "Wadi Rum jeep tour", "d": 75, "note": "Estimate · per vehicle, 3–4 hours", "def": true}, {"n": "Back-trail truck ×2", "d": 10, "note": "JD 5 each, 07:30–15:00", "def": true}, {"n": "Airport taxi, arrival", "d": 28, "note": "About JD 25–30", "def": true}, {"n": "Tips: driver, camp, porters", "d": 45, "note": "Estimate", "def": true}, {"n": "Petra by Night ×2", "d": 60, "note": "JD 30 each · not in the pass"}, {"n": "Petra Kitchen class ×2", "d": 85, "note": "Estimate · includes dinner"}, {"n": "Private guide in Petra, main trail", "d": 50, "note": "Official rate, 2½ hours"}, {"n": "Hammam ×2", "d": 70, "note": "Estimate"}];
+const CUR={"code": "JD", "cad": 1.95, "nights": 5};
+const AUDIT={"days": 6, "names": ["Sat 6", "Sun 7", "Mon 8", "Tue 9", "Wed 10", "Thu 11"], "notes": ["From Muscat", "Last of Ramadan", "Last of Ramadan", "Eid, probably", "Holiday", "Holiday · to Cairo"], "segs": [[0, 15, "t"], [15, 24, "p"], [24, 48, "f"], [48, 72, "f"], [72, 96, "e"], [96, 120, "e"], [120, 130, "p"], [130, 144, "t"]]};
+
+let CURRENT_PLAN='a';
+function renderDays(){
+  const DAYS=CURRENT_PLAN==='a'?DAYS_A:DAYS_B;
+  document.getElementById('days').innerHTML=DAYS.map(D=>`
+  <div class="day">
+    <button class="day-btn" aria-expanded="false">
+      <span class="day-date">${D.d}<small>${D.w}</small></span>
+      <span><span class="day-name">${D.name}</span><span class="day-sub">${D.sub}</span></span>
+      <span class="day-meta">${D.meta}<span class="chev">▾</span></span>
+    </button>
+    <div class="day-body"><div class="day-inner"><div class="day-pad"><div class="slots">
+      ${D.slots.map(s=>`<div class="slot${s.m?' move':''}${s.n?' night':''}"><h4>${s.h}</h4><p>${s.p}</p></div>`).join('')}
+    </div></div></div></div>
+  </div>`).join('');
+  document.querySelectorAll('.day-btn').forEach(b=>b.addEventListener('click',()=>{
+    const open=b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded',open?'true':'false');
+  }));
+  document.querySelector('.day').classList.add('open');
+  document.querySelector('.day-btn').setAttribute('aria-expanded','true');
+}
+document.getElementById('dayToggle').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn'); if(!b) return;
+  CURRENT_PLAN=b.dataset.plan;
+  document.querySelectorAll('#dayToggle .fbtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  renderDays(); if(typeof redraw==='function')redraw();
+});
+renderDays();
+
+const TIERLBL={do:'Do',opt:'Maybe',skip:'Skip'};
+let FC='all',FT=null,FB=false;
+function renderItems(){
+  const list=ITEMS.filter(x=>(FC==='all'||x.c===FC)&&(!FT||x.t===FT)&&(!FB||x.b));
+  const host=document.getElementById('items');
+  if(!list.length){host.innerHTML='<div class="empty">No entries match those filters.</div>';return}
+  host.innerHTML=list.map(x=>`
+    <div class="item">
+      <span class="tier ${x.t}">${TIERLBL[x.t]}</span>
+      <span class="nm">${x.n}</span>
+      <span class="when${x.b?' book':''}">${x.when||'&nbsp;'}</span>
+      <span class="why">${x.w}${x.q?` <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">Map</a>`:''}</span>
+    </div>`).join('');
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn'); if(!b) return;
+  if(b.dataset.city){FC=b.dataset.city}
+  else if(b.dataset.tier){FT=FT===b.dataset.tier?null:b.dataset.tier}
+  else if(b.dataset.book){FB=!FB}
+  document.querySelectorAll('#filters .fbtn').forEach(x=>{
+    let on=false;
+    if(x.dataset.city)on=x.dataset.city===FC;
+    if(x.dataset.tier)on=x.dataset.tier===FT;
+    if(x.dataset.book)on=FB;
+    x.setAttribute('aria-pressed',on?'true':'false');
+  });
+  renderItems();
+});
+renderItems();
+
+/* time audit: SEGS in hours from midnight of the first day */
+(function(){
+  const svg=document.getElementById('audit-chart'),W=1400,pad=40,y=64,h=54,N=AUDIT.days,x=v=>pad+v/(N*24)*(W-2*pad);
+  const C={t:'rgba(231,100,155,.6)',p:'rgba(242,169,60,.35)',f:'var(--amber)',e:'var(--jade)'};
+  let s='';
+  AUDIT.segs.forEach(([a,b,c])=>{s+=`<rect x="${x(a)}" y="${y}" width="${x(b)-x(a)-1}" height="${h}" fill="${C[c]}"/>`});
+  for(let d=0;d<=N;d++){
+    s+=`<line x1="${x(d*24)}" y1="${y-6}" x2="${x(d*24)}" y2="${y+h+6}" class="axs"/>`;
+    if(d<N)s+=`<text x="${x(d*24+12)}" y="${y-16}" class="lbl-p" text-anchor="middle">${AUDIT.names[d]}</text><text x="${x(d*24+12)}" y="${y+h+26}" class="lbl" text-anchor="middle">${AUDIT.notes[d]||''}</text>`;
+  }
+  svg.innerHTML=s;
+})();
+
+/* bars: one pair per day, the active plan lit */
+function bars(id,rows,max,unit,na,nb){
+  const svg=document.getElementById(id),W=1400,H=300,pl=60,pr=30,pt=30,pb=56,gw=(W-pl-pr)/rows.length,y=v=>pt+(1-v/max)*(H-pt-pb);
+  let s='';
+  for(let v=0;v<=max;v+=max/4)s+=`<line x1="${pl}" y1="${y(v)}" x2="${W-pr}" y2="${y(v)}" class="axs"/><text x="${pl-10}" y="${y(v)+4}" class="lbl" text-anchor="end">${v}${unit}</text>`;
+  rows.forEach(([lab,a,b],i)=>{
+    const x0=pl+i*gw,bw=gw*.24;
+    [[a,'a',.22],[b,'b',.54]].forEach(([v,k,o])=>{
+      const on=CURRENT_PLAN===k,xx=x0+gw*o;
+      s+=`<rect x="${xx}" y="${y(v)}" width="${bw}" height="${H-pb-y(v)}" fill="${on?'var(--amber)':'rgba(242,169,60,.3)'}" rx="1"/><text x="${xx+bw/2}" y="${y(v)-7}" class="${on?'lbl-a':'lbl'}" text-anchor="middle">${v}${unit}</text>`;
+    });
+    s+=`<text x="${x0+gw/2}" y="${H-pb+24}" class="lbl-p" text-anchor="middle">${lab}</text>`;
+  });
+  s+=`<line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" class="ax"/><text x="${W-pr}" y="16" class="lbl-a" text-anchor="end">Lit: ${CURRENT_PLAN==='a'?na:nb}</text>`;
+  svg.innerHTML=s;
+}
+
+document.getElementById('legs').innerHTML=COSTS.map((l,i)=>`
+  <label class="leg-row"><input type="checkbox" data-i="${i}" ${l.def?'checked':''}><span class="lname">${l.n}</span><span class="lyen">${l.d.toLocaleString('en-CA')} ${CUR.code}</span>${l.note?`<span class="lnote">${l.note}</span>`:''}</label>`).join('');
+function calcTotals(){
+  let t=0; document.querySelectorAll('#legs input').forEach(c=>{if(c.checked)t+=COSTS[+c.dataset.i].d});
+  const cad=t*CUR.cad, f=n=>Math.round(n).toLocaleString('en-CA');
+  document.getElementById('ptp').innerHTML=`${f(t)}<small>${CUR.code}</small>`;
+  document.getElementById('cad').innerHTML=`$${f(cad)}<small>CAD</small>`;
+  document.getElementById('perday').innerHTML=`$${f(cad/CUR.nights)}<small>CAD</small>`;
+}
+document.getElementById('legs').addEventListener('change',calcTotals); calcTotals();
+
+function redraw(){bars('drive-chart',[['Sat 6',.75,.75],['Sun 7',3,1.75],['Mon 8',.25,6.5],['Tue 9',1.75,0],['Wed 10',4,3],['Thu 11',1,1]],8,'h','Petra & Wadi Rum','King’s Highway')}
+redraw();
+</script>
+</body>
+</html>

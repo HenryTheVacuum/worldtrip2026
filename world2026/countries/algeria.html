@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>Algeria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;450;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --ink:#05161D;--ink-2:#0A2029;--ink-3:#0E2A35;
+  --rule:#194150;--rule-soft:rgba(25,65,80,.6);
+  --paper:#E2EEED;--paper-dim:#A6C2C6;--muted:#6C8F98;
+  --amber:#F2A93C;--magenta:#E7649B;--jade:#58C4A3;--red:#E05555;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --body:'Inter',system-ui,sans-serif;
+  --gut:clamp(18px,4vw,64px);--maxw:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+.section{padding-block:clamp(34px,4.4vw,58px);border-top:1px solid var(--rule-soft);position:relative}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--rule)}
+.eyebrow .n{color:var(--amber)}
+h2.head{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.6vw,66px);line-height:.92;margin:0 0 14px;text-transform:uppercase}
+.lede{max-width:66ch;color:var(--paper-dim);font-size:clamp(15px,1.5vw,17px);margin:0 0 26px}
+.lede b{color:var(--paper);font-weight:600}
+a{color:var(--amber);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.hint{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+@media (min-width:980px){.hint.wide{display:none}}
+.scroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.scroller::-webkit-scrollbar{height:6px}
+.scroller::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
+.scroller>svg{display:block;width:100%;height:auto}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(30px,5vw,58px) clamp(24px,4vw,40px);overflow:hidden}
+.gridbg{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(to right,var(--rule-soft) 1px,transparent 1px),linear-gradient(to bottom,var(--rule-soft) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(120% 90% at 50% 0%,#000 15%,transparent 78%);-webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 15%,transparent 78%)}
+.back{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:20px}
+.back:hover{color:var(--amber)}
+.strip{font-family:var(--mono);font-size:clamp(10px,1.15vw,12px);letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-block:1px solid var(--rule);padding-block:11px;margin-bottom:clamp(26px,4vw,44px)}
+.strip .k{color:var(--muted)}.strip .amb{color:var(--amber)}
+.title{font-family:var(--display);text-transform:uppercase;margin:0;line-height:.82;position:relative}
+.title .l1{display:block;font-weight:400;font-size:clamp(34px,7.4vw,96px);color:transparent;-webkit-text-stroke:1.2px var(--paper-dim)}
+.title .l2{display:block;font-weight:800;font-size:clamp(72px,17vw,232px);letter-spacing:-.015em;color:var(--paper)}
+.subline{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;margin-top:clamp(18px,3vw,30px);font-family:var(--mono);font-size:clamp(11px,1.25vw,13px);letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim)}
+.subline .sep{color:var(--rule)}
+
+/* instruments */
+.instr{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));border:1px solid var(--rule);background:var(--ink-2);margin:clamp(24px,3.4vw,38px) 0 0}
+.instr div{padding:15px 17px;border-right:1px solid var(--rule-soft)}
+.instr div:last-child{border-right:0}
+.instr dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.instr dd{margin:0;font-family:var(--display);font-weight:600;font-size:31px;line-height:1}
+.instr dd span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--paper-dim);margin-left:3px}
+.instr dd.hot{color:var(--amber)}
+.instr dd.warn{color:var(--magenta)}
+
+/* chart frames */
+.figcap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:9px;margin:0 0 8px}
+.figcap b{color:var(--amber);font-weight:500}
+.fignote{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.fignote i{display:inline-block;width:14px;height:9px;margin:0 5px 0 14px;vertical-align:middle;border-radius:1px}
+.fignote i:first-child{margin-left:0}
+.ax{stroke:var(--rule);stroke-width:1}
+.axs{stroke:var(--rule-soft);stroke-width:1}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--muted)}
+.lbl-p{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;fill:var(--paper)}
+.lbl-a{font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:var(--amber)}
+
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:0 0 6px}
+.card{border:1px solid var(--rule);background:var(--ink-2);padding:18px 20px;position:relative}
+.card.bad{border-color:var(--red)}
+.card.good{border-color:var(--jade)}
+.card h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;color:var(--paper)}
+.card .verdict{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:11px}
+.card .verdict.bad{color:var(--red)}
+.card .verdict.ok{color:var(--jade)}
+.card p{margin:0 0 10px;font-size:13.5px;color:var(--paper-dim);line-height:1.62}
+.card p:last-child{margin-bottom:0}
+.card p b{color:var(--paper);font-weight:600}
+.fix{border-left:2px solid var(--amber);padding-left:12px;margin:12px 0 0;font-size:12.8px;color:var(--paper-dim);line-height:1.6}
+.fix b{display:block;color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;font-weight:500}
+.fix strong{color:var(--paper);font-weight:600}
+
+/* shape cards */
+.shapes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.shape{border:1px solid var(--rule);background:var(--ink-2);padding:0;display:flex;flex-direction:column}
+.shape.pick{border-color:var(--amber);box-shadow:inset 0 0 0 1px rgba(242,169,60,.25)}
+.shape-hd{padding:16px 20px 14px;border-bottom:1px solid var(--rule-soft)}
+.shape-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.shape.pick .shape-tag{color:var(--amber)}
+.shape-name{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(24px,3vw,32px);line-height:.95;margin:0}
+.chainrow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--paper);padding:13px 20px;border-bottom:1px solid var(--rule-soft);background:rgba(5,22,29,.5)}
+.chainrow .a{color:var(--rule)}
+.chainrow .n{color:var(--amber);font-size:9.5px}
+.shape-body{padding:15px 20px 18px;flex:1}
+.shape-body p{margin:0 0 10px;font-size:13.3px;color:var(--paper-dim);line-height:1.6}
+.shape-body p:last-child{margin-bottom:0}
+.shape-body p b{color:var(--paper);font-weight:600}
+.shape-meta{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--rule-soft)}
+.shape-meta div{flex:1;min-width:88px;padding:11px 20px;border-right:1px solid var(--rule-soft)}
+.shape-meta div:last-child{border-right:0}
+.shape-meta dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.shape-meta dd{margin:0;font-family:var(--mono);font-size:13px;color:var(--paper)}
+.shape-meta dd.g{color:var(--jade)}
+.shape-meta dd.r{color:var(--red)}
+
+/* day accordion */
+.days{border-top:1px solid var(--rule)}
+.day{border-bottom:1px solid var(--rule)}
+.day-btn{all:unset;box-sizing:border-box;display:grid;width:100%;cursor:pointer;grid-template-columns:76px 1fr auto;gap:0 clamp(14px,2.4vw,30px);align-items:baseline;padding:clamp(13px,1.8vw,18px) 4px;transition:background .18s ease}
+.day-btn:hover{background:rgba(242,169,60,.05)}
+.day-btn:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.day-date{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.1em}
+.day-date small{display:block;color:var(--muted);font-size:9.5px;letter-spacing:.14em;margin-top:3px}
+.day-btn>span:nth-child(2){display:flex;flex-direction:column;gap:6px}
+.day-name{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,3.2vw,34px);line-height:.95;margin:0}
+.day-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.day-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--paper-dim);text-align:right;white-space:nowrap}
+.day-meta .chev{display:inline-block;margin-left:12px;color:var(--muted);transition:transform .25s ease}
+.day.open .day-meta .chev{transform:rotate(180deg)}
+@media (max-width:720px){.day-btn{grid-template-columns:64px 1fr;row-gap:8px}.day-meta{grid-column:2;text-align:left}}
+.day-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.3,.8,.3,1)}
+.day.open .day-body{grid-template-rows:1fr}
+.day-inner{overflow:hidden}
+.day-pad{padding:2px 4px clamp(22px,3vw,32px)}
+.slots{display:grid;gap:0;border-left:1px solid var(--rule)}
+.slot{padding:0 0 16px 16px;position:relative}
+.slot:last-child{padding-bottom:2px}
+.slot::before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;background:var(--amber);border-radius:50%}
+.slot.move::before{background:var(--magenta)}
+.slot h4{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 5px;font-weight:500}
+.slot.move h4{color:var(--magenta)}
+.slot p{margin:0;font-size:14px;line-height:1.62;color:var(--paper-dim);max-width:72ch}
+.slot p b{color:var(--paper);font-weight:600}
+
+/* worth doing */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.fbtn{all:unset;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border:1px solid var(--rule);color:var(--paper-dim);border-radius:2px;transition:.15s}
+.fbtn:hover{background:var(--ink-3);color:var(--paper)}
+.fbtn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.fbtn[aria-pressed="true"]{background:var(--amber);color:var(--ink);border-color:var(--amber);font-weight:600}
+.fdiv{width:1px;background:var(--rule);margin:2px 6px}
+.items{display:grid;gap:1px;background:var(--rule-soft);border:1px solid var(--rule)}
+.item{background:var(--ink-2);padding:13px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:baseline}
+.item .tier{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px 2px;border-radius:2px;white-space:nowrap;align-self:start;margin-top:2px}
+.tier.do{background:rgba(88,196,163,.14);color:var(--jade);border:1px solid rgba(88,196,163,.35)}
+.tier.opt{background:rgba(242,169,60,.12);color:var(--amber);border:1px solid rgba(242,169,60,.3)}
+.tier.skip{background:rgba(224,85,85,.1);color:var(--red);border:1px solid rgba(224,85,85,.3)}
+.item .nm{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:20px;line-height:1.05;color:var(--paper)}
+.item .why{grid-column:2;font-size:13.3px;color:var(--paper-dim);line-height:1.55;max-width:74ch}
+.item .why b{color:var(--paper);font-weight:600}
+.item .when{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-align:right;white-space:nowrap;align-self:start;margin-top:4px}
+.item .when.book{color:var(--magenta)}
+@media (max-width:640px){.item{grid-template-columns:auto 1fr}.item .when{grid-column:2;text-align:left;margin-top:2px}.item .why{grid-column:1/-1}}
+.empty{background:var(--ink-2);padding:22px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* rail calc */
+.calc{border:1px solid var(--rule);background:var(--ink-2)}
+.calc-legs{display:grid}
+.leg-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule-soft);cursor:pointer}
+.leg-row:hover{background:rgba(242,169,60,.04)}
+.leg-row input{accent-color:var(--amber);width:15px;height:15px;cursor:pointer}
+.leg-row .lname{font-family:var(--mono);font-size:12.5px;color:var(--paper-dim)}
+.leg-row input:checked+.lname{color:var(--paper)}
+.leg-row .lyen{font-family:var(--mono);font-size:12.5px;color:var(--amber);font-variant-numeric:tabular-nums;white-space:nowrap}
+.leg-row .lnote{grid-column:2/-1;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:-4px}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule-soft)}
+.calc-out div{background:var(--ink-3);padding:15px 17px}
+.calc-out dt{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.calc-out dd{margin:0;font-family:var(--display);font-weight:700;font-size:27px;line-height:1;font-variant-numeric:tabular-nums}
+.calc-out dd small{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--paper-dim);margin-left:4px;letter-spacing:.06em}
+#verdict{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
+#verdict.win{color:var(--jade)}
+#verdict.lose{color:var(--red)}
+
+/* panels / tables */
+.panel{border:1px solid var(--rule);background:var(--ink-2);padding:clamp(17px,2.4vw,24px);margin-top:22px}
+.panel h3{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 12px;font-weight:500}
+.panel p{margin:0 0 12px;font-size:13.6px;color:var(--paper-dim);line-height:1.62}
+.panel p:last-child{margin-bottom:0}
+.panel p b{color:var(--paper);font-weight:600}
+table.ref{width:100%;border-collapse:collapse;font-size:13.4px}
+table.ref th{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:500;padding:0 14px 10px 0;border-bottom:1px solid var(--rule)}
+table.ref td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule-soft);color:var(--paper-dim);vertical-align:top}
+table.ref td:first-child{font-family:var(--display);font-size:17px;font-weight:600;text-transform:uppercase;color:var(--paper);white-space:nowrap;width:1%}
+table.ref td.t{font-family:var(--mono);font-size:11px;letter-spacing:.06em;white-space:nowrap;color:var(--amber)}
+table.ref tr.flag td.t{color:var(--magenta)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.cols{display:grid;gap:16px 34px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:20px}
+.cols p{margin:0;font-size:13.6px;color:var(--paper-dim);line-height:1.6}
+.cols p b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:5px;font-weight:500}
+
+footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--muted)}
+.foot-grid{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-end}
+.foot-grid p{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
+.foot-mark{font-family:var(--display);font-size:clamp(40px,9vw,110px);font-weight:800;text-transform:uppercase;line-height:.8;color:transparent;-webkit-text-stroke:1px var(--rule);margin:30px 0 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="gridbg"></div>
+  <div class="wrap">
+    <a class="back" href="../index.html">← Westbound · the dossier</a>
+    <p class="strip">
+      <span><span class="k">In</span> CAI · Cairo</span>
+      <span><span class="k">Fly Algeria</span> <span class="amb">ALG</span></span>
+      <span><span class="k">Out</span> TUN · Tunis</span>
+      <span><span class="k">Window</span> 19–25 Mar 2027</span>
+      <span><span class="k">Clock</span> UTC+1</span>
+    </p>
+    <h1 class="title">
+      <span class="l1">If they let you in</span>
+      <span class="l2">Algeria</span>
+    </h1>
+    <p class="subline">
+      <span>No visa, no stop</span><span class="sep">/</span><span>Decide by 15 January</span><span class="sep">/</span><span>Bring euros</span>
+    </p>
+    <dl class="instr">
+      <div><dt>Dates</dt><dd>7</dd></div>
+      <div><dt>Full days</dt><dd class="hot">5</dd></div>
+      <div><dt>Nights</dt><dd>6</dd></div>
+      <div><dt>Bases</dt><dd>2</dd></div>
+      <div><dt>€1 buys</dt><dd>150<span>or 275</span></dd></div>
+      <div><dt>Visa</dt><dd class="warn">Unsolved</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="section" id="visa">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">01</span> The only thing that matters</p>
+    <h2 class="head">No visa,<br>no stop</h2>
+    <p class="lede">Algeria is the best-value, least-visited country on this route, and <b>right now you can’t enter it</b>. Canadians need a visa issued before arrival. There is no tourist e-visa, whatever some sites sell. Everything after this section assumes it’s solved.</p>
+
+    <div class="cards">
+      <div class="card bad">
+        <h3>Ottawa</h3>
+        <div class="verdict bad">Works on paper, not from Asia</div>
+        <p>The <a href="https://www.ambalgott.com/visas" target="_blank" rel="noopener">embassy in Ottawa</a> covers Ontario. It takes applications <b>by mail, with the actual passports</b>: CAD 75 single entry, CAD 150 multiple, by money order or certified cheque, non-refundable.</p>
+        <p>Your passports are with you until April. Posting them home would strand you.</p>
+      </div>
+      <div class="card bad">
+        <h3>The embassies on your route</h3>
+        <div class="verdict bad">Mostly ruled out</div>
+        <p><b>Hanoi</b> (you’re there 19–26 January) won’t process foreigners without a local residence card. <b>Kuala Lumpur</b> only takes residents of Malaysia, Thailand and the Philippines. <b>Abu Dhabi</b> is out: Algeria cut ties with the UAE in September 2026.</p>
+        <p><b>Amman</b> is the one to try. Its visa page lists no residence rule, accepts a hotel booking or an agency certificate, and says files from organised tours are issued <b>within 48 hours</b>. <b>Cairo</b> is the backup: you have five working days there. Neither has confirmed it takes non-residents.</p>
+        <div class="fix"><b>What to do</b><strong>Email both this week</strong> with your dates, nationality and hotel bookings, and ask one question: will you accept a tourist application from Canadians who are not resident? Go through an Algerian agency, which can write the certificate Amman wants.</div>
+      </div>
+      <div class="card ">
+        <h3>Visa on arrival</h3>
+        <div class="verdict">Real, but for the south</div>
+        <p>Since 2023, travellers on a tour with a government-approved agency can get a visa at the airport if the trip is to <b>one of 24 southern provinces</b>. It was renewed for 2026–27. The agency files at least 15 days ahead.</p>
+        <p>Sources agree that Algiers, Tipaza and Constantine alone don’t qualify, and several describe a rule of thumb that about <b>70% of the trip</b> has to be in the south. A token night in Biskra probably isn’t enough.</p>
+        <div class="fix"><b>What to do</b>This is what the second plan below is built on: one night in Algiers, five in the <strong>M’Zab valley</strong>. Legal, different, and rather wonderful.</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>The decision date: 15 January</h3>
+      <p>If neither embassy has said yes <b>in writing</b> by about 15 January, choose: go south with an agency, or drop Algeria.</p>
+      <p>Dropping it is easy. <b>EgyptAir flies Cairo–Tunis non-stop every day</b>, about 3 hours 20 minutes, and the six nights slot straight into Tunisia, which has a Sahara of its own.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="audit">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">02</span> The time audit</p>
+    <h2 class="head">Six nights,<br>one Friday</h2>
+    <p class="lede">In from Cairo on Friday 19 March, out to Tunis on Thursday 25 March. The weekend here is <b>Friday and Saturday</b>, so you land on the quietest day of the week and the country opens on Sunday.</p>
+
+    <div class="figcap"><span>Fig. 1 — What the stop really contains</span><span><b>19–25 Mar · day by day</b></span></div>
+    <div class="scroller"><svg id="audit-chart" viewBox="0 0 1400 160" role="img" aria-label="Timeline of 19 to 25 March with an arrival on Friday, five full days, and a travel day to Tunis on Thursday." style="min-width:760px"></svg></div>
+    <p class="fignote"><i style="background:rgba(231,100,155,.6)"></i>In transit<i style="background:rgba(242,169,60,.35)"></i>Part day<i style="background:var(--amber)"></i>Full day</p>
+    <div class="cols">
+      <p><b>One hour back again</b>Cairo is UTC+2, Algeria UTC+1. Tunisia is the same, so nothing moves when you leave.</p>
+      <p><b>No holidays in the way</b>Ramadan and Eid are over. 19 March is Victory Day, a commemoration rather than a day off, and it’s a Friday anyway.</p>
+      <p><b>Weather</b>Algiers about 19°/10° with rain on seven or eight days of the month. Constantine sits at 650 metres: 16°/5°. Djémila and Timgad are at 1,000 metres and properly cold early. Ghardaïa is desert spring, warm by day and cool at night. Climate: <a href="https://weatherspark.com/" target="_blank" rel="noopener">WeatherSpark</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shapes">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">03</span> The open question</p>
+    <h2 class="head">North, or<br>south</h2>
+    <p class="lede">The visa decides this, not you. If an embassy says yes, go north: it’s the Roman and Ottoman trip you planned. If only an agency can get you in, go south.</p>
+
+    <div class="shapes">
+      <div class="shape pick">
+        <div class="shape-hd"><div class="shape-tag">With an embassy visa</div><p class="shape-name">Algiers &amp; Constantine</p></div>
+        <div class="chainrow"><span class="n">ALG</span><span class="a">→</span><span>Algiers <span class="n">×3</span></span><span class="a">→</span><span>Constantine <span class="n">×3</span></span><span class="a">→</span><span class="n">ALG</span></div>
+        <div class="shape-body"><p>The white city and its Casbah, the ruins at Tipaza on the sea, then a flight to <b>Constantine</b>, a city built on both sides of a gorge and joined by bridges.</p><p>From there, a day at <b>Djémila</b>: a whole Roman town folded into green mountains, with a museum full of mosaics and almost nobody in it.</p></div>
+        <dl class="shape-meta"><div><dt>Bases</dt><dd class="g">2</dd></div><div><dt>Roman sites</dt><dd class="g">2</dd></div><div><dt>Flights inside</dt><dd>2</dd></div><div><dt>Visa</dt><dd class="r">Embassy</dd></div></dl>
+      </div>
+      <div class="shape">
+        <div class="shape-hd"><div class="shape-tag">With an agency visa</div><p class="shape-name">The M’Zab valley</p></div>
+        <div class="chainrow"><span class="n">ALG</span><span class="a">→</span><span>Algiers <span class="n">×1</span></span><span class="a">→</span><span>Ghardaïa <span class="n">×5</span></span><span class="a">→</span><span class="n">ALG</span></div>
+        <div class="shape-body"><p>Five walled hill towns founded between the 11th and 14th centuries, each a cone of houses rising to one minaret. Le Corbusier came to take notes. The desert starts at the edge of town.</p><p>You’ll have a guide with you throughout, which the visa requires and Beni Isguen insists on anyway.</p></div>
+        <dl class="shape-meta"><div><dt>Bases</dt><dd class="g">2</dd></div><div><dt>In the south</dt><dd class="g">5 of 6</dd></div><div><dt>Flights inside</dt><dd>2</dd></div><div><dt>Visa</dt><dd class="g">On arrival</dd></div></dl>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>What’s cut either way</h3>
+      <p><b>The deep Sahara.</b> Djanet and Tassili n’Ajjer are the great prize of Algeria and need a week with an expedition outfit. Not this trip.</p>
+      <p><b>Oran and Tlemcen.</b> The west deserves its own visit, and part of it sits inside Canada’s “avoid” strip along the Moroccan border.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="run">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">04</span> Day by day</p>
+    <h2 class="head">Both versions,<br>laid out</h2>
+    <p class="lede">Museum and palace hours are typical ones. Fridays and midday prayers close things without notice.</p>
+
+    <div class="filters" id="dayToggle" style="margin-bottom:6px">
+      <button class="fbtn" data-plan="a" aria-pressed="true">Algiers & Constantine</button>
+      <button class="fbtn" data-plan="b" aria-pressed="false">The M’Zab valley</button>
+    </div>
+    <div class="days" id="days"></div>
+    <p class="fignote" style="margin-top:16px">Amber = on foot · <span style="color:var(--magenta)">Magenta = a road or air move</span> · <span style="color:var(--jade)">Jade = after dark</span></p>
+    <div class="panel">
+      <h3>Getting to Constantine</h3>
+      <p><b>Fly.</b> About an hour, several flights most days, roughly 6,000–12,000 dinars. <b>The train</b> from Agha takes around 7 hours in a modern carriage and is a fine way to see the country if you have the day. <b>Driving</b> is 4½–5 hours; Canada advises visitors not to drive themselves.</p>
+      <p><b>Leaving:</b> plan on Constantine–Algiers–Tunis on one Air Algérie ticket. Some fare sites show direct Constantine–Tunis flights and schedule sites list none, so check: a direct one saves half a day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="money">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">05</span> Two exchange rates</p>
+    <h2 class="head">The same euro,<br>twice</h2>
+    <p class="lede">The dinar has an official rate and a street rate, and the gap is enormous. On 24 December 2026 a euro was worth <b>149.71 dinars at the bank and about 275 at Square Port-Saïd</b> in central Algiers.</p>
+
+    <div class="figcap"><span>Fig. 2 — What €100 buys</span><span><b>24 Dec 2026 · dinars</b></span></div>
+    <div class="scroller"><svg id="rate-chart" viewBox="0 0 1400 190" role="img" aria-label="Bar chart: one hundred euros is 14,971 dinars at the official rate and about 27,500 dinars at the parallel rate." style="min-width:760px"></svg></div>
+    <p class="fignote">Bank of Algeria vs published street rate, buying side</p>
+    <div class="cols">
+      <p><b>What that means</b>Anything priced for locals (meals, taxis, museums) is cheap at the bank rate and almost silly at the other. Hotels that quote in euros or by card don’t change.</p>
+      <p><b>The legal position</b>Changing money in the street is <strong>against the law</strong>, even though it happens in the open next to the courthouse. Banks and the airport give the official rate and a receipt. That choice, and its risk, is yours.</p>
+      <p><b>Bring euros</b>Foreign cards work in big international hotels and little else, and ATMs are unreliable for visitors. Carry enough cash in euros for the whole stay.</p>
+      <p><b>Declare it</b>Dinars can’t be taken in or out. Declare foreign cash above the customs threshold (reported as about €1,000) on arrival and keep the slip for departure.</p>
+    </div>
+    <div style="height:22px"></div>
+    <div class="calc">
+      <div class="calc-legs" id="legs"></div>
+      <dl class="calc-out">
+        <div><dt>Ticked, for two</dt><dd id="ptp"></dd></div>
+        <div><dt>In Canadian dollars</dt><dd id="cad"></dd></div>
+        <div><dt>Per night, 6 nights</dt><dd id="perday"></dd></div>
+      </dl>
+    </div>
+    <p class="fignote">For two people · converted at the official rate, about 97 dinars to the Canadian dollar · excludes hotels, meals and flights into Algeria · guide, driver and fare figures are estimates</p>
+  </div>
+</section>
+
+<section class="section" id="worth">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">06</span> What’s actually worth doing</p>
+    <h2 class="head">Do, maybe,<br>don’t bother</h2>
+    <p class="lede">Sorted by place. Roman sites cost a few dollars and you may share them with a shepherd.</p>
+
+    <div class="filters" id="filters">
+      <button class="fbtn" data-city="all" aria-pressed="true">All</button>
+      <button class="fbtn" data-city="Algiers" aria-pressed="false">Algiers</button>
+      <button class="fbtn" data-city="Tipaza" aria-pressed="false">Tipaza</button>
+      <button class="fbtn" data-city="Constantine" aria-pressed="false">Constantine</button>
+      <button class="fbtn" data-city="Romans" aria-pressed="false">Romans</button>
+      <button class="fbtn" data-city="M’Zab" aria-pressed="false">M’Zab</button>
+      <span class="fdiv"></span>
+      <button class="fbtn" data-tier="do" aria-pressed="false">Do</button>
+      <button class="fbtn" data-tier="opt" aria-pressed="false">Maybe</button>
+      <button class="fbtn" data-tier="skip" aria-pressed="false">Don't bother</button>
+      <span class="fdiv"></span>
+      <button class="fbtn" data-book="1" aria-pressed="false">Needs booking</button>
+    </div>
+    <div class="items" id="items"></div>
+  </div>
+</section>
+
+<section class="section" id="sleep">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">07</span> Where to sleep and eat</p>
+    <h2 class="head">Few hotels,<br>good kitchens</h2>
+    <p class="lede">The choice at the top end is thin, and visa files need confirmed bookings for every night, so book refundable ones now. Prices are estimates, not quotes.</p>
+
+    <div class="tablewrap">
+    <table class="ref">
+      <thead><tr><th>Where</th><th>Hotel</th><th>About</th></tr></thead>
+      <tbody>
+        <tr><td>Algiers</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Sofitel+Algiers+Hamma+Garden" target="_blank" rel="noopener">Sofitel Algiers Hamma Garden</a><br>Beside the botanical garden, with one of the city’s few proper bars.</td><td class="t">€180–280</td></tr>
+        <tr><td>Algiers</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+El+Djazair+Algiers" target="_blank" rel="noopener">El Djazaïr (the old St George)</a><br>Moorish palace in gardens above the centre. Eisenhower ran a war from here.</td><td class="t">€170–260</td></tr>
+        <tr><td>Algiers</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+El+Aurassi+Algiers" target="_blank" rel="noopener">El Aurassi</a><br>A concrete slab with the best balcony view of the bay.</td><td class="t">€150–230</td></tr>
+        <tr><td>Constantine</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Constantine+Marriott+Hotel" target="_blank" rel="noopener">Constantine Marriott Hotel</a><br>The best full-service hotel in the east. Outside the old centre.</td><td class="t">€140–220</td></tr>
+        <tr><td>Constantine</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Novotel+Constantine" target="_blank" rel="noopener">Novotel Constantine</a><br>More central and simpler.</td><td class="t">€100–150</td></tr>
+        <tr><td>Constantine</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Cirta+Constantine" target="_blank" rel="noopener">Hôtel Cirta</a><br>Grand old Moorish-revival pile by the bridges.</td><td class="t">€90–150</td></tr>
+        <tr><td>Ghardaïa</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Ghardaia+palmeraie+guesthouse" target="_blank" rel="noopener">A palm-grove guesthouse</a><br>Your agency books it. You can’t stay inside Beni Isguen’s walls.</td><td class="t">Ask the agency</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cols">
+      <p><b>What to order</b>Couscous on a Friday, <strong>chorba frik</strong>, <strong>rechta</strong> noodles in Algiers, <strong>chakhchoukha</strong> in Constantine (torn flatbread under a spiced stew), and <strong>garantita</strong>, a hot chickpea flan in a baguette that costs almost nothing.</p>
+      <p><b>Algiers</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Tantonville+Algiers" target="_blank" rel="noopener">Le Tantonville</a> is the old theatre café by the opera. Fish at <a href="https://www.google.com/maps/search/?api=1&amp;query=La+P%C3%AAcherie+Alger" target="_blank" rel="noopener">La Pêcherie</a> by the port. For a Casbah lunch inside an Ottoman house, <a href="https://www.google.com/maps/search/?api=1&amp;query=Dar+El+Mahroussa+Casbah+Algiers" target="_blank" rel="noopener">Dar El Mahroussa</a> pairs it with a guided walk.</p>
+      <p><b>Tipaza</b>Grilled fish at the little port, thirty steps from the ruins.</p>
+      <p><b>Drink</b>Mostly big hotels and a few licensed restaurants. Ghardaïa is dry. Buy Constantine’s <strong>jawzia</strong>, a walnut and honey nougat, instead.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="safety">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">08</span> Safe enough, watched closely</p>
+    <h2 class="head">The rules<br>are real</h2>
+    <p class="lede">Canada rates Algeria <b>“exercise a high degree of caution”</b> (updated 1 December 2026). Every place on this page is outside its “avoid” zones. The friction here is officialdom, not crime.</p>
+
+    <div class="cards">
+      <div class="card bad">
+        <h3>Where not to go</h3>
+        <div class="verdict bad">Hard lines</div>
+        <p>Avoid all travel within 200 km of Mali, Mauritania and Niger, and within 50 km of Libya, Morocco and Tunisia, except the N44 road to the Oum Tboul crossing.</p>
+        <p>Overland to Tunisia is allowed on that one road, but it’s a long day and the border is slow. Fly.</p>
+      </div>
+      <div class="card bad">
+        <h3>Cameras</h3>
+        <div class="verdict bad">The easiest way to get into trouble</div>
+        <p>Never point one at police, soldiers, checkpoints, ports or government buildings. <b>Drones are banned</b> without a permit and will be taken from you: leave it out of your bag. In the M’Zab, never photograph people.</p>
+      </div>
+      <div class="card ">
+        <h3>Getting around</h3>
+        <div class="verdict">Use the hotel’s car</div>
+        <p>Canada advises hotel taxis over street ones, no intercity buses, and no travel after dark. <b>Yassir</b> is the local ride app; check the plate. The Algiers metro is fine by day.</p>
+        <p>Foreigners visiting Djémila and Timgad are sometimes asked for a permit or given an escort. A guide sorts it out; ask yours before you set off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="admin">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">09</span> Ground rules</p>
+    <h2 class="head">Before you land</h2>
+    <p class="lede">What to sort, and when.</p>
+
+    <div class="tablewrap">
+    <table class="ref">
+      <thead><tr><th>Item</th><th>What to do</th><th>When</th></tr></thead>
+      <tbody>
+        <tr class="flag"><td>Visa</td><td>Email the embassies in <a href="https://embamman.mfa.gov.dz/services-for-foreigners/entry-visa-to-algeria" target="_blank" rel="noopener">Amman</a> and <a href="https://embcairo.mfa.gov.dz/" target="_blank" rel="noopener">Cairo</a>, and at least one approved agency.</td><td class="t">This week</td></tr>
+        <tr class="flag"><td>Go or no-go</td><td>Embassy visa, agency visa, or Tunisia instead.</td><td class="t">15 Jan</td></tr>
+        <tr><td>Visa file</td><td>Passport with six months left, two photos, two forms, hotel or agency certificate for every night, insurance, proof of income.</td><td class="t">January</td></tr>
+        <tr class="flag"><td>Agency route</td><td>File must be in at least 15 days before landing; give it a month.</td><td class="t">By 20 Feb</td></tr>
+        <tr class="flag"><td>Euros</td><td>Cash for the whole stay, clean notes.</td><td class="t">Before Cairo</td></tr>
+        <tr><td>Polio booster</td><td>Canada recommends one adult booster for Algeria, added 1 December 2026. Hepatitis A as well.</td><td class="t">Ask a clinic</td></tr>
+        <tr><td>Airport</td><td>About 20 km out, 30–45 minutes. Have the hotel meet you.</td><td class="t">Book ahead</td></tr>
+        <tr><td>SIM</td><td>Mobilis, Djezzy or Ooredoo, with your passport.</td><td class="t">On arrival</td></tr>
+        <tr><td>Stamps</td><td>Israeli stamps can mean refusal. No rule was found against Moroccan ones.</td><td class="t">Check</td></tr>
+        <tr><td>Clothes</td><td>Conservative everywhere, long sleeves and trousers in Ghardaïa.</td><td class="t">Every day</td></tr>
+        <tr><td>Emergency</td><td>Police 17 or 1548 · ambulance and fire 14 · gendarmerie 1055.</td><td class="t">—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cols">
+      <p><b>The surprise</b>How glad people are to see you. Algeria gets very few leisure visitors, and strangers will stop to ask why you came, then insist on coffee.</p>
+      <p><b>Language</b>French gets you everywhere, English gets you a little further each year, and “saha” is thank you.</p>
+    </div>
+    <div class="panel">
+      <h3>Sources</h3>
+      <p><a href="https://www.ambalgott.com/visas" target="_blank" rel="noopener">Embassy in Ottawa</a> · <a href="https://amb-algerie.vn/visas-of-entry-in-algeria?l=en" target="_blank" rel="noopener">Embassy in Hanoi</a> · <a href="https://embkualalumpur.mfa.gov.dz/services-for-foreigners/entry-visa-to-algeria-1" target="_blank" rel="noopener">Embassy in Kuala Lumpur</a> · <a href="https://embamman.mfa.gov.dz/services-for-foreigners/entry-visa-to-algeria" target="_blank" rel="noopener">Embassy in Amman</a> · <a href="https://tourismalgeria.com/algeria-visa-news.html" target="_blank" rel="noopener">Visa news</a> · <a href="https://www.mosaicnorthafrica.com/do-i-need-a-visa-to-travel-to-algeria/" target="_blank" rel="noopener">The 70% rule</a> · <a href="https://travel.gc.ca/destinations/algeria" target="_blank" rel="noopener">Canada advisory</a> · <a href="https://observalgerie.com/2026/12/24/economie/l-euro-baisse-legerement-face-au-dinar-algerien-sur-le-marche-noir-83/" target="_blank" rel="noopener">Exchange rates</a> · <a href="https://www.hostelworld.com/blog/africa/algeria/ghardaia/" target="_blank" rel="noopener">Ghardaïa</a> · <a href="https://www.directflights.com/CAI-TUN" target="_blank" rel="noopener">Cairo–Tunis flights</a>. Hotel, guide, driver and domestic fare figures are estimates and weren’t confirmed for March 2027.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid"><p>Westbound · Algeria</p><p>19–25 Mar 2027 · Cairo in, Tunis out</p><p>Checked 25 Dec 2026 — the visa route is unconfirmed</p></div>
+    <p class="foot-mark">Casbah → Djémila</p>
+  </div>
+</footer>
+<script>
+const DAYS_A=[{"d": "Fri 19", "w": "Arrive", "name": "Algiers", "sub": "From Cairo, about 4 hours", "meta": "Night 1", "slots": [{"h": "Houari Boumediene", "p": "Hotel car into town. It’s Friday, so the streets are half asleep until late afternoon.", "m": 1}, {"h": "Evening", "p": "Rue Didouche Mourad and the <a href=\"https://www.google.com/maps/search/?api=1&amp;query=La+Grande+Poste+Alger\" target=\"_blank\" rel=\"noopener\">Grande Poste<\/a> as everyone comes out to walk.", "n": 1}]}, {"d": "Sat 20", "w": "Full", "name": "The Casbah", "sub": "With a guide", "meta": "Night 2", "slots": [{"h": "09:30 · Down through the Casbah", "p": "Start at the Citadel and go downhill with a licensed guide. Ottoman palaces behind blank walls, workshops, and the lanes where the Battle of Algiers happened. Three to four hours."}, {"h": "14:00 · Ketchaoua Mosque", "p": "Back at the bottom, between prayers."}, {"h": "17:30 · Notre-Dame d’Afrique", "p": "The basilica on the cliff, for the sun going into the bay. The line over the altar asks the Virgin to pray for Muslims too."}]}, {"d": "Sun 21", "w": "Full", "name": "Tipaza", "sub": "Romans by the sea", "meta": "Night 3", "slots": [{"h": "09:00 · West along the coast", "p": "About 1½ hours by hired car, roughly €70–100 for the day.", "m": 1}, {"h": "10:30 · The ruins", "p": "A Roman port on a pine headland, with waves breaking under the basilica. Camus wrote his best pages here."}, {"h": "13:30 · Lunch at the port", "p": "Whatever came off the boat. Then the <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Royal+Mausoleum+of+Mauretania\" target=\"_blank\" rel=\"noopener\">Royal Mausoleum of Mauretania<\/a> on the way back."}]}, {"d": "Mon 22", "w": "Move", "name": "To Constantine", "sub": "Garden, cable car, evening flight", "meta": "Night 4", "slots": [{"h": "09:30 · Jardin d’Essai", "p": "A jungle of a botanical garden, then the <a href=\"https://www.google.com/maps/search/?api=1&amp;query=T%C3%A9l%C3%A9ph%C3%A9rique+M%C3%A9morial+Alger\" target=\"_blank\" rel=\"noopener\">cable car<\/a> up to the concrete palms of the Martyrs’ Memorial."}, {"h": "18:00 · Fly east", "p": "About an hour. Check the last flight before you book the hotel.", "m": 1}]}, {"d": "Tue 23", "w": "Full", "name": "Constantine", "sub": "Bridges over nothing", "meta": "Night 5", "slots": [{"h": "09:00 · Sidi M’Cid", "p": "A suspension footpath-and-road bridge 175 metres above the Rhumel. It moves. Walk it anyway."}, {"h": "10:30 · Ahmed Bey Palace", "p": "The last bey’s courtyards and painted walls, finished just before the French arrived."}, {"h": "14:00 · Emir Abdelkader Mosque", "p": "Vast, modern, and open to visitors outside prayers. Then the city cable car across the gorge."}, {"h": "Chakhchoukha", "p": "In the city that does it best.", "n": 1}]}, {"d": "Wed 24", "w": "Full", "name": "Djémila", "sub": "A Roman town, nearly to yourselves", "meta": "Night 6", "slots": [{"h": "08:30 · Into the hills", "p": "About 2 hours each way with a driver.", "m": 1}, {"h": "Three hours in Cuicul", "p": "Two forums, a theatre, streets you walk down, and a museum lined floor to ceiling with mosaics. The museum may close for lunch."}, {"h": "Or Timgad", "p": "Trajan’s perfect grid, 2 to 2½ hours the other way. Pick one; both in a day is a car journey with ruins in it."}]}, {"d": "Thu 25", "w": "Depart", "name": "To Tunis", "sub": "Through Algiers", "meta": "Fly out", "slots": [{"h": "Early flight west", "p": "Constantine to Algiers, then Algiers to Tunis, about 1 hour 20. Keep it on one ticket.", "m": 1}]}];
+const DAYS_B=[{"d": "Fri 19", "w": "Arrive", "name": "Algiers", "sub": "Visa at the airport", "meta": "Night 1", "slots": [{"h": "Houari Boumediene", "p": "The agency’s person meets you with the authorisation. The visa is stamped here; have the fee in cash.", "m": 1}, {"h": "Evening", "p": "A walk along Didouche Mourad.", "n": 1}]}, {"d": "Sat 20", "w": "Move", "name": "To the M’Zab", "sub": "Casbah, then south", "meta": "Night 2", "slots": [{"h": "09:30 · The Casbah", "p": "With a guide, downhill, three hours."}, {"h": "Late afternoon · Fly to Ghardaïa", "p": "About 1½ hours. Air Algérie goes most days, one to three flights.", "m": 1}]}, {"d": "Sun 21", "w": "Full", "name": "Ghardaïa", "sub": "The market town", "meta": "Night 3", "slots": [{"h": "Morning · Market square", "p": "Arcades, carpets, dates, and men in pleated white trousers doing serious business."}, {"h": "Afternoon · Melika", "p": "Up to the whitewashed tombs of Sidi Aïssa, looking like melted candles, with the whole valley below."}, {"h": "A palm-grove dinner", "p": "Ask the agency for a house in the oasis rather than a hotel dining room.", "n": 1}]}, {"d": "Mon 22", "w": "Full", "name": "Beni Isguen", "sub": "The strictest of the five", "meta": "Night 4", "slots": [{"h": "Morning", "p": "A local guide is compulsory. No photographs of people, no smoking, covered arms and legs."}, {"h": "Late afternoon · The auction", "p": "Goods are walked around the square and bid on with a nod."}]}, {"d": "Tue 23", "w": "Full", "name": "El Atteuf", "sub": "The oldest town", "meta": "Night 5", "slots": [{"h": "Sidi Brahim Mosque", "p": "Small, white, hand-shaped, half underground. You can see exactly what Le Corbusier took home to Ronchamp."}, {"h": "The palm groves", "p": "Channels that divide floodwater fairly between every garden, built centuries ago and still working."}]}, {"d": "Wed 24", "w": "Full", "name": "The dunes", "sub": "Out into the sand", "meta": "Night 6", "slots": [{"h": "South by 4×4", "p": "Your agency will have a favourite spot; sunset there, tea on a fire, back late.", "m": 1}]}, {"d": "Thu 25", "w": "Depart", "name": "To Tunis", "sub": "Through Algiers", "meta": "Fly out", "slots": [{"h": "Ghardaïa → Algiers → Tunis", "p": "Take the first flight north and leave a wide gap. Confirm Thursday’s times before booking.", "m": 1}]}];
+const ITEMS=[{"c": "Algiers", "t": "do", "n": "The Casbah with a licensed guide", "w": "It’s a living, crumbling, hillside maze, and a guide opens doors you’d walk past. Half-day tours start around USD 30–50.", "when": "Morning", "q": "Casbah of Algiers", "b": 1}, {"c": "Algiers", "t": "do", "n": "Notre-Dame d’Afrique at sunset", "w": "The bay, the stadium roar from Bab El Oued, and one of the kinder inscriptions in any church.", "when": "Before sunset", "q": "Notre Dame d'Afrique Algiers"}, {"c": "Algiers", "t": "do", "n": "Jardin d’Essai and the Memorial", "w": "Giant figs and dragon trees, then a cable car straight up to the three concrete palms.", "when": "Morning", "q": "Jardin d'Essai du Hamma"}, {"c": "Algiers", "t": "do", "n": "Djamaa El Djazaïr", "w": "The third-largest mosque in the world with the tallest minaret, 265 metres. Visits run outside prayers.", "when": "Check hours", "q": "Djamaa el Djazaïr"}, {"c": "Algiers", "t": "opt", "n": "Bardo Museum of Algiers", "w": "Prehistory and ethnography in an Ottoman villa. Not the famous Bardo; that one’s next week.", "when": "Not Fridays", "q": "Musée National du Bardo Alger"}, {"c": "Algiers", "t": "opt", "n": "A drink with a view", "w": "The Sofitel and El Aurassi bars are most of the nightlife there is.", "when": "Evening", "q": "Hotel El Aurassi Algiers"}, {"c": "Algiers", "t": "skip", "n": "A day trip to Oran", "w": "Four hours each way for a city that wants two days.", "when": ""}, {"c": "Tipaza", "t": "do", "n": "Tipasa archaeological park", "w": "Ruins, pines and sea. The best half-day in the north.", "when": "2–3 hours", "q": "Tipasa Archaeological Park"}, {"c": "Tipaza", "t": "opt", "n": "Royal Mausoleum of Mauretania", "w": "A huge stone cone on a ridge, said to hold Cleopatra’s daughter. Combine it with Tipaza.", "when": "45 min", "q": "Royal Mausoleum of Mauretania"}, {"c": "Constantine", "t": "do", "n": "Sidi M’Cid bridge", "w": "The view that makes people go quiet.", "when": "Any time", "q": "Sidi M'Cid Bridge"}, {"c": "Constantine", "t": "do", "n": "Ahmed Bey Palace", "w": "Three gardens, hundreds of columns, and murals of everywhere the bey travelled.", "when": "Sun–Thu", "q": "Palais Ahmed Bey Constantine"}, {"c": "Constantine", "t": "do", "n": "Emir Abdelkader Mosque", "w": "Go inside: it’s one of the few great mosques here that welcomes visitors.", "when": "Not at prayers", "q": "Mosquée Emir Abdelkader Constantine"}, {"c": "Constantine", "t": "opt", "n": "A hammam in the old town", "w": "Hours split by men and women. Ask your guide which one and when.", "when": "1½ hours"}, {"c": "Romans", "t": "do", "n": "Djémila", "w": "If you see one site in Algeria, see this one. About 500 dinars; open roughly 08:30–17:00.", "when": "Half a day", "q": "Djemila Roman Ruins", "b": 1}, {"c": "Romans", "t": "opt", "n": "Timgad", "w": "Bigger, flatter and more geometric, with a theatre that still hosts a festival.", "when": "Instead of Djémila", "q": "Timgad Roman Ruins", "b": 1}, {"c": "Romans", "t": "skip", "n": "Both in one day", "w": "Six or seven hours on the road.", "when": ""}, {"c": "M’Zab", "t": "do", "n": "Beni Isguen’s auction", "w": "Late afternoon, with a guide. It isn’t staged.", "when": "Not Fridays", "q": "Beni Isguen"}, {"c": "M’Zab", "t": "do", "n": "Sidi Brahim, El Atteuf", "w": "Ten minutes that explain half of modern architecture.", "when": "Morning", "q": "El Atteuf Ghardaia"}, {"c": "M’Zab", "t": "opt", "n": "Tafilelt", "w": "A new eco-town built the old way, on the hill above Beni Isguen.", "when": "1 hour", "q": "Tafilelt Ghardaia"}];
+const COSTS=[{"n": "Casbah guide", "d": 9000, "note": "Estimate · about €60 at the bank rate", "def": true}, {"n": "Car and driver, Tipaza day", "d": 12700, "note": "Estimate · about €85", "def": true}, {"n": "Flights Algiers ↔ Constantine ×2", "d": 36000, "note": "Estimate · 6,000–12,000 each way, each", "def": true}, {"n": "Car and driver, Djémila day", "d": 15000, "note": "Estimate · about €100", "def": true}, {"n": "Site and museum tickets", "d": 4000, "note": "Most are 200–500 dinars", "def": true}, {"n": "Hotel cars and taxis", "d": 12000, "note": "Estimate, including the airport", "def": true}, {"n": "SIM cards ×2", "d": 3000, "note": "Estimate", "def": true}, {"n": "Embassy visas ×2", "d": 14550, "note": "CAD 75 each, Ottawa’s single-entry fee"}, {"n": "Visa-on-arrival stamp ×2", "d": 20000, "note": "Reported as 10,000 each for 3–7 days; agency fee is extra"}, {"n": "Swap: Timgad instead", "d": 18000, "note": "Estimate · longer drive"}];
+const CUR={"code": "DZD", "cad": 0.010309278350515464, "nights": 6};
+const AUDIT={"days": 7, "names": ["Fri 19", "Sat 20", "Sun 21", "Mon 22", "Tue 23", "Wed 24", "Thu 25"], "notes": ["Weekend", "Weekend", "Working week", "", "", "", "To Tunis"], "segs": [[0, 14, "t"], [14, 24, "p"], [24, 48, "f"], [48, 72, "f"], [72, 96, "f"], [96, 120, "f"], [120, 144, "f"], [144, 168, "t"]]};
+
+let CURRENT_PLAN='a';
+function renderDays(){
+  const DAYS=CURRENT_PLAN==='a'?DAYS_A:DAYS_B;
+  document.getElementById('days').innerHTML=DAYS.map(D=>`
+  <div class="day">
+    <button class="day-btn" aria-expanded="false">
+      <span class="day-date">${D.d}<small>${D.w}</small></span>
+      <span><span class="day-name">${D.name}</span><span class="day-sub">${D.sub}</span></span>
+      <span class="day-meta">${D.meta}<span class="chev">▾</span></span>
+    </button>
+    <div class="day-body"><div class="day-inner"><div class="day-pad"><div class="slots">
+      ${D.slots.map(s=>`<div class="slot${s.m?' move':''}${s.n?' night':''}"><h4>${s.h}</h4><p>${s.p}</p></div>`).join('')}
+    </div></div></div></div>
+  </div>`).join('');
+  document.querySelectorAll('.day-btn').forEach(b=>b.addEventListener('click',()=>{
+    const open=b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded',open?'true':'false');
+  }));
+  document.querySelector('.day').classList.add('open');
+  document.querySelector('.day-btn').setAttribute('aria-expanded','true');
+}
+document.getElementById('dayToggle').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn'); if(!b) return;
+  CURRENT_PLAN=b.dataset.plan;
+  document.querySelectorAll('#dayToggle .fbtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  renderDays(); if(typeof redraw==='function')redraw();
+});
+renderDays();
+
+const TIERLBL={do:'Do',opt:'Maybe',skip:'Skip'};
+let FC='all',FT=null,FB=false;
+function renderItems(){
+  const list=ITEMS.filter(x=>(FC==='all'||x.c===FC)&&(!FT||x.t===FT)&&(!FB||x.b));
+  const host=document.getElementById('items');
+  if(!list.length){host.innerHTML='<div class="empty">No entries match those filters.</div>';return}
+  host.innerHTML=list.map(x=>`
+    <div class="item">
+      <span class="tier ${x.t}">${TIERLBL[x.t]}</span>
+      <span class="nm">${x.n}</span>
+      <span class="when${x.b?' book':''}">${x.when||'&nbsp;'}</span>
+      <span class="why">${x.w}${x.q?` <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">Map</a>`:''}</span>
+    </div>`).join('');
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn'); if(!b) return;
+  if(b.dataset.city){FC=b.dataset.city}
+  else if(b.dataset.tier){FT=FT===b.dataset.tier?null:b.dataset.tier}
+  else if(b.dataset.book){FB=!FB}
+  document.querySelectorAll('#filters .fbtn').forEach(x=>{
+    let on=false;
+    if(x.dataset.city)on=x.dataset.city===FC;
+    if(x.dataset.tier)on=x.dataset.tier===FT;
+    if(x.dataset.book)on=FB;
+    x.setAttribute('aria-pressed',on?'true':'false');
+  });
+  renderItems();
+});
+renderItems();
+
+/* time audit: SEGS in hours from midnight of the first day */
+(function(){
+  const svg=document.getElementById('audit-chart'),W=1400,pad=40,y=64,h=54,N=AUDIT.days,x=v=>pad+v/(N*24)*(W-2*pad);
+  const C={t:'rgba(231,100,155,.6)',p:'rgba(242,169,60,.35)',f:'var(--amber)',e:'var(--jade)'};
+  let s='';
+  AUDIT.segs.forEach(([a,b,c])=>{s+=`<rect x="${x(a)}" y="${y}" width="${x(b)-x(a)-1}" height="${h}" fill="${C[c]}"/>`});
+  for(let d=0;d<=N;d++){
+    s+=`<line x1="${x(d*24)}" y1="${y-6}" x2="${x(d*24)}" y2="${y+h+6}" class="axs"/>`;
+    if(d<N)s+=`<text x="${x(d*24+12)}" y="${y-16}" class="lbl-p" text-anchor="middle">${AUDIT.names[d]}</text><text x="${x(d*24+12)}" y="${y+h+26}" class="lbl" text-anchor="middle">${AUDIT.notes[d]||''}</text>`;
+  }
+  svg.innerHTML=s;
+})();
+
+/* bars: one pair per day, the active plan lit */
+function bars(id,rows,max,unit,na,nb){
+  const svg=document.getElementById(id),W=1400,H=300,pl=60,pr=30,pt=30,pb=56,gw=(W-pl-pr)/rows.length,y=v=>pt+(1-v/max)*(H-pt-pb);
+  let s='';
+  for(let v=0;v<=max;v+=max/4)s+=`<line x1="${pl}" y1="${y(v)}" x2="${W-pr}" y2="${y(v)}" class="axs"/><text x="${pl-10}" y="${y(v)+4}" class="lbl" text-anchor="end">${v}${unit}</text>`;
+  rows.forEach(([lab,a,b],i)=>{
+    const x0=pl+i*gw,bw=gw*.24;
+    [[a,'a',.22],[b,'b',.54]].forEach(([v,k,o])=>{
+      const on=CURRENT_PLAN===k,xx=x0+gw*o;
+      s+=`<rect x="${xx}" y="${y(v)}" width="${bw}" height="${H-pb-y(v)}" fill="${on?'var(--amber)':'rgba(242,169,60,.3)'}" rx="1"/><text x="${xx+bw/2}" y="${y(v)-7}" class="${on?'lbl-a':'lbl'}" text-anchor="middle">${v}${unit}</text>`;
+    });
+    s+=`<text x="${x0+gw/2}" y="${H-pb+24}" class="lbl-p" text-anchor="middle">${lab}</text>`;
+  });
+  s+=`<line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" class="ax"/><text x="${W-pr}" y="16" class="lbl-a" text-anchor="end">Lit: ${CURRENT_PLAN==='a'?na:nb}</text>`;
+  svg.innerHTML=s;
+}
+
+document.getElementById('legs').innerHTML=COSTS.map((l,i)=>`
+  <label class="leg-row"><input type="checkbox" data-i="${i}" ${l.def?'checked':''}><span class="lname">${l.n}</span><span class="lyen">${l.d.toLocaleString('en-CA')} ${CUR.code}</span>${l.note?`<span class="lnote">${l.note}</span>`:''}</label>`).join('');
+function calcTotals(){
+  let t=0; document.querySelectorAll('#legs input').forEach(c=>{if(c.checked)t+=COSTS[+c.dataset.i].d});
+  const cad=t*CUR.cad, f=n=>Math.round(n).toLocaleString('en-CA');
+  document.getElementById('ptp').innerHTML=`${f(t)}<small>${CUR.code}</small>`;
+  document.getElementById('cad').innerHTML=`$${f(cad)}<small>CAD</small>`;
+  document.getElementById('perday').innerHTML=`$${f(cad/CUR.nights)}<small>CAD</small>`;
+}
+document.getElementById('legs').addEventListener('change',calcTotals); calcTotals();
+
+(function(){const s=document.getElementById('rate-chart'),W=1400,x=v=>230+v/30000*(W-330);
+s.innerHTML=[['At the bank',14971,'14,971 dinars','rgba(242,169,60,.4)'],['In the street',27500,'about 27,500 dinars','var(--amber)']].map(([l,v,t,c],i)=>`<text x="20" y="${58+i*74}" class="lbl-p" style="font-size:15px">${l}</text><rect x="230" y="${28+i*74}" width="${x(v)-230}" height="48" fill="${c}"/><text x="${x(v)-14}" y="${58+i*74}" text-anchor="end" class="lbl-p" style="font-size:15px;fill:${i?'var(--ink)':'var(--paper)'};font-weight:600">${t}</text>`).join('');})();
+</script>
+</body>
+</html>

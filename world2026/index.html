@@ -360,7 +360,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
       </div>
       <div class="scroller">
         <svg id="clock" viewBox="0 0 1400 392" role="img"
-             aria-label="Step chart of the traveller's UTC offset across about 171 days: from UTC minus 4 in Toronto, a jump to UTC plus 9 in Japan across the date line, then a long descending staircase through Asia, the Gulf and the Mediterranean down to UTC plus 1, before returning to UTC minus 4 in Toronto."></svg>
+             aria-label="Step chart of the traveller's UTC offset across about 171 days: from UTC minus 4 in Toronto, a jump to UTC plus 9 in Japan across the date line, then a long descending staircase through Asia, the Gulf and the Mediterranean down to UTC plus 0, before returning to UTC minus 4 in Toronto."></svg>
       </div>
       <p class="hint">Scroll the chart sideways →</p>
 
@@ -484,7 +484,7 @@ S("jordan","Jordan","AMM","Amman",31.95,35.93,3,"UTC+3","2027-03-06","2027-03-11
 S("egypt","Egypt","CAI","Cairo",30.04,31.24,2,"UTC+2","2027-03-11","2027-03-19","w",["Cairo", "Luxor", "Aswan"],"Mid-March is warm but not yet hot. Ramadan is over, so sites are back to normal hours; the tail of the Eid holiday may still be busy on your first day or two.","Abu Simbel at opening time, ahead of the first convoy from Aswan."),
 S("algeria","Algeria","ALG","Algiers",36.75,3.06,1,"UTC+1","2027-03-19","2027-03-25","n",["Algiers", "Tipaza", "Constantine"],"Late March is spring on the Mediterranean coast — mild and green, with the odd shower. Canadians need a visa arranged in advance; there is no e-visa.","The Casbah of Algiers, the Roman ruins at Tipaza on the sea, and Constantine’s bridges over the gorge."),
 S("tunisia","Tunisia","TUN","Tunis",36.81,10.18,1,"UTC+1","2027-03-25","2027-03-30","se",["Tunis", "Kairouan", "El Jem"],"Late March is mild and green around Tunis, about 19°C by day with the odd shower, and drier and warmer inland. It also breaks up the journey to Morocco, which has no direct flights from Algeria.","The ruins of Carthage, blue-and-white Sidi Bou Said, and the Roman amphitheatre at El Jem."),
-S("morocco","Morocco","CMN","Casablanca",33.57,-7.59,1,"UTC+1","2027-03-30","2027-04-07","w",["Marrakech", "Sahara", "Fes"],"Early April is Moroccan spring, well after Ramadan — green Atlas foothills, desert nights cool rather than freezing. It is the last stop: Casablanca has a non-stop flight home to Toronto.","A camel into the Erg Chebbi dunes for a night under the Sahara sky.")
+S("morocco","Morocco","CMN","Casablanca",33.57,-7.59,0,"UTC+0","2027-03-30","2027-04-07","w",["Marrakech", "Sahara", "Fes"],"Early April is Moroccan spring, well after Ramadan — green Atlas foothills, desert nights cool rather than freezing. It is the last stop: Casablanca has a non-stop flight home to Toronto.","A camel into the Erg Chebbi dunes for a night under the Sahara sky.")
 ];
 
 /* ============ HELPERS ============ */
@@ -623,7 +623,7 @@ function buildClock(){
     `<text class="clk-note fadein" x="${(jumpX+12).toFixed(1)}" y="${(y(9)-14).toFixed(1)}">↑ DATE LINE · ONE CALENDAR DAY GONE</text>`+
     `<text class="clk-label fadein" x="${x('2026-10-18').toFixed(1)}" y="${(y(-4)+20).toFixed(1)}">TORONTO · DEPART</text>`+
     `<text class="clk-label fadein" x="${(W-R).toFixed(1)}" y="${(y(ORIGIN.utcBack)+20).toFixed(1)}" text-anchor="end">TORONTO · HOME</text>`+
-    `<text class="clk-label fadein" x="${((x(FB.arrive)+x(FB.depart))/2).toFixed(1)}" y="${(y(FB.utc)+22).toFixed(1)}" text-anchor="middle" style="fill:var(--jade)">UTC${FB.utc>=0?'+':'\u2212'}${Math.abs(FB.utc)} · FURTHEST BACK</text>`;
+    `<text class="clk-label fadein" x="${(FB===STOPS[STOPS.length-1]?x(FB.depart)-10:(x(FB.arrive)+x(FB.depart))/2).toFixed(1)}" y="${(y(FB.utc)+22).toFixed(1)}" text-anchor="${FB===STOPS[STOPS.length-1]?'end':'middle'}" style="fill:var(--jade)">UTC${FB.utc>=0?'+':'\u2212'}${Math.abs(FB.utc)} · FURTHEST BACK</text>`;
   svg.innerHTML=g+hits+marks+`<path class="clk-line draw" id="clkline" d="${d}"/>`+jump+labels+notes;
   const line=svg.querySelector('#clkline'),jumpEl=svg.querySelector('.clk-jump');
   [line,jumpEl].forEach(el=>el.style.setProperty('--len',el.getTotalLength()));
@@ -692,7 +692,10 @@ const PAGES={
   india:'countries/india.html',
   uae:'countries/uae.html',
   oman:'countries/oman.html',
+  jordan:'countries/jordan.html',
   egypt:'countries/egypt.html',
+  algeria:'countries/algeria.html',
+  tunisia:'countries/tunisia.html',
   morocco:'countries/morocco.html'
 };
 function buildMap(){
