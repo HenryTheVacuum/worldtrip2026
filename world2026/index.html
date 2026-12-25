@@ -310,7 +310,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 .pagelink:hover{border-bottom-color:var(--amber)}
 .pagepending{font-family:var(--mono);font-size:12px;color:var(--paper-dim)}
 .ship{pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
-.ship-hull{fill:var(--amber);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
+.ship-hull{fill:#2F7BEA;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
 .ship-deck{fill:#fff;stroke:var(--ink);stroke-width:.7;stroke-linejoin:round}
 .ship-funnel{fill:var(--magenta);stroke:var(--ink);stroke-width:.7}
 .ship-win{fill:none;stroke:#2B6F8F;stroke-width:1.1;stroke-dasharray:1.4 1.3}
@@ -819,10 +819,10 @@ function buildMap(){
       return [A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,B[0]-A[0],B[1]-A[1]];};
     return {x1:P[0][0],y1:P[0][1],x2:P[P.length-1][0],y2:P[P.length-1][1],d,at,len:cum[cum.length-1]};
   };
-  // a short hop drawn as a deep, round U under the two dots, so there is room for its arrow and time
-  const DIP={nepal:34};
+  // a short hop drawn as a round U under the two dots, so there is room for its arrow and time
+  const DIP={nepal:22};
   const dipPts=(a,b,h)=>{
-    const [x1,y1]=PXY(a),[x2,y2]=PXY(b),k=Math.sign(x2-x1)*7,ax=x1-k,ay=y1+h,bx=x2+k,by=y2+h;
+    const [x1,y1]=PXY(a),[x2,y2]=PXY(b),k=Math.sign(x2-x1)*3,ax=x1-k,ay=y1+h,bx=x2+k,by=y2+h;
     const at=t=>{const u=1-t,f=(p,q,r,s)=>u*u*u*p+3*u*u*t*q+3*u*t*t*r+t*t*t*s,g=(p,q,r,s)=>u*u*(q-p)+2*u*t*(r-q)+t*t*(s-r);
       return [f(x1,ax,bx,x2),f(y1,ay,by,y2),g(x1,ax,bx,x2),g(y1,ay,by,y2)];};
     return {x1,y1,x2,y2,at,d:`M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${ax.toFixed(1)} ${ay.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`};
@@ -1145,12 +1145,12 @@ document.addEventListener('keydown',function(e){
     removeShip();
     const legs=['cruise','bali'].map(k=>svg.querySelector('.leg-sea[data-leg="'+k+'"]')).filter(Boolean);
     if(legs.length<2)return;
-    const len=legs.map(l=>l.getTotalLength()), SPEED=34, PORT=900, FADE=500;       // map px a second; ms in port; ms fading in and out
+    const len=legs.map(l=>l.getTotalLength()), SPEED=34, PORT=900, FADE=500;       // map px a second; ms in port at Bali; ms fading in and out
     const g=document.createElementNS('http://www.w3.org/2000/svg','g'); ship=g;
     g.setAttribute('class','ship'); g.setAttribute('aria-hidden','true');
     g.innerHTML='<g class="ship-in"><path class="ship-hull" d="M-12 0H13.5L9.5 6.5H-9.5Z"/><path class="ship-deck" d="M-9.5-0.6V-4H7L9-0.6ZM-7.5-4.8V-7.6H3.6L5.4-4.8Z"/><path class="ship-funnel" d="M-4.8-8.4L-4.2-12H-0.8L-0.4-8.4Z"/><path class="ship-win" d="M-7.4-2.3H6.4"/></g>';
     svg.appendChild(g);
-    const inner=g.firstChild, t0=len[0]/SPEED*1000, t1=len[1]/SPEED*1000, total=t0+PORT+t1+PORT;
+    const inner=g.firstChild, t0=len[0]/SPEED*1000, t1=len[1]/SPEED*1000, total=t0+t1+PORT;
     let face=0;
     const put=(leg,q,ms,op)=>{
       const L=len[leg], a=legs[leg].getPointAtLength(Math.max(0,q-3)), b=legs[leg].getPointAtLength(Math.min(L,q+3)), c=legs[leg].getPointAtLength(q);
@@ -1167,8 +1167,7 @@ document.addEventListener('keydown',function(e){
       if(ship!==g)return;
       const ms=(now-start)%total, op=Math.min(1,ms/FADE,(total-ms)/FADE);
       if(ms<t0)put(0,ms/1000*SPEED,ms,op);
-      else if(ms<t0+PORT)put(0,len[0],ms,op);
-      else put(1,Math.min(len[1],(ms-t0-PORT)/1000*SPEED),ms,op);
+      else put(1,Math.min(len[1],(ms-t0)/1000*SPEED),ms,op);
       shipRaf=requestAnimationFrame(step);
     };
     put(0,0,0,0); shipRaf=requestAnimationFrame(step);
