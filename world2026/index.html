@@ -309,6 +309,11 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 .pagelink{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(242,169,60,.35);padding-bottom:1px}
 .pagelink:hover{border-bottom-color:var(--amber)}
 .pagepending{font-family:var(--mono);font-size:12px;color:var(--paper-dim)}
+.ship{pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.ship-hull{fill:var(--amber);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
+.ship-deck{fill:#fff;stroke:var(--ink);stroke-width:.7;stroke-linejoin:round}
+.ship-funnel{fill:var(--magenta);stroke:var(--ink);stroke-width:.7}
+.ship-win{fill:none;stroke:#2B6F8F;stroke-width:1.1;stroke-dasharray:1.4 1.3}
 .leg.leg-sea{stroke-dasharray:2 5;stroke-width:1.9}
 .stag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:2px 6px 1px;border-radius:2px;margin-right:9px;vertical-align:1px;border:1px solid var(--rule);color:var(--muted)}
 .stag-done{color:var(--muted);border-color:var(--rule)}
@@ -831,7 +836,7 @@ function buildMap(){
     const t=Math.round((gcKm(a,b)/800+0.75)*2)/2;
     return (t%1===0?t.toFixed(0):t.toFixed(1))+'h';
   };
-  const PILL={nepal:[0.3, -20],bali:[0.72, 0],korea:[0.5, 8],cruise:0,thailand:[0.3, 0],srilanka:[0.45, 0],oman:0,laos:[0.5, 0],cambodia:[0.5, 12],singapore:[0.4, 0],vietnam:0,algeria:[0.5, 0],tunisia:[0.42, 14],uae:[0.42, 0],egypt:[0.4, 14]};   // [t along arc, perpendicular px] for legs whose midpoint labels collide
+  const PILL={nepal:[0.5, -13],bali:[0.72, 0],korea:[0.5, 8],cruise:0,thailand:[0.3, 0],srilanka:[0.45, 0],oman:0,laos:[0.46, 0],cambodia:[0.5, 12],singapore:[0.4, 0],vietnam:0,algeria:[0.5, 0],tunisia:[0.42, 14],uae:[0.42, 0],egypt:[0.4, 14]};   // [t along arc, perpendicular px] for legs whose midpoint labels collide
   const timeLabel=(p,txt,key,destId,fromName,toName)=>{
     if(PILL[destId]===0)return '';         // 0 = no pill on this leg
     const pos=PILL[destId]||[0.5,0];      // [t along arc, perpendicular px]
@@ -852,7 +857,7 @@ function buildMap(){
   const RAMP=[[240,208,70],[76,146,214],[154,169,176],[224,85,85]];
   // pink run: the Himalayan legs into Bhutan, Nepal and out to Laos, light -> deep
   const TINT={bhutan:'rgb(247,168,205)',nepal:'rgb(231,100,155)',laos:'rgb(199,62,124)'};
-  const BEND={laos:-0.5,thailand:-0.04,srilanka:0.05,bhutan:-0.15,vietnam:-0.15,hk:-0.2,philippines:-0.2,taiwan:0.08,algeria:0.38,morocco:-0.5,uae:0.3,jordan:-0.26};
+  const BEND={laos:-0.68,nepal:-0.45,thailand:-0.04,srilanka:0.05,bhutan:-0.15,vietnam:-0.15,hk:-0.2,philippines:-0.2,taiwan:0.08,algeria:0.38,morocco:-0.5,uae:0.3,jordan:-0.26};
   const legColour=t=>{
     const x=Math.max(0,Math.min(1,t))*(RAMP.length-1);
     const i=Math.min(Math.floor(x),RAMP.length-2), f=x-i;
@@ -1124,7 +1129,42 @@ document.addEventListener('keydown',function(e){
     busy=true; restore(); setTimeout(()=>busy=false,0);
   };
   let flows=[];                            // bright scrolling overlays, live while cur is set
-  const removeFlows=()=>{ flows.forEach(f=>f.parentNode&&f.parentNode.removeChild(f)); flows=[]; };
+  // the ship: sails Singapore → Phuket → Bali for as long as the voyage is lit
+  let ship=null, shipRaf=0;
+  const removeShip=()=>{ if(shipRaf)cancelAnimationFrame(shipRaf); shipRaf=0; if(ship&&ship.parentNode)ship.parentNode.removeChild(ship); ship=null; };
+  const sail=()=>{
+    removeShip();
+    const legs=['cruise','bali'].map(k=>svg.querySelector('.leg-sea[data-leg="'+k+'"]')).filter(Boolean);
+    if(legs.length<2)return;
+    const len=legs.map(l=>l.getTotalLength()), SPEED=34, PORT=900, FADE=500;       // map px a second; ms in port; ms fading in and out
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g'); ship=g;
+    g.setAttribute('class','ship'); g.setAttribute('aria-hidden','true');
+    g.innerHTML='<g class="ship-in"><path class="ship-hull" d="M-12 0H13.5L9.5 6.5H-9.5Z"/><path class="ship-deck" d="M-9.5-0.6V-4H7L9-0.6ZM-7.5-4.8V-7.6H3.6L5.4-4.8Z"/><path class="ship-funnel" d="M-4.8-8.4L-4.2-12H-0.8L-0.4-8.4Z"/><path class="ship-win" d="M-7.4-2.3H6.4"/></g>';
+    svg.appendChild(g);
+    const inner=g.firstChild, t0=len[0]/SPEED*1000, t1=len[1]/SPEED*1000, total=t0+PORT+t1+PORT;
+    let face=0;
+    const put=(leg,q,ms,op)=>{
+      const L=len[leg], a=legs[leg].getPointAtLength(Math.max(0,q-3)), b=legs[leg].getPointAtLength(Math.min(L,q+3)), c=legs[leg].getPointAtLength(q);
+      const want=b.x>=a.x?1:-1; if(Math.abs(b.x-a.x)>1.2||!face)face=want;          // bow points the way it is going
+      const tilt=Math.max(-14,Math.min(14,Math.atan2(b.y-a.y,Math.abs(b.x-a.x)||.01)*180/Math.PI*.35));
+      const bob=Math.sin(ms/420)*1.1;
+      g.setAttribute('transform','translate('+c.x.toFixed(2)+' '+(c.y-3+bob).toFixed(2)+')');
+      inner.setAttribute('transform','scale('+face+' 1) rotate('+(tilt+Math.sin(ms/560)*2).toFixed(2)+')');
+      g.setAttribute('opacity',op.toFixed(2));
+    };
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){ put(1,len[1]*.45,0,1); return; }
+    const start=performance.now();
+    const step=now=>{
+      if(ship!==g)return;
+      const ms=(now-start)%total, op=Math.min(1,ms/FADE,(total-ms)/FADE);
+      if(ms<t0)put(0,ms/1000*SPEED,ms,op);
+      else if(ms<t0+PORT)put(0,len[0],ms,op);
+      else put(1,Math.min(len[1],(ms-t0-PORT)/1000*SPEED),ms,op);
+      shipRaf=requestAnimationFrame(step);
+    };
+    put(0,0,0,0); shipRaf=requestAnimationFrame(step);
+  };
+  const removeFlows=()=>{ removeShip(); flows.forEach(f=>f.parentNode&&f.parentNode.removeChild(f)); flows=[]; };
   const makeFlow=(path,dim)=>{
     const f=document.createElementNS('http://www.w3.org/2000/svg','path');
     f.setAttribute('d',path.getAttribute('d'));
@@ -1146,7 +1186,13 @@ document.addEventListener('keydown',function(e){
     outTimer=setTimeout(()=>{outTimer=null;finishOut();},OUT_MS);
   };
   const cancelOff=()=>{ if(offTimer){clearTimeout(offTimer);offTimer=null;} };
-  const clearSoon=()=>{ cancelOff(); offTimer=setTimeout(doClear,OFF_DELAY); };
+  // after a tap some touch browsers report the "mouse" leaving at once; only a real mouse or the keyboard may clear by leaving
+  let touch=false;
+  svg.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse';},true);
+  svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')touch=false;},true);
+  document.addEventListener('keydown',()=>{touch=false;},true);
+  document.addEventListener('click',e=>{if(touch&&!svg.contains(e.target))doClear();});
+  const clearSoon=()=>{ if(touch)return; cancelOff(); offTimer=setTimeout(doClear,OFF_DELAY); };
   const clear=doClear;   // immediate, used when switching targets
   const light=(id,mode,srcEl)=>{
     const key=mode+':'+id;
@@ -1186,6 +1232,7 @@ document.addEventListener('keydown',function(e){
     bright.forEach(function(n){ if(n.classList.contains('leg')) flows.push(makeFlow(n)); });
     // ...and the durations are raised last so they stay legible on top of the sweep
     pills.forEach(raise);
+    if(id==='cruise'||(mode==='leg'&&SEA[id]))sail();
     setTimeout(function(){busy=false;},0);
   };
   svg.addEventListener('mouseover',e=>{
