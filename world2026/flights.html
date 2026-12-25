@@ -112,7 +112,7 @@ tr.st-flown td{opacity:.72}
 
 <header>
   <h1>Flight <em>Planner</em></h1>
-  <p class="sub">29 flights · 18 Oct 2026 → ~7 Apr 2027 · flown, booked and still to book</p>
+  <p class="sub">31 flights · 18 Oct 2026 → ~13 Apr 2027 · flown, booked and still to book</p>
   <div class="warn-box">
     <b>Read this first</b>
     <p>Flown and booked legs show the real flights from your confirmations. For the legs still to book, prices are <span style="color:var(--paper);font-weight:600">modelled estimates</span>, not live fares, and carriers reflect known routes that airlines change constantly — verify every one. Use the <span style="color:var(--paper);font-weight:600">Actual</span> column for what you paid or real quotes; totals update live and save in your browser.</p>
@@ -126,7 +126,7 @@ tr.st-flown td{opacity:.72}
   <button class="tbtn" id="hardOnly" aria-pressed="false">Problem legs only</button>
   <button class="tbtn" id="toBook" aria-pressed="false">Still to book</button>
   <span class="spacer"></span>
-  <span class="totals-mini">Entered: <b id="miniEntered">0</b>/29 · Total <b id="miniTotal">$0</b></span>
+  <span class="totals-mini">Entered: <b id="miniEntered">0</b>/31 · Total <b id="miniTotal">$0</b></span>
   <button class="tbtn" id="clearBtn">Clear inputs</button>
 </div>
 
@@ -149,7 +149,7 @@ tr.st-flown td{opacity:.72}
 </dl>
 
 <h2>The problem legs</h2>
-<p class="lede">The hard part of the Asia flying is behind you. What's left to book carries most of the risk: Africa has poor point-to-point connectivity, and Cape Town to Cape Verde still means flying a long way in the wrong direction.</p>
+<p class="lede">The hard part of the Asia flying is behind you. What's left to book carries most of the risk: The one real hurdle is Algeria's visa; the Mediterranean hops each need a connection.</p>
 
 <div class="cards" id="analysis"></div>
 
@@ -188,32 +188,32 @@ const LEGS=[
 {f:"MLE",t:"BOM",fc:"Malé",tc:"Mumbai",km:1658,date:"15 Feb",st:"plan",stops:0,route:"IndiGo, Air India",est:[150, 260, 620],note:"Check BOM vs Navi Mumbai (NMI)"},
 {f:"BOM",t:"DXB",fc:"Mumbai",tc:"Dubai",km:1927,date:"20 Feb",st:"plan",stops:0,route:"Emirates, IndiGo, Air India — very frequent",est:[130, 240, 620],note:""},
 {f:"DXB",t:"MCT",fc:"Dubai",tc:"Muscat",km:349,date:"24 Feb",st:"plan",stops:0,route:"Oman Air, Emirates, flydubai",est:[80, 150, 420],note:"5h drive is often faster door to door"},
-{f:"MCT",t:"CAI",fc:"Muscat",tc:"Cairo",km:2755,date:"28 Feb",st:"plan",stops:0,route:"Oman Air, EgyptAir — verify the non-stop",est:[180, 320, 700],note:"Replaces the Riyadh legs"},
-{f:"CAI",t:"ZNZ",fc:"Cairo",tc:"Zanzibar",km:4126,date:"8 Mar",st:"plan",stops:1,route:"No non-stop. Via <span class=\"hub\">ADD</span> (Ethiopian), <span class=\"hub\">NBO</span> or <span class=\"hub\">DOH</span>",est:[380, 620, 1500],note:"Ethiopian via Addis usually cheapest",hard:true},
-{f:"ZNZ",t:"CPT",fc:"Zanzibar",tc:"Cape Town",km:3745,date:"13 Mar",st:"plan",stops:1,route:"No non-stop. Via <span class=\"hub\">DAR</span> + <span class=\"hub\">JNB</span>, or <span class=\"hub\">ADD</span>",est:[420, 700, 1600],note:"Often 2 stops in practice — a long day",hard:true},
-{f:"CPT",t:"RAI",fc:"Cape Town",tc:"Praia",km:7028,date:"20 Mar",st:"plan",stops:2,route:"No African routing. Realistically <span class=\"hub\">LIS</span> — flies past Europe and back",est:[1100, 1800, 3400],note:"The worst leg on the trip — see below",hard:true},
-{f:"RAI",t:"CMN",fc:"Praia",tc:"Casablanca",km:2602,date:"24 Mar",st:"plan",stops:1,route:"Royal Air Maroc seasonal; otherwise via <span class=\"hub\">LIS</span> or <span class=\"hub\">DKR</span>",est:[320, 540, 1200],note:"Verify RAM still flies this",hard:true},
-{f:"CMN",t:"LIS",fc:"Casablanca",tc:"Lisbon",km:616,date:"1 Apr",st:"plan",stops:0,route:"TAP, Royal Air Maroc — frequent",est:[80, 160, 420],note:""},
-{f:"LIS",t:"YYZ",fc:"Lisbon",tc:"Toronto",km:5741,date:"7 Apr",st:"plan",stops:0,route:"Air Canada, TAP non-stop",est:[450, 800, 2600],note:"No fixed date — book once the back half firms up"}
+{f:"MCT",t:"DXB",fc:"Muscat",tc:"Dubai",km:349,date:"28 Feb",st:"plan",stops:0,route:"Oman Air, Emirates, flydubai",est:[80, 150, 420],note:"Connect straight on to Nairobi"},
+{f:"DXB",t:"NBO",fc:"Dubai",tc:"Nairobi",km:3559,date:"28 Feb",st:"plan",stops:0,route:"Emirates, Kenya Airways, flydubai",est:[300, 520, 1400],note:"Book as one ticket with the Muscat leg. Kenya eTA first"},
+{f:"NBO",t:"CAI",fc:"Nairobi",tc:"Cairo",km:3545,date:"7 Mar",st:"plan",stops:0,route:"Kenya Airways, EgyptAir non-stop",est:[280, 450, 1100],note:"Yellow fever certificate checked on arrival",hard:true},
+{f:"CAI",t:"AMM",fc:"Cairo",tc:"Amman",km:472,date:"15 Mar",st:"plan",stops:0,route:"EgyptAir, Royal Jordanian — frequent",est:[120, 220, 520],note:"Or overland via Aqaba and the Nuweiba ferry"},
+{f:"AMM",t:"ALG",fc:"Amman",tc:"Algiers",km:3049,date:"20 Mar",st:"plan",stops:0,route:"Royal Jordanian, Air Algérie — a few days a week",est:[280, 450, 1000],note:"Pick the date around the schedule. Algeria visa first",hard:true},
+{f:"ALG",t:"MLA",fc:"Algiers",tc:"Malta",km:1014,date:"26 Mar",st:"plan",stops:1,route:"No non-stop. Via <span class=\"hub\">TUN</span>, <span class=\"hub\">FCO</span> or <span class=\"hub\">IST</span>",est:[180, 320, 700],note:"First Schengen entry — EES registration"},
+{f:"MLA",t:"CMN",fc:"Malta",tc:"Casablanca",km:2034,date:"30 Mar",st:"plan",stops:1,route:"No non-stop. Via <span class=\"hub\">FCO</span>, <span class=\"hub\">MAD</span> or <span class=\"hub\">IST</span>",est:[180, 320, 700],note:"Check flights into Marrakech too"},
+{f:"CMN",t:"LIS",fc:"Casablanca",tc:"Lisbon",km:616,date:"7 Apr",st:"plan",stops:0,route:"TAP, Royal Air Maroc — frequent",est:[80, 160, 420],note:""},
+{f:"LIS",t:"YYZ",fc:"Lisbon",tc:"Toronto",km:5741,date:"13 Apr",st:"plan",stops:0,route:"Air Canada, TAP non-stop",est:[450, 800, 2600],note:"No fixed date — book once the back half firms up"}
 ];
 
 const ANALYSIS=[
-{title:'CPT → RAI · Cape Town to Cape Verde',verdict:'Still the broken one',bad:true,
- body:`<p>There is no sensible African routing between Cape Town and Praia. Cape Verde's air links run north to Lisbon, not down the African coast, so in practice you fly <b>Cape Town → Lisbon → Praia</b> — roughly 8,000&nbsp;km north, then 2,900&nbsp;km back south, for a 7,000&nbsp;km gap.</p>
- <div class="opt"><b>Option A — reorder</b>Put Cape Verde between Morocco and Portugal: CPT → CMN → RAI → LIS → YYZ. Praia–Lisbon is a real, frequent route and the double-back disappears.</div>
- <div class="opt"><b>Option B — cut it</b>Dropping Cape Verde removes the two worst legs left on the trip and saves roughly $1,400–3,000 plus two travel days.</div>
- <div class="opt"><b>Option C — accept it</b>Budget a full travel day and a Lisbon overnight.</div>`},
+{title:'AMM → ALG · Getting into Algeria',verdict:'Visa before anything',bad:true,
+ body:`<p>Algeria is the only stop left that needs a full visa from an embassy — there is no e-visa and no visa on arrival for Canadians. Allow 3–6 weeks, and check whether the embassy will take an application from abroad; if not, it has to be done before leaving Toronto or by courier.</p>
+ <p>The flight itself is easy: Royal Jordanian and Air Algérie fly Amman–Algiers non-stop, but only a few days a week, so set the 20 March date around the schedule.</p>`},
+
+{title:'NBO → CAI · Kenya to Egypt',verdict:'Bring the yellow card',bad:false,
+ body:`<p>Kenya Airways and EgyptAir fly it non-stop. Egypt checks for a yellow fever certificate when you arrive from Kenya, and the jab must be at least 10 days old — so get it before Nairobi, ideally before leaving Asia.</p>
+ <p>Getting to Nairobi from Muscat means connecting in Dubai: book both legs on one ticket so a late first flight is the airline's problem.</p>`},
+
+{title:'ALG → MLA → CMN · Across the Mediterranean',verdict:'One stop each',bad:false,
+ body:`<p>Neither Algiers–Malta nor Malta–Casablanca has a non-stop right now. Both connect easily through Tunis, Rome, Madrid or Istanbul in 4–8 hours. Malta is the first Schengen entry, so expect EES fingerprints and a photo there.</p>`},
 
 {title:'PPS → MNL → HKG · Leaving Palawan',verdict:'Booked',bad:false,
  body:`<p>Puerto Princesa → Manila on <b>PR1786</b> (15 Jan, 14:35), a night by the airport, then Manila → Hong Kong on <b>PR318</b> (16 Jan, 10:00).</p>
  <p>Watch the terminals: the evening flight lands at <b>Terminal 2</b>, the hotel is across from <b>Terminal 3</b>, and the morning flight leaves from <b>Terminal 1</b>. They are not connected airside, so leave time for the road transfer.</p>`},
-
-{title:'CAI → ZNZ · Cairo to Zanzibar',verdict:'Fine with a connection',bad:false,
- body:`<p>Ethiopian via Addis Ababa is normally both cheapest and fastest. Kenya Airways via Nairobi also works. Gulf carriers via Doha or Dubai exist but backtrack east and cost more.</p>
- <p>Book Zanzibar with free cancellation: arriving 8 March puts you right at the edge of the long rains, which usually build from mid-March.</p>`},
-
-{title:'ZNZ → CPT · Zanzibar to Cape Town',verdict:'Hard but workable',bad:false,
- body:`<p>No non-stop exists. The clean version is Zanzibar → Dar es Salaam → Johannesburg → Cape Town, or a single connection on Ethiopian via Addis. Expect 9–13 hours door to door either way.</p>`},
 
 {title:'The second Southeast Asia loop',verdict:'Cheap, mostly direct',bad:false,
  body:`<p>Hong Kong → Hanoi, Siem Reap → Kuala Lumpur and Kuala Lumpur → Colombo are all frequent, competitively priced hops. The one to check is <b>Hanoi → Siem Reap</b>: look for a direct first, otherwise it connects in Ho Chi Minh City or Bangkok.</p>
