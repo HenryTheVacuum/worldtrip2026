@@ -352,7 +352,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 .stag-planned{color:var(--amber);border-color:rgba(242,169,60,.4);border-style:dashed}
 .wpnode.st-now .wp{fill:var(--jade);stroke:var(--jade)}
 .wpnode.st-now .wp-pulse{transform-box:fill-box;transform-origin:50% 50%;vector-effect:non-scaling-stroke;opacity:0;fill:var(--jade);fill-opacity:.2;stroke:var(--jade);animation:beacon 2.4s cubic-bezier(.15,.6,.35,1) infinite}
-.wpnode.st-now .wp-pulse.b2{animation-delay:-.8s}.wpnode.st-now .wp-pulse.b3{animation-delay:-1.6s}
+.wpnode.st-now .wp-pulse.b2{animation-delay:-1.2s}
 .wpnode.st-now .wp{r:6px;stroke:#D9FFF1;stroke-width:1.6;animation:beaconDot 1.2s ease-in-out infinite}
 @keyframes beacon{0%{transform:scale(1);opacity:.95;stroke-width:3.4px}100%{transform:scale(7.4);opacity:0;stroke-width:1px}}
 @keyframes beaconDot{0%,100%{fill:var(--jade)}50%{fill:#C9FFEB}}
@@ -972,7 +972,7 @@ function buildMap(){
       `${hop(s,nx||tor,1)}${day(nx?nx.arrive:s.depart)}<span>${next.country}</span>${nx?stay(nx):''}`).replace(/"/g,'&quot;');
     const meta=`${STATUS_TXT[status(s)]} \u00b7 ${nights(s)} ${nights(s)===1?'night':'nights'} \u00b7 ${s.arrive.slice(8)}/${s.arrive.slice(5,7)} \u00b7 ${TEMPS[s.id][0]}\u00b0/${TEMPS[s.id][1]}\u00b0`;
     g+=`<g class="wpnode st-${status(s)}" role="button" tabindex="0" data-wp="${s.id}" data-t="${FLAGS[s.id]} ${s.country}" data-m="${meta}" data-c="${chain}" aria-label="${s.country} — ${nights(s)} days">
-      ${(s.id===HERE?['',' b2',' b3']:['']).map(b=>`<circle class="wp-pulse${b}" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${s.id===HERE?6:4.6}"/>`).join('')}
+      ${(s.id===HERE?['',' b2']:['']).map(b=>`<circle class="wp-pulse${b}" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${s.id===HERE?6:4.6}"/>`).join('')}
       <rect class="wp-hit" x="${(X-14).toFixed(1)}" y="${(Y-14).toFixed(1)}" width="28" height="28"/>
       <circle class="wp" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.6"/>
       <text class="wp-lab" x="${(X+o[0]).toFixed(1)}" y="${(Y+o[1]).toFixed(1)}" text-anchor="${a}"><tspan class="wp-flag">${FLAGS[s.id]}</tspan> ${s.country}</text>
@@ -1163,6 +1163,10 @@ document.addEventListener('keydown',function(e){
     if(!shrink(wide()-head.offsetWidth-26,12.5)){panel.classList.add('stack');shrink(wide(),10);pC.style.fontSize=Math.max(10,parseFloat(getComputedStyle(pC).fontSize)*.82).toFixed(2)+'px';}      // a little under full width
   };
   if(panel){addEventListener('resize',()=>fit());if(document.fonts)document.fonts.ready.then(()=>fit());}
+  // the beacon on the map and the one in the bar flash together
+  let beatRaf=0;
+  const beat=()=>{ if(beatRaf||!document.getAnimations)return;
+    beatRaf=requestAnimationFrame(()=>{beatRaf=0;document.getAnimations().forEach(a=>{if(/^(beacon|beaconDot|barRing|barDot)$/.test(a.animationName||''))a.startTime=0;});});};
   const fillPanel=el=>{
     if(!panel||!el)return;
     pT.textContent=el.getAttribute('data-t')||'';
@@ -1170,7 +1174,7 @@ document.addEventListener('keydown',function(e){
     pC.innerHTML  =el.getAttribute('data-c')||'';
     panel.classList.remove('idle');
     panel.classList.toggle('leg',!el.hasAttribute('data-wp'));
-    panel.classList.toggle('here',el.classList.contains('st-now'));
+    panel.classList.toggle('here',el.classList.contains('st-now')); beat();
     fit();
     if(el.hasAttribute('data-wp'))panel.querySelector('.mi-link').setAttribute('href','#'+el.getAttribute('data-wp'));
   };
@@ -1214,7 +1218,7 @@ document.addEventListener('keydown',function(e){
     if(!outNodes.length)return;
     outNodes.forEach(n=>n.classList.remove('off'));
     outNodes=[];
-    busy=true; restore(); setTimeout(()=>busy=false,0);
+    busy=true; restore(); beat(); setTimeout(()=>busy=false,0);
   };
   let flows=[];                            // bright scrolling overlays, live while cur is set
   // the ship: sails Singapore → Phuket → Bali for as long as the voyage is lit
@@ -1318,7 +1322,7 @@ document.addEventListener('keydown',function(e){
     dull.forEach(function(n){ if(n.classList.contains('leg')) flows.push(makeFlow(n,true)); });
     bright.forEach(function(n){ if(n.classList.contains('leg')) flows.push(makeFlow(n)); });
     // ...and the durations are raised last so they stay legible on top of the sweep
-    pills.forEach(raise);
+    pills.forEach(raise); beat();
     if(id==='cruise'||(mode==='leg'&&SEA[id]))sail();
     setTimeout(function(){busy=false;},0);
   };
