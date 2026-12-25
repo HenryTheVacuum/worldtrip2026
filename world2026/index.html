@@ -95,13 +95,14 @@ a{color:var(--amber);text-underline-offset:3px}
 .clock-foot p b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:5px;font-weight:500}
 
 /* instruments */
-.instr{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));border:1px solid var(--rule);background:var(--ink-2);margin:0 0 clamp(24px,3vw,38px)}
-.instr div{padding:16px 18px;border-right:1px solid var(--rule-soft)}
-.instr div:last-child{border-right:0}
+.instr{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;border:1px solid var(--rule);background:var(--rule-soft);margin:clamp(16px,2vw,24px) 0 clamp(26px,3.4vw,42px)}
+.instr div{padding:16px 18px;background:var(--ink-2);display:flex;flex-direction:column;justify-content:space-between}
 .vn{font-family:var(--mono);font-size:10px;color:var(--rule);margin-right:6px}
 .instr dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .instr dd{margin:0;font-family:var(--display);font-weight:600;font-size:32px;line-height:1}
 .instr dd span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--paper-dim);margin-left:3px}
+@media (max-width:980px){.instr{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.instr div{padding:12px 11px}.instr dt{font-size:9px;letter-spacing:.1em}.instr dd{font-size:27px}.instr dd span{font-size:10px;letter-spacing:.02em}}
 
 /* map */
 .mapwrap{border:1px solid var(--rule);background:var(--ink-2);position:relative}
@@ -393,6 +394,15 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
     </div>
     <p class="hint maphint" style="margin-bottom:0">← Scroll the map sideways →</p>
 
+    <dl class="instr">
+      <div><dt>Days away</dt><dd id="sDays"></dd></div>
+      <div><dt>Countries</dt><dd id="sCountries"></dd></div>
+      <div><dt>Done so far</dt><dd id="sDone"></dd></div>
+      <div><dt>Flights</dt><dd id="sFlights"></dd></div>
+      <div><dt>Distance flown</dt><dd id="sKm"></dd></div>
+      <div><dt>Rainy seasons hit</dt><dd id="sRain"></dd></div>
+    </dl>
+
     <div class="clim-cap">
       <span>Fig. 2 — The rainy-season dodge</span>
       <span><b>Monthly climate</b> per stop · click a box for WeatherSpark</span>
@@ -421,14 +431,6 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 
 <section class="section" id="stats">
   <div class="wrap">
-    <dl class="instr">
-      <div><dt>Days away</dt><dd id="sDays"></dd></div>
-      <div><dt>Countries</dt><dd id="sCountries"></dd></div>
-      <div><dt>Done so far</dt><dd id="sDone"></dd></div>
-      <div><dt>Flights</dt><dd id="sFlights"></dd></div>
-      <div><dt>Distance flown</dt><dd id="sKm"></dd></div>
-      <div><dt>Rainy seasons hit</dt><dd id="sRain"></dd></div>
-    </dl>
   </div>
 </section>
 
