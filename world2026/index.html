@@ -140,7 +140,7 @@ a{color:var(--amber);text-underline-offset:3px}
 .legtime.on-in .leg-time{fill:var(--ink);font-weight:600;opacity:.9}
 .wp-pulse{fill:none;stroke:var(--paper);stroke-width:1.6;opacity:0;pointer-events:none}
 .wpnode.on .wp-pulse{opacity:1;animation:wpPulse 1.15s ease-out infinite}
-.wpnode.on .wp{fill:var(--paper);r:6}
+.wpnode.on .wp{fill:var(--paper);r:6px}
 .wpnode.on .wp-lab{fill:#fff;font-weight:700;letter-spacing:.05em;
   paint-order:stroke;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;
   animation:labPop .2s cubic-bezier(.34,1.56,.64,1) forwards, labBreathe 1.15s ease-in-out .2s infinite}
@@ -152,7 +152,7 @@ a{color:var(--amber);text-underline-offset:3px}
 @keyframes labPop{from{font-size:11px}to{font-size:16px}}
 @keyframes labBreathe{0%,100%{font-size:16px}50%{font-size:17.4px}}
 @keyframes numPop{from{font-size:9.5px}to{font-size:11.5px}}
-@keyframes wpPulse{0%{r:5;opacity:.9;stroke-width:2}100%{r:17;opacity:0;stroke-width:.5}}
+@keyframes wpPulse{0%{r:5px;opacity:.9;stroke-width:2}100%{r:17px;opacity:0;stroke-width:.5}}
 .leg,.wp{transition:stroke-width .15s,opacity .15s,fill .15s}
 .wp-lab,.wp-num{transition:fill .16s,letter-spacing .16s}
 @media (prefers-reduced-motion:reduce){
@@ -204,13 +204,13 @@ svg:focus{outline:none}          /* a tap focuses the whole chart; the dots keep
 .legtime.off .leg-time{animation:pillTextOut .26s ease forwards}
 @keyframes legOut{from{stroke-width:3.6;opacity:1}to{stroke-width:1.7;opacity:.92}}
 @keyframes arrowOut{from{opacity:1}to{opacity:.95}}
-@keyframes ringOut{from{opacity:.55;r:11;stroke-width:1.2}to{opacity:0;r:4.6;stroke-width:1.6}}
-@keyframes dotOut{from{r:6;fill:var(--paper)}to{r:4.6;fill:var(--amber)}}
+@keyframes ringOut{from{opacity:.55;r:11px;stroke-width:1.2}to{opacity:0;r:4.6px;stroke-width:1.6}}
+@keyframes dotOut{from{r:6px;fill:var(--paper)}to{r:4.6px;fill:var(--amber)}}
 @keyframes labOut{from{font-size:16px;fill:#fff}to{font-size:11px;fill:var(--paper)}}
 @keyframes numOut{from{font-size:11.5px;fill:#FFC86B}to{font-size:9.5px;fill:var(--amber)}}
 @keyframes pillBgOut{from{fill:var(--jade);stroke:var(--jade)}to{fill:var(--ink-2);stroke:var(--rule-soft)}}
 @keyframes pillTextOut{from{font-size:11px;fill:var(--ink);font-weight:700}to{font-size:9.5px;fill:var(--jade);font-weight:500}}
-.leg-time-bg{fill:var(--ink-2);stroke:var(--rule-soft);stroke-width:.8;rx:2;pointer-events:all}
+.leg-time-bg{fill:var(--ink-2);stroke:var(--rule-soft);stroke-width:.8;rx:2px;pointer-events:all}
 .map-info{position:fixed;left:0;right:0;bottom:0;z-index:40;
   background:rgba(5,22,29,.95);border-top:2px solid var(--amber);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   padding:7px max(var(--gut),calc((100vw - var(--maxw))/2 + var(--gut))) calc(7px + env(safe-area-inset-bottom,0px));
@@ -252,7 +252,7 @@ svg:focus{outline:none}          /* a tap focuses the whole chart; the dots keep
 @media (max-width:350px){.map-info{padding-inline:11px}.mi-head{gap:6px}.mi-title{font-size:14px}.mi-link{font-size:9px;letter-spacing:.02em}.map-info.here .mi-here{font-size:9px;letter-spacing:.02em}.map-info.here .mi-beacon{margin:0 5px}}
 @media (prefers-reduced-motion:reduce){.map-info,.map-info.show{transition:none}
   .wpnode.st-now .wp,.wpnode.st-now .wp-pulse,.map-info.here .mi-beacon,.mi-beacon::before,.mi-beacon::after{animation:none}
-  .wpnode.st-now .wp-pulse{opacity:.5;r:16px}.mi-beacon::before{transform:scale(2);opacity:.5}.mi-beacon::after{opacity:0}}
+  .wpnode.st-now .wp-pulse{opacity:.5;transform:scale(2.7)}.mi-beacon::before{transform:scale(2);opacity:.5}.mi-beacon::after{opacity:0}}
 .frame-wrap{overflow:hidden}
 .sub-head{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
   color:var(--amber);margin:0 0 14px;font-weight:500}
@@ -351,10 +351,10 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 .stag-booked{color:var(--jade);border-color:rgba(88,196,163,.5)}
 .stag-planned{color:var(--amber);border-color:rgba(242,169,60,.4);border-style:dashed}
 .wpnode.st-now .wp{fill:var(--jade);stroke:var(--jade)}
-.wpnode.st-now .wp-pulse{opacity:0;fill:var(--jade);fill-opacity:.2;stroke:var(--jade);animation:beacon 2.4s cubic-bezier(.15,.6,.35,1) infinite}
+.wpnode.st-now .wp-pulse{transform-box:fill-box;transform-origin:50% 50%;vector-effect:non-scaling-stroke;opacity:0;fill:var(--jade);fill-opacity:.2;stroke:var(--jade);animation:beacon 2.4s cubic-bezier(.15,.6,.35,1) infinite}
 .wpnode.st-now .wp-pulse.b2{animation-delay:-.8s}.wpnode.st-now .wp-pulse.b3{animation-delay:-1.6s}
-.wpnode.st-now .wp{r:6;stroke:#D9FFF1;stroke-width:1.6;animation:beaconDot 1.2s ease-in-out infinite}
-@keyframes beacon{0%{r:6;opacity:.95;stroke-width:3.4}100%{r:44;opacity:0;stroke-width:1}}
+.wpnode.st-now .wp{r:6px;stroke:#D9FFF1;stroke-width:1.6;animation:beaconDot 1.2s ease-in-out infinite}
+@keyframes beacon{0%{transform:scale(1);opacity:.95;stroke-width:3.4px}100%{transform:scale(7.4);opacity:0;stroke-width:1px}}
 @keyframes beaconDot{0%,100%{fill:var(--jade)}50%{fill:#C9FFEB}}
 /* the country they are in stays lit */
 .ctry.here,.ctry.here.hl{fill:rgba(88,196,163,.34);stroke:var(--jade);stroke-width:1.6;stroke-opacity:1}
@@ -972,7 +972,7 @@ function buildMap(){
       `${hop(s,nx||tor,1)}${day(nx?nx.arrive:s.depart)}<span>${next.country}</span>${nx?stay(nx):''}`).replace(/"/g,'&quot;');
     const meta=`${STATUS_TXT[status(s)]} \u00b7 ${nights(s)} ${nights(s)===1?'night':'nights'} \u00b7 ${s.arrive.slice(8)}/${s.arrive.slice(5,7)} \u00b7 ${TEMPS[s.id][0]}\u00b0/${TEMPS[s.id][1]}\u00b0`;
     g+=`<g class="wpnode st-${status(s)}" role="button" tabindex="0" data-wp="${s.id}" data-t="${FLAGS[s.id]} ${s.country}" data-m="${meta}" data-c="${chain}" aria-label="${s.country} — ${nights(s)} days">
-      ${(s.id===HERE?['',' b2',' b3']:['']).map(b=>`<circle class="wp-pulse${b}" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.6"/>`).join('')}
+      ${(s.id===HERE?['',' b2',' b3']:['']).map(b=>`<circle class="wp-pulse${b}" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${s.id===HERE?6:4.6}"/>`).join('')}
       <rect class="wp-hit" x="${(X-14).toFixed(1)}" y="${(Y-14).toFixed(1)}" width="28" height="28"/>
       <circle class="wp" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.6"/>
       <text class="wp-lab" x="${(X+o[0]).toFixed(1)}" y="${(Y+o[1]).toFixed(1)}" text-anchor="${a}"><tspan class="wp-flag">${FLAGS[s.id]}</tspan> ${s.country}</text>
