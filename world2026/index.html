@@ -9,7 +9,7 @@
 <meta name="claude:search" content="A dark instrument-panel planning site for a round-the-world trip: a stylised world map of every flight and sea leg, a time-zone step chart, a climate heat-map, a country-by-country itinerary tagged done, booked or planned, visa notes and a flight planner. Like a travel dashboard or trip tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;450;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;450;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
   --ink:#05161D;--ink-2:#0A2029;--ink-3:#0E2A35;
@@ -212,21 +212,33 @@ svg:focus{outline:none}          /* a tap focuses the whole chart; the dots keep
 @keyframes pillBgOut{from{fill:var(--jade);stroke:var(--jade)}to{fill:var(--ink-2);stroke:var(--rule-soft)}}
 @keyframes pillTextOut{from{font-size:11px;fill:var(--ink);font-weight:700}to{font-size:9.5px;fill:var(--jade);font-weight:500}}
 .leg-time-bg{fill:var(--ink-2);stroke:var(--rule-soft);stroke-width:.8;rx:2;pointer-events:all}
-.map-info{position:absolute;right:14px;bottom:14px;z-index:4;pointer-events:none;
-  min-width:220px;max-width:340px;background:rgba(5,22,29,.93);border:1px solid var(--rule);
-  border-left:2px solid var(--amber);border-radius:2px;padding:10px 14px 11px;
-  opacity:0;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease;
-  backdrop-filter:blur(3px)}
-.map-info.show{opacity:1;transform:translateY(0)}
+.map-info{position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(5,22,29,.95);border-top:2px solid var(--amber);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:11px max(var(--gut),calc((100vw - var(--maxw))/2 + var(--gut))) calc(11px + env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-columns:auto 1fr;column-gap:34px;align-items:center;
+  transform:translateY(102%);visibility:hidden;transition:transform .24s ease,visibility 0s .24s}
+.map-info.show{transform:none;visibility:visible;transition:transform .24s ease}
+.map-info.idle{border-top-color:var(--jade)}
 .mi-title{font-family:var(--display);font-size:22px;font-weight:700;text-transform:uppercase;
   line-height:1;color:var(--paper);letter-spacing:.02em}
 .mi-meta{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--amber);margin-top:5px}
-.mi-chain{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--paper-dim);
-  margin-top:7px;padding-top:7px;border-top:1px solid var(--rule-soft);line-height:1.5}
+.mi-chain{font-family:'IBM Plex Sans Condensed','Arial Narrow',var(--body);font-size:14px;color:var(--paper-dim);
+  display:flex;align-items:center;gap:.36em;white-space:nowrap;line-height:1.35;grid-area:1/2/3/3;justify-self:end}
+.mi-chain em{font-style:normal;color:var(--amber)}.mi-chain i{font-style:normal;color:var(--muted)}
+.map-info:not(.leg) .mi-meta{display:none}
 .mi-chain b{color:var(--paper);font-weight:600}
-@media (max-width:620px){.map-info{right:8px;bottom:8px;min-width:0;max-width:62%;padding:8px 10px}
-  .mi-title{font-size:17px}}
+@media (max-width:620px){.map-info{display:block;padding-block:9px calc(10px + env(safe-area-inset-bottom,0px))}
+  .mi-title{font-size:20px}.mi-meta{letter-spacing:.09em}.map-info .mi-chain{width:max-content;justify-self:start;margin-top:6px}}
+.mi-head{display:flex;align-items:center;gap:14px}
+.mi-link{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;white-space:nowrap;padding:6px 0;margin:-6px 0;color:var(--jade);text-underline-offset:3px}
+.map-info.leg .mi-link{display:none}
+/* chevron with the travel time inside: notched at the back, pointed at the front */
+.hop{flex:none;margin:0 .2em;padding:0 .7em 0 .85em;height:1.35em;line-height:1.35em;font-size:.94em;font-weight:600;
+  color:var(--ink);background:var(--muted);clip-path:polygon(0 0,calc(100% - .5em) 0,100% 50%,calc(100% - .5em) 100%,0 100%,.5em 50%)}
+.hop.out{background:var(--jade)}
+.map-info.leg .mi-chain{display:none}      /* a flight's title already says from and to */
+@media (prefers-reduced-motion:reduce){.map-info,.map-info.show{transition:none}}
 .frame-wrap{overflow:hidden}
 .sub-head{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
   color:var(--amber);margin:0 0 14px;font-weight:500}
@@ -355,7 +367,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
            aria-label="Stylised world chart of the route: Toronto across the Pacific to Japan, Korea and China, the Himalaya, Laos, a cruise from Singapore to Bali, Taiwan and the Philippines, a second Southeast Asia loop, then South Asia, the Gulf, Jordan and Egypt, Algeria, Tunisia and Morocco, and home to Toronto."></svg>
       </div>
       <div class="map-info" id="mapinfo" aria-live="polite">
-        <div class="mi-title"></div>
+        <div class="mi-head"><div class="mi-title"></div><a class="mi-link" href="#stops">See itinerary</a></div>
         <div class="mi-meta"></div>
         <div class="mi-chain"></div>
       </div>
@@ -850,6 +862,12 @@ function buildMap(){
     const t=Math.round((gcKm(a,b)/800+0.75)*2)/2;
     return (t%1===0?t.toFixed(0):t.toFixed(1))+'h';
   };
+  const SHIPDAYS={cruise:2,bali:11};         // Singapore 26 Nov, Phuket 28 Nov, Bali 9 Dec
+  const hopTime=(a,b)=>{
+    const h=SHIPDAYS[b.id]?SHIPDAYS[b.id]*24:VIA[b.id]?parseFloat(flightTime(a,VIA[b.id]))+parseFloat(flightTime(VIA[b.id],b)):parseFloat(flightTime(a,b));
+    return h>=48?Math.round(h/24)+'d':h+'h';
+  };
+  const hop=(a,b,out)=>`<span class="hop${out?' out':''}">${hopTime(a,b)}</span>`;
   const PILL={nepal:[0.5, -15],bali:[0.72, 0],korea:[0.5, 8],cruise:0,thailand:[0.3, 0],srilanka:[0.45, 0],oman:0,laos:[0.46, 0],cambodia:[0.5, 12],singapore:[0.4, 0],vietnam:0,algeria:[0.5, 0],tunisia:[0.42, 14],uae:[0.42, 0],egypt:[0.4, 14]};   // [t along arc, perpendicular px] for legs whose midpoint labels collide
   const timeLabel=(p,txt,key,destId,fromName,toName)=>{
     if(PILL[destId]===0)return '';         // 0 = no pill on this leg
@@ -930,7 +948,12 @@ function buildMap(){
     const nu=LABNUDGE[s.id]||[0,0];o[0]+=nu[0];o[1]+=nu[1];
     const prev=i>0?STOPS[i-1]:{country:'Toronto',lon:tor.lon,lat:tor.lat};
     const next=STOPS[i+1]||{country:'Toronto',lon:tor.lon,lat:tor.lat};
-    const chain=`${prev.country} \u2192 <b>${s.country}</b> \u2192 ${next.country}`;
+    const stay=q=>{const n=nights(q),w=Math.floor(n/7),d=n%7;return `<i>(${[w?w+'w':'',d?d+'d':''].filter(Boolean).join(' ')})</i>`;};
+    const day=iso=>{const t=D(iso),n=t.getUTCDate(),o=n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th';
+      return `<em>${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][t.getUTCMonth()]} ${n}${o}</em>`;};
+    const nx=STOPS[i+1];
+    const chain=(`<span>${prev.country}</span>${i?stay(prev):''}${hop(i?prev:tor,s)}${day(s.arrive)}<b>${s.country}</b>${stay(s)}`+
+      `${hop(s,nx||tor,1)}${day(nx?nx.arrive:s.depart)}<span>${next.country}</span>${nx?stay(nx):''}`).replace(/"/g,'&quot;');
     const meta=`${STATUS_TXT[status(s)]} \u00b7 ${nights(s)} ${nights(s)===1?'night':'nights'} \u00b7 ${s.arrive.slice(8)}/${s.arrive.slice(5,7)} \u00b7 ${TEMPS[s.id][0]}\u00b0/${TEMPS[s.id][1]}\u00b0`;
     g+=`<g class="wpnode st-${status(s)}" role="button" tabindex="0" data-wp="${s.id}" data-t="${FLAGS[s.id]} ${s.country}" data-m="${meta}" data-c="${chain}" aria-label="${s.country} — ${nights(s)} days">
       <circle class="wp-pulse" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.6"/>
@@ -1112,14 +1135,43 @@ document.addEventListener('keydown',function(e){
   const pT=panel&&panel.querySelector('.mi-title');
   const pM=panel&&panel.querySelector('.mi-meta');
   const pC=panel&&panel.querySelector('.mi-chain');
+  // keep the line on one row: shrink the type a little when a route is too long for the screen
+  const fit=()=>{
+    pC.style.fontSize='';
+    const c=getComputedStyle(panel), room=()=>panel.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-(c.display==='grid'?panel.querySelector('.mi-head').offsetWidth+34:0);
+    let f=parseFloat(getComputedStyle(pC).fontSize);
+    while(pC.offsetWidth>room()&&f>8.5){f-=.25;pC.style.fontSize=f+'px';}
+  };
+  if(panel){addEventListener('resize',()=>fit());if(document.fonts)document.fonts.ready.then(()=>fit());}
   const fillPanel=el=>{
     if(!panel||!el)return;
     pT.textContent=el.getAttribute('data-t')||'';
     pM.textContent=el.getAttribute('data-m')||'';
     pC.innerHTML  =el.getAttribute('data-c')||'';
-    panel.classList.add('show');
+    panel.classList.remove('idle');
+    panel.classList.toggle('leg',!el.hasAttribute('data-wp'));
+    fit();
+    if(el.hasAttribute('data-wp'))panel.querySelector('.mi-link').setAttribute('href','#'+el.getAttribute('data-wp'));
   };
-  const hidePanel=()=>{ if(panel)panel.classList.remove('show'); };
+  // with nothing selected the bar shows where they are now
+  const hidePanel=()=>{
+    if(!panel)return;
+    const here=STOPS.find(q=>status(q)==='now')||STOPS.find(q=>status(q)!=='done')||STOPS[0];
+    const dot=svg.querySelector('[data-wp="'+here.id+'"]'); if(!dot)return;      // the map isn't drawn yet
+    fillPanel(dot); pM.textContent=pM.textContent.replace(/^Now/,'You are here');
+    panel.classList.add('idle');
+  };
+  // the bar is up only while the map is what you are looking at
+  if(panel){
+    document.body.appendChild(panel);
+    panel.querySelector('.mi-link').addEventListener('click',()=>setTimeout(openFromHash,0));     // also reopens it if the address hasn't changed
+    hidePanel();
+    const box=svg.parentElement; let tick=0;
+    const look=()=>{tick=0;if(!pT.textContent)hidePanel();const r=box.getBoundingClientRect(),h=innerHeight;
+      panel.classList.toggle('show',Math.min(r.bottom,h)-Math.max(r.top,0)>Math.min(r.height,h)*.45);};
+    const ask=()=>{if(!tick)tick=requestAnimationFrame(look);};
+    addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); ask(); addEventListener('load',ask);
+  }
   const OFF_DELAY=260;   // ms of grace before the highlight drops
   // SVG has no z-index: raising means re-appending to the end of the parent
   const raise=n=>{
@@ -1205,7 +1257,7 @@ document.addEventListener('keydown',function(e){
   svg.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse';},true);
   svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')touch=false;},true);
   document.addEventListener('keydown',()=>{touch=false;},true);
-  document.addEventListener('click',e=>{if(touch&&!svg.contains(e.target))doClear();});
+  document.addEventListener('click',e=>{if(touch&&!svg.contains(e.target)&&!(panel&&panel.contains(e.target)))doClear();});
   const clearSoon=()=>{ if(touch)return; cancelOff(); offTimer=setTimeout(doClear,OFF_DELAY); };
   const clear=doClear;   // immediate, used when switching targets
   const light=(id,mode,srcEl)=>{
