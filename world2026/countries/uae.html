@@ -1,4 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <title>UAE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,8 +206,10 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
 .foot-grid{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-end}
 .foot-grid p{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
 .foot-mark{font-family:var(--display);font-size:clamp(40px,9vw,110px);font-weight:800;text-transform:uppercase;line-height:.8;color:transparent;-webkit-text-stroke:1px var(--rule);margin:30px 0 0}
+@media(max-width:640px){.tablewrap{overflow:visible}table.ref,table.ref tbody,table.ref tr,table.ref td{display:block}table.ref thead{display:none}table.ref tr{padding:14px 0;border-bottom:1px solid var(--rule-soft)}table.ref td{border:0;padding:0}table.ref td:first-child{width:auto;white-space:normal;margin-bottom:4px}table.ref td.t{white-space:normal;margin-top:7px}}
 </style>
-
+</head>
+<body>
 <header class="hero">
   <div class="gridbg"></div>
   <div class="wrap">
@@ -211,26 +219,23 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
       <span><span class="k">In</span> BOM · Mumbai</span>
       <span><span class="k">Fly UAE</span> <span class="amb">DXB</span></span>
       <span><span class="k">Out</span> MCT · Muscat</span>
-      <span><span class="k">Window</span> 3–7 Jan 2027</span>
+      <span><span class="k">Window</span> 26 Feb – 2 Mar 2027</span>
       <span><span class="k">Clock</span> UTC+4</span>
     </p>
     <h1 class="title">
-      <span class="l1">Nineteenth stop</span>
+      <span class="l1">The city that eats at sunset</span>
       <span class="l2">UAE</span>
     </h1>
     <p class="subline">
-      <span>Dubai confirmed</span><span class="sep">/</span>
-      <span>Abu Dhabi: one night or one long day</span><span class="sep">/</span>
-      <span class="amb">New Year: see flag 01</span>
+      <span>Ramadan throughout</span><span class="sep">/</span><span>Abu Dhabi on Saturday</span><span class="sep">/</span><span>Train there, car back</span>
     </p>
-
     <dl class="instr">
-      <div><dt>Calendar days</dt><dd>5</dd></div>
+      <div><dt>Dates</dt><dd>5</dd></div>
       <div><dt>Full days</dt><dd class="hot">3</dd></div>
       <div><dt>Nights</dt><dd>4</dd></div>
-      <div><dt>Bases</dt><dd id="bases">2</dd></div>
-      <div><dt>Dubai→AUH rail</dt><dd>57<span>min</span></dd></div>
-      <div><dt>NYE overlap</dt><dd class="warn">0<span>%</span></dd></div>
+      <div><dt>Bases</dt><dd>1</dd></div>
+      <div><dt>Iftar</dt><dd>≈18:20</dd></div>
+      <div><dt>Last train</dt><dd class="warn">17:43</dd></div>
     </dl>
   </div>
 </header>
@@ -238,47 +243,45 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
 <section class="section" id="audit">
   <div class="wrap">
     <p class="eyebrow"><span class="n">01</span> The time audit</p>
-    <h2 class="head">Five days<br>is three days</h2>
-    <p class="lede">Mumbai to Dubai is about <b>3h25 in the air</b> and you gain ninety minutes crossing from UTC+5:30 to UTC+4 — one of the few legs on this trip where the clock works for you. Twelve nonstops a day on five carriers means you can land whenever you like. Even so: arrival day is half a day, departure day is a morning, and what's left is <b>three full days</b> to cover two cities that are ninety minutes apart.</p>
+    <h2 class="head">Four nights,<br>three days</h2>
+    <p class="lede">In from Mumbai on Friday 26 February, out to Muscat on Tuesday 2 March. All of it is in <b>Ramadan</b>, which changes the clock more than the plan: quiet mornings, a feast at sunset, and a city that stays up.</p>
 
-    <div class="figcap">
-      <span>Fig. 1 — What the window really contains</span>
-      <span><b>3–7 Jan 2027</b> · hour by hour</span>
-    </div>
-    <div class="scroller">
-      <svg id="audit-chart" viewBox="0 0 1400 190" role="img" aria-label="Timeline of 3 to 7 January 2027 showing the morning of the 3rd consumed by the flight from Mumbai, three usable full days on the 4th, 5th and 6th, and part-days at either end."></svg>
-    </div>
-    <p class="fignote"><i style="background:var(--magenta);opacity:.55"></i>In transit<i style="background:rgba(242,169,60,.35)"></i>Part day<i style="background:var(--amber)"></i>Full day</p>
-
+    <div class="figcap"><span>Fig. 1 — What the stop really contains</span><span><b>26 Feb – 2 Mar · day by day</b></span></div>
+    <div class="scroller"><svg id="audit-chart" viewBox="0 0 1400 160" role="img" aria-label="Timeline of the stop, day by day, showing travel time, part days and full days." style="min-width:760px"></svg></div>
+    <p class="fignote"><i style="background:rgba(231,100,155,.6)"></i>In transit<i style="background:rgba(242,169,60,.35)"></i>Part day<i style="background:var(--amber)"></i>Full day</p>
     <div class="cols">
-      <p><b>No jet lag to spend</b>Unlike Tokyo, this one gives you nothing. An hour and a half is a late lunch, not a reset. You arrive on Mumbai time, which is close enough to Gulf time that you will sleep normally and wake normally — so the dawn trick that carried the Asian legs does not apply here. Build the days around <b>heat and light</b> instead: outdoors early and after dark, indoors and air-conditioned from about eleven to four.</p>
-      <p><b>January is the reason this stop works</b>Highs around <b>24°C</b>, lows near 14°C, a 6% chance of rain on any given day, and humidity that is only oppressive about 2% of the month. Sunrise about 07:05, sunset about 17:45 — short days, so the outdoor hours are genuinely limited. This is the one season the Gulf is walkable, which is exactly why it is also the most expensive.</p>
-      <p><b>DXB is the good airport</b>You land and leave from Dubai International, not Al Maktoum out in the desert. Metro Red Line runs to both DXB terminals 1 and 3 and puts you in Downtown or Deira in about 20–30 minutes for a few dirhams. If a schedule change tries to move the Muscat leg to DWC, push back — it is an hour further from everything.</p>
+      <p><b>An hour and a half back</b>The UAE is UTC+4. Oman is the same.</p>
+      <p><b>Lovely weather</b>About 17–28°C and dry. Sunset is around 18:20, which is when everyone eats. Climate: <a href="https://weatherspark.com/" target="_blank" rel="noopener">WeatherSpark</a>.</p>
+      <p><b>The weekend</b>Saturday and Sunday. That matters for one thing: the big Abu Dhabi museums stay open late on Friday to Sunday.</p>
     </div>
   </div>
 </section>
 
 <section class="section" id="flags">
   <div class="wrap">
-    <p class="eyebrow"><span class="n">02</span> Two things that don't move</p>
+    <p class="eyebrow"><span class="n">02</span> What doesn’t move</p>
     <h2 class="head">Read these<br>before booking</h2>
-    <p class="lede">One of these breaks a line in the trip plan outright. The other is a brand-new piece of infrastructure that will probably be excellent and cannot yet be booked with confidence.</p>
+    <p class="lede">The month, the train and your medicine cabinet.</p>
 
     <div class="cards">
       <div class="card bad">
-        <h3>Flag 01 — You miss New Year's Eve by three days</h3>
-        <div class="verdict bad">The plan says something impossible</div>
-        <p>The trip note for this stop reads <b>"see: New Year's fireworks off the Burj."</b> You land on <b>3 January</b>. The Burj Khalifa show is a single night — 31 December — and on that night you are in Mumbai, where the plan deliberately put you for New Year. Both things cannot be true.</p>
-        <p>This is not a scheduling near-miss that a different flight fixes. It is a <b>three-day gap</b> and the only lever is the India/UAE boundary itself: India currently runs 29 Dec–3 Jan with Ajanta and Ellora in it, which is a long overland haul from Mumbai that needs its days.</p>
-        <div class="fix"><b>What to do</b><strong>Recommended: let it go and correct the note.</strong> New Year in Mumbai — Marine Drive, the Gateway, the city's own noise — is the better version of that night anyway, and Dubai on 31 December means peak-of-peak room rates, closed roads around Downtown, and crowd control that starts in the afternoon. What you still get on 3–7 January: the <b>Dubai Shopping Festival</b>, which runs <b>13 Dec 2026 – 19 Jan 2027</b> and is squarely inside your window; the Dubai Fountain every 30 minutes from 18:00; and post-New-Year hotel rates, which fall hard from about 2 January.<br><br><strong>If the fireworks genuinely matter</strong>, the swap is to move Dubai earlier and India later — but that costs you New Year in Mumbai <em>and</em> squeezes the Ajanta/Ellora overland days, which are the tightest part of the India stop. It is a bad trade for fifteen minutes of pyrotechnics you can watch on a screen.</div>
+        <h3>Ramadan, all four nights</h3>
+        <div class="verdict bad">Easier here than anywhere else in the Gulf</div>
+        <p>Restaurants in malls and hotels serve all day, and licensed bars still pour, often later and more quietly. Don’t eat, drink or smoke in the street in daylight. Live music goes quiet. Sights open later or close earlier, and nobody has published 2027’s hours.</p>
+        <div class="fix"><b>What to do</b>Book <strong>two iftars</strong> now, one grand and one simple. Check each sight’s Ramadan hours the week before.</div>
       </div>
-
-      <div class="card">
-        <h3>Flag 02 — Etihad Rail is three months old and both stations are suburban</h3>
-        <div class="verdict">Plan the bus, hope for the train</div>
-        <p>The UAE now has intercity passenger rail. Service opened <b>30 June 2026</b> between Abu Dhabi and Fujairah; the <b>Dubai Al Yalayis station opened 30 September 2026</b>, connected to Jumeirah Golf Estates metro station on the Red Line by a 400-metre footbridge. Dubai to Abu Dhabi is quoted at <b>57 minutes</b>.</p>
-        <p>Two catches. First, as of September 2026 <b>fares and frequency for the Dubai–Abu Dhabi leg had not been published</b> — only the founding Abu Dhabi–Fujairah fares, from AED 55 Comfort and AED 120 Premium. Second, both ends are on the outskirts: Al Yalayis is out by Dubai South, and the Abu Dhabi end is <b>Mohamed bin Zayed City</b>, not the Corniche. That 57 minutes is station to station, with metro and taxi legs at both ends.</p>
-        <div class="fix"><b>The fallback that already works</b>Bus <strong>E101</strong>, Ibn Battuta metro station to Abu Dhabi Central, <strong>AED 25</strong>, about two hours, every 30 minutes. E100 runs the same fare from Al Ghubaiba in old Dubai. <strong>Nol card only — these buses do not take cash.</strong> Buy and load a Nol the hour you arrive.<br><br>Check the Etihad Rail site when you book accommodation. If Dubai–Abu Dhabi fares are published and the timetable suits, take the train; if not, the bus is proven and the whole plan below works either way.</div>
+      <div class="card bad">
+        <h3>The new train</h3>
+        <div class="verdict bad">Good in, awkward back</div>
+        <p><b>Etihad Rail</b> has run between Dubai and Abu Dhabi since 30 September 2026: about 64 minutes, from <b>AED 39</b>, five a day. Dubai’s station is <b>Al Yalayis</b>, by Jumeirah Golf Estates; Abu Dhabi’s is <b>Mohamed bin Zayed City</b>. Both are 30–40 minutes from anything you want to see.</p>
+        <p>On weekdays the last one back leaves at <b>17:43</b>, before sunset. The weekend timetable is different.</p>
+        <div class="fix"><b>What to do</b>Take the train there and a <strong>car back</strong> (about AED 250–300, 90 minutes), so you can see the mosque lit up.</div>
+      </div>
+      <div class="card bad">
+        <h3>Medicines</h3>
+        <div class="verdict bad">The one that catches Canadians</div>
+        <p>Codeine, many anxiety and ADHD medicines, and other ordinary prescriptions are controlled here. You need approval before you land.</p>
+        <div class="fix"><b>What to do</b>Check anything you’re carrying with the health ministry <strong>weeks ahead</strong>, and keep it in its box.</div>
       </div>
     </div>
   </div>
@@ -287,61 +290,22 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
 <section class="section" id="shapes">
   <div class="wrap">
     <p class="eyebrow"><span class="n">03</span> The open question</p>
-    <h2 class="head">Abu Dhabi:<br>night or day trip</h2>
-    <p class="lede">Four nights, two cities, one airport. Abu Dhabi used to be a comfortable day trip — mosque, palace, Louvre, home. That stopped being true in December 2026, when the <b>Guggenheim opened on Saadiyat Island</b> and gave the island four major museums inside a ten-minute walk. Both shapes below fit 3–7 January.</p>
+    <h2 class="head">One long day, or<br>two nights</h2>
+    <p class="lede">Abu Dhabi now has the museums. Dubai has the nights.</p>
 
     <div class="shapes">
       <div class="shape pick">
-        <div class="shape-hd">
-          <div class="shape-tag">Recommended</div>
-          <p class="shape-name">One night in Abu Dhabi</p>
-        </div>
-        <div class="chainrow">
-          <span>Dubai <span class="n">×2</span></span><span class="a">→</span>
-          <span>Abu Dhabi <span class="n">×1</span></span><span class="a">→</span>
-          <span>Dubai <span class="n">×1</span></span><span class="a">→</span>
-          <span class="n">DXB</span>
-        </div>
-        <div class="shape-body">
-          <p>You get the two things a day trip cannot buy: the <b>Grand Mosque after dark</b>, when the white marble goes blue-grey under the floodlights and the coach parties have gone, and a whole unhurried morning on Saadiyat for the Guggenheim and the Zayed National Museum.</p>
-          <p>Coming back to Dubai for the last night is not sentiment — it is <b>insurance</b>. Your onward flight leaves DXB, and you do not want a two-hour intercity transfer standing between you and the gate on departure morning.</p>
-        </div>
-        <dl class="shape-meta">
-          <div><dt>Bases</dt><dd>2</dd></div>
-          <div><dt>Moves</dt><dd>2</dd></div>
-          <div><dt>AUH hours</dt><dd class="g">≈28</dd></div>
-          <div><dt>Hotel swaps</dt><dd class="r">2</dd></div>
-        </dl>
+        <div class="shape-hd"><div class="shape-tag">Recommended</div><p class="shape-name">Dubai, plus a day</p></div>
+        <div class="chainrow"><span class="n">DXB</span><span class="a">→</span><span>Dubai <span class="n">×4</span></span><span class="a">→</span><span class="n">DXB</span></div>
+        <div class="shape-body"><p>One hotel, four evenings out, and a full Saturday in Abu Dhabi: the Guggenheim, the Louvre, then the mosque after dark.</p></div>
+        <dl class="shape-meta"><div><dt>Bases</dt><dd class="g">1</dd></div><div><dt>Abu Dhabi</dt><dd>≈10 h</dd></div><div><dt>Museums</dt><dd>2</dd></div><div><dt>Evenings in Dubai</dt><dd class="g">3</dd></div></dl>
       </div>
-
       <div class="shape">
-        <div class="shape-hd">
-          <div class="shape-tag">If you hate moving hotels</div>
-          <p class="shape-name">Dubai base, one long day out</p>
-        </div>
-        <div class="chainrow">
-          <span>Dubai <span class="n">×4</span></span><span class="a">→</span>
-          <span>AUH day trip</span><span class="a">→</span>
-          <span class="n">DXB</span>
-        </div>
-        <div class="shape-body">
-          <p>One room for four nights, bags never packed, and a 06:30–23:00 day trip on the Tuesday. It genuinely works: mosque at opening, Qasr Al Watan midday, Saadiyat all afternoon, last bus or train back.</p>
-          <p><b>What you lose:</b> the mosque at night, and the ability to slow down. Fourteen hours out and back with a two-hour tail at each end is the single most tiring day of this stop, and it lands in the middle of a five-month trip. <b>Pick this only if unpacking twice is genuinely worse to you than a long day.</b></p>
-        </div>
-        <dl class="shape-meta">
-          <div><dt>Bases</dt><dd class="g">1</dd></div>
-          <div><dt>Moves</dt><dd class="g">0</dd></div>
-          <div><dt>AUH hours</dt><dd class="r">≈12</dd></div>
-          <div><dt>Hotel swaps</dt><dd class="g">0</dd></div>
-        </dl>
+        <div class="shape-hd"><div class="shape-tag">If you came for the museums</div><p class="shape-name">Two and two</p></div>
+        <div class="chainrow"><span class="n">DXB</span><span class="a">→</span><span>Dubai <span class="n">×2</span></span><span class="a">→</span><span>Abu Dhabi <span class="n">×2</span></span><span class="a">→</span><span class="n">AUH</span></div>
+        <div class="shape-body"><p>Saadiyat Island’s museums at your own pace, a beach, and two calm nights. You can fly to Muscat straight from Abu Dhabi.</p><p>Nightlife is thinner, and thinner again this month.</p></div>
+        <dl class="shape-meta"><div><dt>Bases</dt><dd>2</dd></div><div><dt>Abu Dhabi</dt><dd class="g">2 days</dd></div><div><dt>Museums</dt><dd class="g">4</dd></div><div><dt>Evenings in Dubai</dt><dd>2</dd></div></dl>
       </div>
-    </div>
-
-    <div class="panel">
-      <h3>Where to sleep in Dubai, given three full days</h3>
-      <p><b>Deira or Bur Dubai</b> if you want the city that existed before 1990 — the creek, the souks, the abras, cheap excellent food, and metro at the door. Rooms here are a fraction of Downtown prices and the tourism dirham is lower because the hotels are lower-rated. This is the pick.</p>
-      <p><b>Downtown / Business Bay</b> if the Burj and the fountain are the point and you want to walk to them at night. Convenient, expensive, and surrounded by mall rather than city.</p>
-      <p><b>Dubai Marina / JBR</b> is the beach option and the furthest from everything old. On a four-night stop it costs you metro time you do not have. Skip.</p>
     </div>
   </div>
 </section>
@@ -350,26 +314,27 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
   <div class="wrap">
     <p class="eyebrow"><span class="n">04</span> Day by day</p>
     <h2 class="head">Both versions,<br>laid out</h2>
-    <p class="lede">The governing rhythm is heat and light, not jet lag: outdoors before eleven and after four, indoors in between, and the good stuff happens after dark. Sunset is about <b>17:45</b>, which is earlier than it feels — plan the outdoor thing first.</p>
+    <p class="lede">Site hours shown are normal ones. Ramadan’s haven’t been published.</p>
+
     <div class="filters" id="dayToggle" style="margin-bottom:6px">
-      <button class="fbtn" data-plan="overnight" aria-pressed="true">One night in Abu Dhabi</button>
-      <button class="fbtn" data-plan="daytrip" aria-pressed="false">Dubai base, day trip</button>
+      <button class="fbtn" data-plan="a" aria-pressed="true">Dubai, plus a day</button>
+      <button class="fbtn" data-plan="b" aria-pressed="false">Two and two</button>
     </div>
     <div class="days" id="days"></div>
-    <p class="fignote" style="margin-top:16px">Amber = on foot or local · <span style="color:var(--magenta)">Magenta = an intercity move or a flight</span></p>
+    <p class="fignote" style="margin-top:16px">Amber = on foot · <span style="color:var(--magenta)">Magenta = a road or air move</span> · <span style="color:var(--jade)">Jade = after dark</span></p>
   </div>
 </section>
 
 <section class="section" id="worth">
   <div class="wrap">
-    <p class="eyebrow"><span class="n">05</span> What's actually worth doing</p>
-    <h2 class="head">Do, maybe,<br>don't bother</h2>
-    <p class="lede">The UAE is unusually good at selling you experiences that are expensive, indoor, and identical to something you could do in any large city. The <b>do</b> list below is weighted hard towards the things that are only here: the creek, the desert, the mosque, and an island that has quietly become one of the densest museum districts on earth.</p>
+    <p class="eyebrow"><span class="n">05</span> What’s actually worth doing</p>
+    <h2 class="head">Do, maybe,<br>don’t bother</h2>
+    <p class="lede">Sorted by place, with a map link on each. The <b>don’t bother</b> entries are mostly fine things that lose to something better in the same hour.</p>
 
     <div class="filters" id="filters">
       <button class="fbtn" data-city="all" aria-pressed="true">All</button>
       <button class="fbtn" data-city="Dubai" aria-pressed="false">Dubai</button>
-      <button class="fbtn" data-city="Desert" aria-pressed="false">The desert</button>
+      <button class="fbtn" data-city="Desert" aria-pressed="false">Desert</button>
       <button class="fbtn" data-city="Abu Dhabi" aria-pressed="false">Abu Dhabi</button>
       <span class="fdiv"></span>
       <button class="fbtn" data-tier="do" aria-pressed="false">Do</button>
@@ -382,25 +347,28 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
   </div>
 </section>
 
-<section class="section" id="saadiyat">
+<section class="section" id="sleep">
   <div class="wrap">
-    <p class="eyebrow"><span class="n">06</span> The luckiest timing on the trip</p>
-    <h2 class="head">Saadiyat,<br>three weeks in</h2>
-    <p class="lede">Abu Dhabi has been building a museum district on Saadiyat Island for twenty years, and almost all of it has landed in the last eighteen months. <b>Guggenheim Abu Dhabi opens on 11 December 2026</b> — Frank Gehry's building, the largest in the Guggenheim network, 30 galleries and 11,600 m² of interior space, focused on art from the 1960s onward from West Asia, North Africa and South Asia. You arrive <b>three weeks and two days later</b>.</p>
+    <p class="eyebrow"><span class="n">06</span> Where to sleep and eat</p>
+    <h2 class="head">Downtown,<br>or DIFC</h2>
+    <p class="lede">Ramadan is one of the cheaper stretches of the high season. Prices are planning estimates, and Dubai adds about 25–30% at checkout.</p>
 
-    <div class="figcap">
-      <span>Fig. 2 — When Saadiyat's museums opened</span>
-      <span><b>2017 → 2027</b> · your window marked</span>
+    <div class="tablewrap">
+    <table class="ref">
+      <thead><tr><th>Where</th><th>Hotel</th><th>About</th></tr></thead>
+      <tbody>
+        <tr><td>Downtown</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Address+Downtown+Dubai" target="_blank" rel="noopener">Address Downtown</a><br>Facing the fountain and the tower. Balcony rooms are the point.</td><td class="t">AED 1,300–2,200</td></tr>
+        <tr><td>DIFC</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Four+Seasons+Hotel+DIFC" target="_blank" rel="noopener">Four Seasons Hotel DIFC</a><br>Small, sharp, with the best bars and restaurants within a five-minute walk.</td><td class="t">AED 1,600–2,500</td></tr>
+        <tr><td>Downtown</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Rove+Downtown+Dubai" target="_blank" rel="noopener">Rove Downtown</a><br>Cheerful, clean, same location, a third of the price.</td><td class="t">AED 450–700</td></tr>
+        <tr><td>Saadiyat</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=The+St.+Regis+Saadiyat+Island" target="_blank" rel="noopener">The St. Regis Saadiyat Island</a><br>Beach, ten minutes from all the museums. For the other plan.</td><td class="t">AED 1,300–2,000</td></tr>
+      </tbody>
+    </table>
     </div>
-    <div class="scroller">
-      <svg id="saadiyat-chart" viewBox="0 0 1400 300" role="img" aria-label="Timeline showing Louvre Abu Dhabi opening in November 2017, teamLab Phenomena in April 2025, Zayed National Museum in December 2025 and Guggenheim Abu Dhabi in December 2026, with the January 2027 travel window falling three weeks after the Guggenheim opening."></svg>
-    </div>
-    <p class="fignote"><i style="background:rgba(242,169,60,.6)"></i>Open<i style="background:rgba(231,100,155,.22);border:1px solid var(--magenta)"></i>Your window · 3–7 Jan 2027</p>
-
-    <div class="panel">
-      <h3>What this actually means for the day</h3>
-      <p>Four serious institutions inside a short walk of each other, and three of them did not exist when most guidebooks on your shelf were written. <b>Louvre Abu Dhabi</b> (AED 70, under-18s free) is still the one to see if you only see one — Jean Nouvel's perforated dome throws a "rain of light" that is worth the ticket on its own, and the galleries stay open to 20:30 Friday to Sunday. <b>Zayed National Museum</b> opened in December 2025. <b>teamLab Phenomena</b> is the digital-art barn, and duplicates a lot of what you will already have seen at teamLab in Tokyo on stop 01 — which is exactly why it is a "maybe" and not a "do".</p>
-      <p><b>The three-week-old caveat.</b> A museum that new will have queues, unfinished wayfinding, timed-entry teething and possibly a gallery or two still dark. Book the Guggenheim the day tickets open rather than the week you fly, and treat the published opening hours as provisional until you are standing there.</p>
+    <div class="cols">
+      <p><b>Iftar, grand</b>A hotel tent: AED 200–350 each. <a href="https://www.google.com/maps/search/?api=1&amp;query=Asateer+Atlantis+The+Palm" target="_blank" rel="noopener">Asateer</a> at Atlantis is the huge one.</p>
+      <p><b>Iftar, simple</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Ravi+Restaurant+Satwa+Dubai" target="_blank" rel="noopener">Ravi</a> in Satwa: Pakistani, plastic tables, unbeatable.</p>
+      <p><b>Book this</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Orfali+Bros+Bistro+Dubai" target="_blank" rel="noopener">Orfali Bros</a>, three Syrian brothers and one of the best tables in the region.</p>
+      <p><b>Late</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Zuma+Dubai" target="_blank" rel="noopener">Zuma</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=LPM+Dubai" target="_blank" rel="noopener">LPM</a> in DIFC, then a rooftop. Check what’s open this month.</p>
     </div>
   </div>
 </section>
@@ -408,34 +376,21 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
 <section class="section" id="money">
   <div class="wrap">
     <p class="eyebrow"><span class="n">07</span> The bill</p>
-    <h2 class="head">The room rate<br>is not the room rate</h2>
-    <p class="lede">There is no income tax here and there is no departure tax, but hotels carry a stack of charges that are quoted separately and land at checkout. In Dubai the stack adds roughly <b>25–30%</b> to a headline rate; in Abu Dhabi, roughly <b>18–20%</b>. Over four nights in the first week of January — peak season — that difference is real money. Put your actual quoted rate in below.</p>
+    <h2 class="head">The room rate isn’t<br>the room rate</h2>
+    <p class="lede">About 2.7 dirhams to the Canadian dollar. Figures are for two people.</p>
 
     <div class="calc">
       <div class="calc-legs" id="legs"></div>
       <dl class="calc-out">
-        <div><dt>Base, 4 nights</dt><dd id="base"></dd></div>
-        <div><dt>Added charges</dt><dd id="addons"></dd></div>
-        <div><dt>Actual total</dt><dd id="total"></dd></div>
-        <div><dt>Uplift</dt><dd><span id="verdict"></span></dd></div>
+        <div><dt>Ticked, for two</dt><dd id="ptp"></dd></div>
+        <div><dt>In Canadian dollars</dt><dd id="cad"></dd></div>
+        <div><dt>Per night, 4 nights</dt><dd id="perday"></dd></div>
       </dl>
     </div>
-    <p class="fignote">Dubai: 10% municipality fee + 10% service charge + 5% VAT + Tourism Dirham AED 7–20 per room per night by star rating · Abu Dhabi: 4% tourism fee + 4% municipality fee + 10% service charge + 5% VAT, and the old AED 15 per-night charge was abolished in September 2023 · CAD at roughly AED 2.7 to the dollar, which moves</p>
-
-    <div class="figcap" style="margin-top:34px">
-      <span>Fig. 3 — What AED 600 a night actually costs</span>
-      <span><b>Per room, per night</b> · same base rate</span>
-    </div>
-    <div class="scroller">
-      <svg id="bill-chart" viewBox="0 0 1400 320" role="img" aria-label="Stacked bar chart comparing a 600 dirham base room rate in a Dubai five-star, a Dubai four-star and an Abu Dhabi hotel, showing added municipality and tourism fees, service charge, VAT and tourism dirham."></svg>
-    </div>
-    <p class="fignote"><i style="background:rgba(242,169,60,.28)"></i>Base rate<i style="background:var(--jade)"></i>Municipality / tourism fee<i style="background:var(--amber)"></i>Service charge<i style="background:var(--magenta)"></i>VAT<i style="background:var(--paper-dim)"></i>Tourism Dirham</p>
-
-    <div class="cols">
-      <p><b>The service charge is not a tip</b>It goes to the property, not the staff, and it is mandatory. Tipping on top is customary but genuinely optional — 10% in a restaurant that has not already added a service charge, a few dirhams for a porter.</p>
-      <p><b>VAT refunds are real and worth it</b>5% VAT on retail purchases is refundable to tourists at the airport through the Planet system, on minimum spends, with the goods unused and the tag validated before you check the bag. If you buy anything substantial during the Shopping Festival, allow an extra 30 minutes at DXB.</p>
-      <p><b>Cash is barely needed</b>Cards work almost everywhere. The exceptions are the abra (AED 1, cash only), some old-souk stalls, and small change for the mosque abaya deposit. AED 200–300 covers the whole stop.</p>
-      <p><b>Alcohol</b>Legal for non-Muslim tourists in licensed hotels, bars and restaurants, and Dubai dropped its 30% municipality tax on alcohol sales. It is expensive regardless. Drinking in public or being drunk in public remains a criminal offence — this is the rule people actually get caught by.</p>
+    <p class="fignote">Excludes hotels and flights</p>
+    <div class="panel">
+      <h3>What gets added</h3>
+      <p>Dubai: 10% municipality fee, 10% service, 5% VAT, and AED 7–20 a night. Abu Dhabi: about 18–20%. The service charge isn’t a tip.</p>
     </div>
   </div>
 </section>
@@ -444,6 +399,7 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
   <div class="wrap">
     <p class="eyebrow"><span class="n">08</span> Ground rules</p>
     <h2 class="head">Before you land</h2>
+    <p class="lede">What to sort, and when.</p>
 
     <div class="tablewrap">
     <table class="ref">
@@ -453,119 +409,43 @@ footer{border-top:1px solid var(--rule);padding-block:26px 40px;color:var(--mute
         <tr><td>Arrival form</td><td>None. You only declare cash, gold or valuables worth more than <b>AED 60,000</b>. If you leave for Oman by road, the exit fee is about AED 35 each.</td><td class="t">Nothing to file</td></tr>
         <tr><td>Passport</td><td>Must be valid <b>six months beyond entry</b>. Canadian emergency/temporary passports are accepted for exit and transit only — you cannot enter on one. Leave on the same passport you entered on.</td><td class="t">Check now</td></tr>
         <tr class="flag"><td>Medication</td><td><b>The one that catches Canadians.</b> Codeine, many psychiatric medications, and a long list of ordinary prescriptions are controlled substances here. Bringing them without prior Ministry of Health approval risks confiscation, heavy fines or jail. Get written approval before you fly, and carry prescriptions in original labelled packaging.</td><td class="t">Weeks ahead</td></tr>
+        <tr class="flag"><td>Iftars</td><td>Popular tents fill a week or two ahead.</td><td class="t">Early Feb</td></tr>
+        <tr class="flag"><td>Burj Khalifa and Museum of the Future</td><td>Timed tickets, cheaper online.</td><td class="t">Early Feb</td></tr>
+        <tr><td>Grand Mosque</td><td>Free. Pre-register online up to a month ahead to skip the peak-hour queue. <b>Dress code is enforced:</b> ankles and wrists covered for everyone, headscarf for women; abayas from about AED 40 on site. Free cultural tours Sun–Thu 11:00, 13:00, 17:00 and Fri 11:00, 17:00.</td><td class="t">Reserve a time</td></tr>
+        <tr class="flag"><td>Etihad Rail</td><td>Tickets in its app or at <a href="https://www.etihadrail.ae" target="_blank" rel="noopener">etihadrail.ae</a>. Look at Saturday’s times, and Ramadan’s.</td><td class="t">Two weeks ahead</td></tr>
         <tr><td>Nol card</td><td>AED 25 with AED 19 of credit. Metro, trams, city buses <b>and the intercity E100/E101 to Abu Dhabi, which take no cash</b>. Buy one in the DXB arrivals hall.</td><td class="t">On arrival</td></tr>
         <tr class="flag"><td>Hotel charges</td><td>Dubai adds ~25–30% to a quoted rate, Abu Dhabi ~18–20%. Check whether your booking quotes inclusive or exclusive — the two look very different at checkout. See the calculator above.</td><td class="t">At booking</td></tr>
-        <tr class="flag"><td>Museum of the Future</td><td>AED 159, timed entry, and it <b>routinely sells out days ahead</b> in high season. This is the single most bookable-ahead thing in Dubai.</td><td class="t">Weeks ahead</td></tr>
-        <tr class="flag"><td>Burj Khalifa</td><td>At the Top (124/125) AED 173 non-prime, AED 250 prime (16:00–19:00). SKY (148) AED 400 / 554. In peak season book prime slots <b>48–72 hours ahead minimum</b>; online is cheaper than the gate.</td><td class="t">Days ahead</td></tr>
-        <tr><td>Guggenheim Abu Dhabi</td><td>Opened 11 December 2026 — three weeks before you arrive. Ticketing details were not published as of September 2026. Book the day sales open.</td><td class="t">Watch for tickets</td></tr>
-        <tr><td>Grand Mosque</td><td>Free. Pre-register online up to a month ahead to skip the peak-hour queue. <b>Dress code is enforced:</b> ankles and wrists covered for everyone, headscarf for women; abayas from about AED 40 on site. Free cultural tours Sun–Thu 11:00, 13:00, 17:00 and Fri 11:00, 17:00.</td><td class="t">Register ahead</td></tr>
-        <tr><td>Dubai Shopping Festival</td><td>Runs 13 Dec 2026 – 19 Jan 2027, so your whole window is inside it. Expect discounts, fireworks at various malls, raffles, and busier malls than usual.</td><td class="t">Automatic</td></tr>
-        <tr><td>Ramadan</td><td>Expected to begin around <b>8 February 2027</b> — a month after you leave. Your window is completely clear of it.</td><td class="t">Clear</td></tr>
+        <tr class="flag"><td>Oman papers</td><td>Visa-free, but have printed proof of hotels, insurance, funds and your onward flight.</td><td class="t">Before 2 Mar</td></tr>
         <tr><td>Behaviour</td><td>Zero tolerance on drugs, including residue and trace amounts. Public intoxication, public displays of affection and rude gestures are prosecutable. LGBTQ+ conduct is criminalised. Do not photograph people, military sites, airports or government buildings without permission.</td><td class="t">Throughout</td></tr>
-        <tr><td>Friday</td><td>The UAE works Mon–Fri with a half-day Friday; prayers around midday shift opening hours at mosques and some sites. You have no Friday in this window — 3–7 Jan is Sunday to Thursday.</td><td class="t">Not an issue</td></tr>
+        <tr><td>Advisory</td><td>Canada: a high degree of caution, and avoid Al Minhad Air Base and its surroundings. It was raised to “avoid non-essential travel” or higher twice in 2026.</td><td class="t">Recheck 72 h before</td></tr>
       </tbody>
     </table>
     </div>
-
-    <div class="cols">
-      <p><b>Weather</b>Highs around 24°C, lows near 14°C, sea about 22°C, and rain on roughly 6% of days. Mornings can be foggy in January — genuinely thick, occasionally enough to delay flights. Bring one warm layer for the desert at night, where it drops fast after sunset.</p>
-      <p><b>Getting around Dubai</b>Metro Red and Green lines cover most of what you want and cost AED 3–7.50 a journey. Taxis are metered, cheap by Canadian standards, flag-fall about AED 12 and roughly AED 2.50/km. Careem and Uber both work. Old Dubai is genuinely walkable; new Dubai is not.</p>
-      <p><b>The desert</b>Book an evening safari from a reserve operator rather than the cheapest dune-bashing package — from about AED 150 per person for the shared version. The difference between a convoy of forty 4x4s and a quiet camp on a conservation reserve is the difference between a theme park and the reason you came.</p>
-      <p><b>Onward</b>DXB to Muscat is 1h10, about 35 flights a week across Emirates, flydubai and Oman Air, departures spread from 02:15 to 22:45. This is the easiest connection on the entire westbound leg — verify the exact operated dates rather than trusting a schedule site's day labels.</p>
+    <div class="panel">
+      <h3>Sources</h3>
+      <p><a href="https://tourtransfer.ae/blog/etihad-rail-dubai-abu-dhabi-train/" target="_blank" rel="noopener">Train timetable</a> · <a href="https://gett.travel/en/guide/etihad-rail-dubai-abu-dhabi-2026" target="_blank" rel="noopener">Train guide</a> · <a href="https://www.afar.com/magazine/visiting-the-guggenheim-abu-dhabi-tickets-hours-tips" target="_blank" rel="noopener">Guggenheim hours</a> · <a href="https://khaleejweekly.com/guggenheim-abu-dhabi/" target="_blank" rel="noopener">Guggenheim prices</a> · <a href="https://travel.gc.ca/destinations/united-arab-emirates" target="_blank" rel="noopener">Canada advisory</a>. Hotel, driver and restaurant prices are estimates.</p>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <p>Westbound · stop 19 · UAE</p>
-      <p>3–7 Jan 2027 · DXB in, MCT out</p>
-      <p>Fares, taxes and schedules verified Sept 2026 — recheck before booking</p>
-    </div>
-    <p class="foot-mark">Creek → Saadiyat</p>
+    <div class="foot-grid"><p>Westbound · stop 19 · UAE</p><p>26 Feb – 2 Mar 2027 · Mumbai in, Muscat out</p><p>Checked 25 Dec 2026 — recheck times and prices before booking</p></div>
+    <p class="foot-mark">Creek → Saadiyat → Dunes</p>
   </div>
 </footer>
-
 <script>
-/* ============ DAY-BY-DAY ============ */
-const DAYS_OVERNIGHT=[
-{d:'Sun 3',w:'Arrive',name:'Old Dubai',sub:'Land early afternoon',meta:'Night 1 · Dubai',
- slots:[
-  {m:1,h:'~13:00 · DXB',p:'Mumbai to Dubai is about 3h25 and you gain 90 minutes. Visa on arrival is free and automatic for Canadians. Buy a <b>Nol card</b> in arrivals — AED 25 with AED 19 of credit — then Red Line into town.'},
-  {h:'16:00 · Al Fahidi',p:'The oldest surviving quarter of the city: coral-and-gypsum houses, wind towers, narrow lanes, and almost no cars. Free to walk. The Sheikh Mohammed Centre for Cultural Understanding runs sessions here if you want the long-form explanation of why the country works the way it does.'},
-  {h:'17:15 · Abra across the Creek',p:'A wooden boat, a diesel engine, and <b>AED 1 in cash</b>. Twenty passengers on benches, five minutes, and the best value of the entire 27-country trip. Do it at dusk with the dhows unloading on the Deira side.'},
-  {h:'18:00 · Deira souks',p:'Gold Souk and Spice Souk, back to back, at the hour when the lights come on and the heat has gone. Haggle or do not; the point is the street. Eat here — Deira does Iranian, Afghan, Keralan and Pakistani food better and cheaper than anywhere in the new city.'}
-]},
-{d:'Mon 4',w:'Full',name:'New Dubai',sub:'Towers, glass, air conditioning',meta:'Night 2 · Dubai',
- slots:[
-  {h:'09:00 · Museum of the Future',p:'AED 159, timed entry, and the thing most worth booking ahead in this city — it sells out days in advance in January. The building itself, a steel torus covered in Arabic calligraphy, is the exhibit; the interior is uneven but the first two floors earn it.'},
-  {h:'12:00 · Alserkal Avenue',p:'Converted marble-cutting warehouses in Al Quoz, now the actual contemporary art district — galleries, an independent cinema, decent coffee. Free, indoors, and the antidote to a day of observation decks. Most galleries close Sunday.'},
-  {h:'16:00 · Burj Khalifa',p:'Book <b>At the Top (124/125)</b> ahead: AED 173 off-peak, AED 250 for the 16:00–19:00 prime window. Prime is the one worth paying for — you go up in daylight and come down in the dark. The SKY deck at 148 is AED 400+ and is not twice the view.'},
-  {h:'18:00 · Dubai Fountain',p:'Free, every 30 minutes from 18:00 to 23:00, and better from the bridge on the far side of the lake than from the mall terrace. It was rebuilt and reopened on 1 October 2025 with new LEDs and choreography.'}
-]},
-{d:'Tue 5',w:'Move',name:'Abu Dhabi',sub:'Dubai → the capital',meta:'Night 3 · Abu Dhabi',
- slots:[
-  {m:1,h:'08:30 · Dubai → Abu Dhabi',p:'Either <b>Etihad Rail</b> from Al Yalayis (57 minutes, Red Line to Jumeirah Golf Estates then the footbridge) if Dubai–Abu Dhabi fares have been published by then, or bus <b>E101</b> from Ibn Battuta — AED 25, about two hours, every 30 minutes, <b>Nol card only</b>. Travel with the day bag; leave the big one in Dubai if your hotel will hold it.'},
-  {h:'11:30 · Qasr Al Watan',p:'The working presidential palace, open to visitors 09:30–21:30. AED 65. Not a historic building — it opened in 2019 — but a genuinely extraordinary piece of contemporary Islamic architecture, and the Great Hall dome is worth the ticket alone.'},
-  {h:'15:00 · Louvre Abu Dhabi',p:'AED 70, under-18s free, on Saadiyat. Nouvel’s 180-metre perforated dome drops a "rain of light" onto the plaza below, and the galleries are arranged chronologically across civilisations rather than by nation, which is the whole argument of the place. Galleries to 20:30 Fri–Sun, 18:30 Mon–Thu; the dome stays open to 23:00.'},
-  {h:'19:30 · Sheikh Zayed Grand Mosque',p:'<b>The reason you stayed the night.</b> Free, floodlit, and a completely different building after dark — the lighting scheme tracks the phase of the moon. Pre-register online. Ankles and wrists covered, headscarf for women; abayas from about AED 40 at the entrance.'}
-]},
-{d:'Wed 6',w:'Move',name:'Saadiyat',sub:'The new museums, then back',meta:'Night 4 · Dubai',
- slots:[
-  {h:'09:00 · Guggenheim Abu Dhabi',p:'Opened <b>11 December 2026</b> — three weeks and change before you walk in. Gehry’s building, the largest in the Guggenheim network: 30 galleries, 11,600 m² inside and 23,000 m² of outdoor space, focused on art from the 1960s onward from West Asia, North Africa and South Asia. Book the moment tickets appear.'},
-  {h:'12:00 · Zayed National Museum',p:'Opened December 2025, five minutes’ walk. The national-story museum — Sheikh Zayed, the federation, the falconry and pearling history that everything else here is built on. Do it after the Guggenheim, not before; it makes more sense in that order.'},
-  {m:1,h:'15:30 · Back to Dubai',p:'Same route in reverse. Get back over to Dubai tonight rather than tomorrow — your flight leaves DXB and you do not want a two-hour intercity transfer between you and the gate.'},
-  {h:'19:00 · Desert, or the Marina',p:'Option A: an <b>evening desert safari</b>, from about AED 150 shared — go with a conservation-reserve operator, not the cheapest dune-bashing convoy. Option B: if you would rather not move again, the Marina walk and JBR beach at night, which is the version of Dubai the brochures sell, seen honestly.'}
-]},
-{d:'Thu 7',w:'Depart',name:'To Muscat',sub:'A morning, then out',meta:'Fly out',
- slots:[
-  {h:'08:00 · One last thing',p:'Either a second run at the creek — Bur Dubai side, textile souk, a karak chai — or the Dubai Frame (AED 50) for the one view that deliberately puts old Dubai on one side of the glass and new Dubai on the other. An hour each.'},
-  {m:1,h:'11:00 · DXB',p:'Red Line to Terminal 1 or 3. If you bought anything substantial during the Shopping Festival, allow an extra 30 minutes for the Planet VAT refund desk before you check the bag.'},
-  {m:1,h:'· Muscat',p:'Stop 20. DXB→MCT non-stop, about 1h10, roughly 35 flights a week on Emirates, flydubai and Oman Air. Verify the operated dates for 7 January rather than trusting a schedule site’s day labels.'}
-]}
-];
+const DAYS_A=[{"d": "Fri 26", "w": "Arrive", "name": "Downtown", "sub": "About 3 hours from Mumbai", "meta": "Night 1", "slots": [{"h": "Metro or taxi", "p": "20 minutes.", "m": 1}, {"h": "18:20 · Iftar", "p": "Then the <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Dubai+Fountain\" target=\"_blank\" rel=\"noopener\">Dubai Fountain<\/a> and the foot of the Burj Khalifa, for free.", "n": 1}]}, {"d": "Sat 27", "w": "Full", "name": "Abu Dhabi", "sub": "By train, back by car", "meta": "Night 2", "slots": [{"h": "Morning train", "p": "From Al Yalayis. Book the seat; look up the weekend times in the app.", "m": 1}, {"h": "11:00 · Guggenheim Abu Dhabi", "p": "Open since 11 December. Gehry’s last building. AED 70, and open to 22:00 at weekends in its normal hours."}, {"h": "14:30 · Louvre Abu Dhabi", "p": "Five minutes away, under a dome that rains light. AED 70. It shuts on Mondays, which is why this is Saturday."}, {"h": "18:30 · Sheikh Zayed Grand Mosque", "p": "White marble going blue. Free, but reserve a time, and it may pause for sunset prayers. Then an iftar tent.", "n": 1}]}, {"d": "Sun 28", "w": "Full", "name": "Old and new Dubai", "sub": "", "meta": "Night 3", "slots": [{"h": "10:00 · Al Fahidi", "p": "Wind towers and courtyards, then a one-dirham abra across the Creek to the spice and gold souks."}, {"h": "14:00 · Museum of the Future", "p": "Timed ticket."}, {"h": "17:15 · Burj Khalifa", "p": "Go up for the sunset and hear the cannon fire for iftar far below."}, {"h": "DIFC", "p": "Dinner late, then bars.", "n": 1}]}, {"d": "Mon 1", "w": "Full", "name": "The dunes", "sub": "", "meta": "Night 4", "slots": [{"h": "Morning · Alserkal Avenue", "p": "Warehouses full of art. Or a beach club."}, {"h": "15:00 · Desert", "p": "With an outfit that uses the conservation reserve, not the quad-bike circus. Iftar in the sand."}]}, {"d": "Tue 2", "w": "Depart", "name": "To Muscat", "sub": "1 h 15 by air", "meta": "Fly out", "slots": [{"h": "Fly, or drive", "p": "By road it’s 5–6 hours with the border. Flights go all day.", "m": 1}]}];
+const DAYS_B=[{"d": "Fri 26", "w": "Arrive", "name": "Downtown", "sub": "About 3 hours from Mumbai", "meta": "Night 1", "slots": [{"h": "Metro or taxi", "p": "20 minutes.", "m": 1}, {"h": "18:20 · Iftar", "p": "Then the <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Dubai+Fountain\" target=\"_blank\" rel=\"noopener\">Dubai Fountain<\/a> and the foot of the Burj Khalifa, for free.", "n": 1}]}, {"d": "Sat 27", "w": "Full", "name": "Dubai in a day", "sub": "", "meta": "Night 2", "slots": [{"h": "10:00 · Al Fahidi and the Creek", "p": "Then the souks."}, {"h": "15:00 · Museum of the Future", "p": "Timed ticket."}, {"h": "DIFC", "p": "Dinner late, then bars.", "n": 1}]}, {"d": "Sun 28", "w": "Move", "name": "Saadiyat", "sub": "To Abu Dhabi", "meta": "Night 3", "slots": [{"h": "Morning train", "p": "With your bags; the hotel sends a car.", "m": 1}, {"h": "13:00 · Louvre and Guggenheim", "p": "Both open today, the Guggenheim late."}, {"h": "18:30 · The mosque", "p": "Lit up, after sunset.", "n": 1}]}, {"d": "Mon 1", "w": "Full", "name": "Abu Dhabi", "sub": "", "meta": "Night 4", "slots": [{"h": "Morning · Zayed National Museum", "p": "The Louvre is shut today."}, {"h": "Afternoon · The beach", "p": "Or teamLab."}, {"h": "Iftar at Emirates Palace", "p": "The palace does the big one.", "n": 1}]}, {"d": "Tue 2", "w": "Depart", "name": "To Muscat", "sub": "From Abu Dhabi", "meta": "Fly out", "slots": [{"h": "AUH to MCT", "p": "About an hour. If you booked from Dubai, allow two hours to get there.", "m": 1}]}];
+const ITEMS=[{"c": "Dubai", "t": "do", "n": "The Creek abra", "w": "A wooden boat with a diesel engine, twenty people on benches, <b>AED 1 in cash<\/b>, five minutes across the water. The single best value on this entire trip, and the only bit of Dubai that has not changed in eighty years. CR1 runs 06:00–24:00, CR2 is 24 hours.", "when": "At dusk", "q": "Al Fahidi Abra Station"}, {"c": "Dubai", "t": "do", "n": "Al Fahidi historical quarter", "w": "Coral-and-gypsum courtyard houses and wind towers in the oldest surviving part of the city. Free to walk, best in the hour before sunset, and about five minutes from the abra dock.", "when": "Free · 16:00", "q": "Al Fahidi Historical Neighbourhood"}, {"c": "Dubai", "t": "do", "n": "Deira souks", "w": "In Ramadan the souks come alive after the evening meal and stay up past midnight.", "when": "After 20:00", "q": "Deira Gold Souk"}, {"c": "Dubai", "t": "do", "n": "Museum of the Future", "w": "AED 159, timed, sells out days ahead. The calligraphy-covered ring is the exhibit; the inside is thinner than the building.", "when": "Book weeks ahead", "b": 1, "q": "Museum of the Future Dubai"}, {"c": "Dubai", "t": "do", "n": "Burj Khalifa, At the Top", "w": "Level 124/125: AED 173 off-peak, AED 250 for the 16:00–19:00 prime slot. Prime is the one — up in daylight, down in the dark. Online beats the gate; book 48–72 hours out in high season.", "when": "Book ahead", "b": 1, "q": "At the Top Burj Khalifa"}, {"c": "Dubai", "t": "do", "n": "Dubai Fountain", "w": "Free, every 30 minutes from 18:00 to 23:00, rebuilt and reopened 1 October 2025 with new LEDs and choreography. Watch from the bridge across the lake, not the mall terrace.", "when": "After sunset", "q": "Dubai Fountain Dubai"}, {"c": "Dubai", "t": "do", "n": "Alserkal Avenue", "w": "Converted marble warehouses in Al Quoz that became the city’s actual contemporary art district — galleries, an art-house cinema, good coffee. Free, indoors, and nothing like the rest of Dubai. Most galleries shut Sunday.", "when": "Free · not Sun", "q": "Alserkal Avenue Dubai"}, {"c": "Dubai", "t": "skip", "n": "Waiting for the sales", "w": "The Shopping Festival ended in January. The malls are just malls.", "when": ""}, {"c": "Dubai", "t": "opt", "n": "Global Village", "w": "National pavilions, street food and stage shows. In Ramadan it opens at sunset and runs very late, which suits it.", "when": "After 18:00", "q": "Global Village Dubai"}, {"c": "Dubai", "t": "opt", "n": "Miracle Garden", "w": "Fifty million flowers shaped into castles and an airliner. Absurd and photogenic. Open until about May.", "when": "Winter only", "q": "Miracle Garden Dubai"}, {"c": "Dubai", "t": "skip", "n": "Ski Dubai", "w": "Indoor snow in a mall. You live in Canada.", "when": ""}, {"c": "Dubai", "t": "skip", "n": "Atlantis Aquaventure", "w": "A very good waterpark, a whole day, and more than AED 300. You’ve just had ten nights on a reef.", "when": ""}, {"c": "Desert", "t": "do", "n": "Desert iftar", "w": "From about <b>AED 150<\/b> per person for the shared version. Dunes at sunset, a camp, dinner, and a temperature drop that catches people out — bring a warm layer. Book a <b>conservation-reserve operator<\/b>, not the cheapest dune-bashing convoy; the difference is the whole experience.", "when": "Mon 15:00", "b": 1, "q": "Dubai Desert Conservation Reserve"}, {"c": "Desert", "t": "opt", "n": "Dawn balloon over the dunes", "w": "Sunrise over the conservation reserve. Expensive and weather-dependent, and a good season for it.", "when": "Sunrise · pricey", "b": 1, "q": "Dubai Desert Conservation Reserve"}, {"c": "Desert", "t": "skip", "n": "Quad bikes and dune bashing", "w": "The default add-on, and the reason most safaris are loud. Oman’s next.", "when": ""}, {"c": "Abu Dhabi", "t": "do", "n": "Sheikh Zayed Grand Mosque", "w": "<b>Free<\/b>, and the best single building in the country. Eighty-two domes, the world’s largest hand-knotted carpet, and a night-time lighting scheme that tracks the phase of the moon. Pre-register online; dress code strictly enforced, abayas from about AED 40 on site.", "when": "Free · after dark", "b": 1, "q": "Sheikh Zayed Grand Mosque"}, {"c": "Abu Dhabi", "t": "do", "n": "Guggenheim Abu Dhabi", "w": "Opened 11 December 2026: Frank Gehry’s last building, all cones and light, with art from the 1960s on from this half of the world. AED 70.", "when": "Sat · till 22:00", "b": 1, "q": "Guggenheim Abu Dhabi"}, {"c": "Abu Dhabi", "t": "do", "n": "Louvre Abu Dhabi", "w": "AED 70, under-18s free. Nouvel’s 180-metre perforated dome throws a \"rain of light\" across the plaza, and the collection is hung chronologically across civilisations rather than by nation, which is the argument of the whole museum. Galleries to 20:30 Fri–Sun, 18:30 Mon–Thu; dome open to 23:00.", "when": "Shut Mondays", "q": "Louvre Abu Dhabi Abu Dhabi"}, {"c": "Abu Dhabi", "t": "do", "n": "Qasr Al Watan", "w": "AED 65, open 09:30–21:30. A working presidential palace opened in 2019 — not historic, but an extraordinary piece of contemporary Islamic architecture, and the Great Hall dome alone justifies it. Palace in Motion light show at 20:00, AED 25 extra.", "when": "AED 65", "q": "Qasr Al Watan Abu Dhabi"}, {"c": "Abu Dhabi", "t": "opt", "n": "Zayed National Museum", "w": "Opened December 2025 on Saadiyat, five minutes from the Louvre. The national-story museum — Zayed, the federation, pearling and falconry. Better after the Guggenheim than before it.", "when": "Saadiyat", "q": "Zayed National Museum Abu Dhabi"}, {"c": "Abu Dhabi", "t": "opt", "n": "teamLab Phenomena", "w": "A big digital-art barn. You’ve already done teamLab in Tokyo.", "when": "Book ahead", "b": 1, "q": "teamLab Phenomena Abu Dhabi"}, {"c": "Abu Dhabi", "t": "opt", "n": "The Corniche & Al Mina fish market", "w": "Eight kilometres of waterfront promenade, and a working fish market at the port end where you can have your pick grilled on the spot. Free, unpolished, and the most ordinary-life thing on this list.", "when": "Free · early", "q": "Mina Zayed fish market Abu Dhabi"}, {"c": "Abu Dhabi", "t": "skip", "n": "Ferrari World / Warner Bros World", "w": "Full-day theme parks. Not with one day.", "when": ""}, {"c": "Abu Dhabi", "t": "skip", "n": "Emirates Palace gold cappuccino", "w": "A hotel lobby, a coffee with edible gold leaf on it, and a queue of people photographing it. The building is impressive from the outside and free to look at.", "when": ""}];
+const COSTS=[{"n": "Etihad Rail ×2, one way", "d": 78, "note": "AED 39 each · AED 109 in Premium", "def": true}, {"n": "Car back from Abu Dhabi", "d": 280, "note": "Estimate", "def": true}, {"n": "Taxis in Abu Dhabi", "d": 150, "note": "Estimate", "def": true}, {"n": "Guggenheim and Louvre ×2", "d": 280, "note": "AED 70 each, each", "def": true}, {"n": "Burj Khalifa at sunset ×2", "d": 500, "note": "AED 250 each at 16:00–19:00", "def": true}, {"n": "Museum of the Future ×2", "d": 318, "note": "AED 159 each", "def": true}, {"n": "Desert iftar ×2", "d": 900, "note": "Estimate", "def": true}, {"n": "Two iftars ×2", "d": 900, "note": "Estimate", "def": true}, {"n": "Metro cards ×2", "d": 100, "note": "Estimate", "def": true}, {"n": "Balloon ×2", "d": 2400, "note": "Estimate"}];
+const CUR={"code": "AED", "cad": 0.374, "nights": 4};
+const AUDIT={"days": 5, "names": ["Fri 26", "Sat 27", "Sun 28", "Mon 1", "Tue 2"], "notes": ["From Mumbai", "Abu Dhabi", "Dubai", "Desert", "To Muscat"], "segs": [[0, 15, "t"], [15, 24, "p"], [24, 48, "f"], [48, 72, "f"], [72, 96, "f"], [96, 108, "p"], [108, 120, "t"]]};
 
-const DAYS_DAYTRIP=[
-{d:'Sun 3',w:'Arrive',name:'Old Dubai',sub:'Land early afternoon',meta:'Night 1 · Dubai',
- slots:[
-  {m:1,h:'~13:00 · DXB',p:'Visa on arrival, free, 90 days. Buy a <b>Nol card</b> in arrivals — you will need it for the E101 on Tuesday, which takes no cash. Red Line into town.'},
-  {h:'16:00 · Al Fahidi & the abra',p:'Coral-and-gypsum houses and wind towers, then a wooden abra across the Creek for AED 1 in cash at dusk. Still the best value on the whole trip.'},
-  {h:'18:00 · Deira souks',p:'Gold and spice, back to back, once the heat has gone. Eat here — Deira does Iranian, Afghan and Keralan food better and cheaper than the new city does anything.'}
-]},
-{d:'Mon 4',w:'Full',name:'New Dubai',sub:'Towers, glass, air conditioning',meta:'Night 2 · Dubai',
- slots:[
-  {h:'09:00 · Museum of the Future',p:'AED 159, timed entry, sells out days ahead in January. Book it before you book anything else in this city.'},
-  {h:'12:00 · Alserkal Avenue',p:'The actual art district, in converted warehouses in Al Quoz. Free and indoors. Most galleries close Sunday.'},
-  {h:'16:00 · Burj Khalifa',p:'Prime slot 16:00–19:00 at AED 250 is the one worth paying for — up in daylight, down in the dark. Off-peak is AED 173. Book 48–72 hours out minimum.'},
-  {h:'18:00 · Dubai Fountain',p:'Free, every 30 minutes to 23:00. Better from the bridge across the lake than from the mall terrace.'}
-]},
-{d:'Tue 5',w:'Move',name:'Abu Dhabi',sub:'The long day out',meta:'Night 3 · Dubai',
- slots:[
-  {m:1,h:'06:30 · Out',p:'<b>Start early or this does not work.</b> Etihad Rail from Al Yalayis (57 min) if Dubai–Abu Dhabi fares are published by then, otherwise E101 from Ibn Battuta — AED 25, two hours, Nol card only. Either way you are moving before seven.'},
-  {h:'09:00 · Sheikh Zayed Grand Mosque',p:'At opening, before the coaches. Free, but pre-register online. Ankles and wrists covered, headscarf for women; abayas from about AED 40 on site. You are seeing it in hard daylight rather than floodlit, which is the main thing this shape costs you.'},
-  {h:'11:30 · Qasr Al Watan',p:'AED 65, open 09:30–21:30. The presidential palace, opened 2019 — contemporary rather than historic, and the Great Hall dome justifies the ticket on its own.'},
-  {h:'14:00 · Saadiyat, all of it',p:'<b>Guggenheim Abu Dhabi</b> (opened 11 Dec 2026, Gehry, 30 galleries) then <b>Louvre Abu Dhabi</b> (AED 70, dome open to 23:00). <b>Zayed National Museum</b> only if you are moving fast. Three world-class museums in an afternoon is too many and you will feel it — pick two and do them properly.'},
-  {m:1,h:'20:30 · Back to Dubai',p:'Last comfortable departure. Buses run late but the two-hour ride at the end of a fourteen-hour day is the price of this shape.'}
-]},
-{d:'Wed 6',w:'Full',name:'Dubai or the desert',sub:'The day the overnight shape spends moving',meta:'Night 4 · Dubai',
- slots:[
-  {h:'10:00 · The slack day',p:'This is what one base buys you: a day with nothing booked in it. Jumeirah Mosque, the Dubai Frame (AED 50), a second pass at the creek, or simply a morning that is not on a schedule for the first time in three weeks of this trip.'},
-  {h:'15:00 · Dubai Shopping Festival',p:'Runs 13 Dec 2026 – 19 Jan 2027, so it is on the whole time you are here. If you need to replace anything worn out from three months on the road, this is the cheapest week of the year to do it — and the VAT is refundable at DXB.'},
-  {h:'16:30 · Into the desert',p:'Evening safari, from about AED 150 per person shared. Go with a conservation-reserve operator rather than the cheapest dune-bashing convoy. Camel, dunes at sunset, dinner under the stars, and a temperature drop that will surprise you — bring a layer.'}
-]},
-{d:'Thu 7',w:'Depart',name:'To Muscat',sub:'A morning, then out',meta:'Fly out',
- slots:[
-  {h:'08:00 · One last thing',p:'Bur Dubai textile souk and a karak chai, or the Dubai Frame if you skipped it yesterday. An hour.'},
-  {m:1,h:'11:00 · DXB',p:'Red Line to Terminal 1 or 3. Allow 30 extra minutes for the Planet VAT refund desk if you bought anything during the Festival.'},
-  {m:1,h:'· Muscat',p:'Stop 20. DXB→MCT non-stop, about 1h10, roughly 35 flights a week. Verify the operated dates for 7 January.'}
-]}
-];
-
-let CURRENT_PLAN='overnight';
+let CURRENT_PLAN='a';
 function renderDays(){
-  const DAYS = CURRENT_PLAN==='overnight' ? DAYS_OVERNIGHT : DAYS_DAYTRIP;
-  document.getElementById('days').innerHTML=DAYS.map((D,i)=>`
+  const DAYS=CURRENT_PLAN==='a'?DAYS_A:DAYS_B;
+  document.getElementById('days').innerHTML=DAYS.map(D=>`
   <div class="day">
     <button class="day-btn" aria-expanded="false">
       <span class="day-date">${D.d}<small>${D.w}</small></span>
@@ -573,71 +453,27 @@ function renderDays(){
       <span class="day-meta">${D.meta}<span class="chev">▾</span></span>
     </button>
     <div class="day-body"><div class="day-inner"><div class="day-pad"><div class="slots">
-      ${D.slots.map(s=>`<div class="slot${s.m?' move':''}"><h4>${s.h}</h4><p>${s.p}</p></div>`).join('')}
+      ${D.slots.map(s=>`<div class="slot${s.m?' move':''}${s.n?' night':''}"><h4>${s.h}</h4><p>${s.p}</p></div>`).join('')}
     </div></div></div></div>
   </div>`).join('');
-
-  document.querySelectorAll('.day-btn').forEach(b=>{
-    b.addEventListener('click',()=>{
-      const d=b.parentElement, open=d.classList.toggle('open');
-      b.setAttribute('aria-expanded',open?'true':'false');
-    });
-  });
+  document.querySelectorAll('.day-btn').forEach(b=>b.addEventListener('click',()=>{
+    const open=b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded',open?'true':'false');
+  }));
   document.querySelector('.day').classList.add('open');
   document.querySelector('.day-btn').setAttribute('aria-expanded','true');
 }
-renderDays();
-
 document.getElementById('dayToggle').addEventListener('click',e=>{
   const b=e.target.closest('.fbtn'); if(!b) return;
   CURRENT_PLAN=b.dataset.plan;
   document.querySelectorAll('#dayToggle .fbtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
-  const bs=document.getElementById('bases');
-  if(bs) bs.textContent = CURRENT_PLAN==='overnight' ? '2' : '1';
-  renderDays();
+  renderDays(); if(typeof redraw==='function')redraw();
 });
-
-/* ============ WORTH DOING ============ */
-const ITEMS=[
-/* DUBAI */
-{c:'Dubai',t:'do',n:'The Creek abra',w:'A wooden boat with a diesel engine, twenty people on benches, <b>AED 1 in cash</b>, five minutes across the water. The single best value on this entire trip, and the only bit of Dubai that has not changed in eighty years. CR1 runs 06:00–24:00, CR2 is 24 hours.',when:'At dusk'},
-{c:'Dubai',t:'do',n:'Al Fahidi historical quarter',w:'Coral-and-gypsum courtyard houses and wind towers in the oldest surviving part of the city. Free to walk, best in the hour before sunset, and about five minutes from the abra dock.',when:'Free · 16:00'},
-{c:'Dubai',t:'do',n:'Deira souks',w:'Gold Souk and Spice Souk back to back. Go for the street rather than the shopping, and stay to eat — Deira does Iranian, Afghan, Keralan and Pakistani food better and far cheaper than the new city.',when:'After 17:00'},
-{c:'Dubai',t:'do',n:'Museum of the Future',w:'AED 159, timed entry, and it <b>sells out days ahead in January</b>. The calligraphy-clad steel torus is the real exhibit; the first two floors of the interior earn the ticket, the upper ones are thinner.',when:'Book weeks ahead',b:1},
-{c:'Dubai',t:'do',n:'Burj Khalifa, At the Top',w:'Level 124/125: AED 173 off-peak, AED 250 for the 16:00–19:00 prime slot. Prime is the one — up in daylight, down in the dark. Online beats the gate; book 48–72 hours out in high season.',when:'Book ahead',b:1},
-{c:'Dubai',t:'do',n:'Dubai Fountain',w:'Free, every 30 minutes from 18:00 to 23:00, rebuilt and reopened 1 October 2025 with new LEDs and choreography. Watch from the bridge across the lake, not the mall terrace.',when:'Free · 18:00–23:00'},
-{c:'Dubai',t:'do',n:'Alserkal Avenue',w:'Converted marble warehouses in Al Quoz that became the city’s actual contemporary art district — galleries, an art-house cinema, good coffee. Free, indoors, and nothing like the rest of Dubai. Most galleries shut Sunday.',when:'Free · not Sun'},
-{c:'Dubai',t:'opt',n:'Jumeirah Mosque',w:'One of the few mosques in Dubai open to non-Muslim visitors, through the Sheikh Mohammed Centre for Cultural Understanding’s guided sessions. Worth it if the Abu Dhabi mosque is not already on your list — largely redundant if it is.',when:'Guided only'},
-{c:'Dubai',t:'opt',n:'Dubai Frame',w:'AED 50. A 150-metre gilded picture frame that puts old Dubai on one side of the glass and new Dubai on the other. The concept is better than the execution, but the concept is genuinely good and it takes an hour.',when:'1 hour'},
-{c:'Dubai',t:'opt',n:'Dubai Shopping Festival',w:'13 Dec 2026 – 19 Jan 2027, so your whole window sits inside it. Real discounts, mall fireworks, raffles, and busier malls than usual. Useful if three months on the road has worn out your kit.',when:'Whole window'},
-{c:'Dubai',t:'opt',n:'Global Village',w:'A winter-only park of national pavilions, street food and stage shows, typically mid-October to late April. Cheap, chaotic, genuinely fun, and a long way out by the airport road. Confirm the season dates.',when:'Evenings'},
-{c:'Dubai',t:'opt',n:'Miracle Garden',w:'Fifty million bedding plants arranged into arches, hearts and an Airbus A380. Open November to May only, so your window works. Absurd, photogenic, and about 45 minutes from Downtown.',when:'Winter only'},
-{c:'Dubai',t:'skip',n:'Ain Dubai',w:'The world’s largest observation wheel has been <b>closed since March 2022</b> with no announced reopening date. Still listed as an attraction in most guides and on plenty of tour-operator sites. It is not open.',when:'Closed'},
-{c:'Dubai',t:'skip',n:'Ski Dubai',w:'Indoor snow, in a mall, while you are on a five-month trip that ends in a Canadian February. Read that sentence again.',when:''},
-{c:'Dubai',t:'skip',n:'Atlantis Aquaventure',w:'An excellent waterpark and a whole day plus an entry fee well north of AED 300. On a 27-country trip with three full days in this country, no.',when:''},
-{c:'Dubai',t:'skip',n:'Dubai Marina & JBR by day',w:'Fine at night as a walk after dinner. In daylight it is a canal lined with towers and chain restaurants, forty minutes from everything older than 2005.',when:''},
-/* DESERT */
-{c:'Desert',t:'do',n:'Evening desert safari',w:'From about <b>AED 150</b> per person for the shared version. Dunes at sunset, a camp, dinner, and a temperature drop that catches people out — bring a warm layer. Book a <b>conservation-reserve operator</b>, not the cheapest dune-bashing convoy; the difference is the whole experience.',when:'Book ahead',b:1},
-{c:'Desert',t:'opt',n:'Dawn balloon over the dunes',w:'Sunrise flight over the Dubai Desert Conservation Reserve, usually with a falconry demonstration on landing. Expensive, weather-dependent, and January is one of the more reliable months for it.',when:'Sunrise · pricey',b:1},
-{c:'Desert',t:'skip',n:'Quad bikes and dune bashing',w:'The default add-on, and the reason most safaris are loud, crowded and slightly grim. You are about to spend three days in Oman’s wadis and on Jebel Shams — save the desert appetite for that.',when:''},
-/* ABU DHABI */
-{c:'Abu Dhabi',t:'do',n:'Sheikh Zayed Grand Mosque',w:'<b>Free</b>, and the best single building in the country. Eighty-two domes, the world’s largest hand-knotted carpet, and a night-time lighting scheme that tracks the phase of the moon. Pre-register online; dress code strictly enforced, abayas from about AED 40 on site.',when:'Free · after dark',b:1},
-{c:'Abu Dhabi',t:'do',n:'Guggenheim Abu Dhabi',w:'<b>Opened 11 December 2026 — three weeks before you arrive.</b> Gehry’s building is the largest in the Guggenheim network: 30 galleries, 11,600 m² inside, 23,000 m² outdoors, art from the 1960s onward from West Asia, North Africa and South Asia. Expect teething problems and book the day tickets open.',when:'Brand new',b:1},
-{c:'Abu Dhabi',t:'do',n:'Louvre Abu Dhabi',w:'AED 70, under-18s free. Nouvel’s 180-metre perforated dome throws a "rain of light" across the plaza, and the collection is hung chronologically across civilisations rather than by nation, which is the argument of the whole museum. Galleries to 20:30 Fri–Sun, 18:30 Mon–Thu; dome open to 23:00.',when:'AED 70'},
-{c:'Abu Dhabi',t:'do',n:'Qasr Al Watan',w:'AED 65, open 09:30–21:30. A working presidential palace opened in 2019 — not historic, but an extraordinary piece of contemporary Islamic architecture, and the Great Hall dome alone justifies it. Palace in Motion light show at 20:00, AED 25 extra.',when:'AED 65'},
-{c:'Abu Dhabi',t:'opt',n:'Zayed National Museum',w:'Opened December 2025 on Saadiyat, five minutes from the Louvre. The national-story museum — Zayed, the federation, pearling and falconry. Better after the Guggenheim than before it.',when:'Saadiyat'},
-{c:'Abu Dhabi',t:'opt',n:'teamLab Phenomena',w:'The big digital-art barn, opened April 2025. Genuinely impressive — and heavily overlapping with the teamLab you will already have done in Tokyo on stop 01. That overlap is the only reason this is not a "do".',when:'Book ahead',b:1},
-{c:'Abu Dhabi',t:'opt',n:'The Corniche & Al Mina fish market',w:'Eight kilometres of waterfront promenade, and a working fish market at the port end where you can have your pick grilled on the spot. Free, unpolished, and the most ordinary-life thing on this list.',when:'Free · early'},
-{c:'Abu Dhabi',t:'skip',n:'Ferrari World / Warner Bros World',w:'World-class theme parks on Yas Island, each a full day and an entry fee to match. Wrong trip, wrong stop, wrong three days.',when:''},
-{c:'Abu Dhabi',t:'skip',n:'Emirates Palace gold cappuccino',w:'A hotel lobby, a coffee with edible gold leaf on it, and a queue of people photographing it. The building is impressive from the outside and free to look at.',when:''}
-];
+renderDays();
 
 const TIERLBL={do:'Do',opt:'Maybe',skip:'Skip'};
-let FC='all', FT=null, FB=false;
-
+let FC='all',FT=null,FB=false;
 function renderItems(){
-  const list=ITEMS.filter(x=>
-    (FC==='all'||x.c===FC) && (!FT||x.t===FT) && (!FB||x.b));
+  const list=ITEMS.filter(x=>(FC==='all'||x.c===FC)&&(!FT||x.t===FT)&&(!FB||x.b));
   const host=document.getElementById('items');
   if(!list.length){host.innerHTML='<div class="empty">No entries match those filters.</div>';return}
   host.innerHTML=list.map(x=>`
@@ -645,206 +481,67 @@ function renderItems(){
       <span class="tier ${x.t}">${TIERLBL[x.t]}</span>
       <span class="nm">${x.n}</span>
       <span class="when${x.b?' book':''}">${x.when||'&nbsp;'}</span>
-      <span class="why">${x.w}</span>
+      <span class="why">${x.w}${x.q?` <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">Map</a>`:''}</span>
     </div>`).join('');
 }
 document.getElementById('filters').addEventListener('click',e=>{
   const b=e.target.closest('.fbtn'); if(!b) return;
   if(b.dataset.city){FC=b.dataset.city}
-  else if(b.dataset.tier){FT = FT===b.dataset.tier?null:b.dataset.tier}
+  else if(b.dataset.tier){FT=FT===b.dataset.tier?null:b.dataset.tier}
   else if(b.dataset.book){FB=!FB}
   document.querySelectorAll('#filters .fbtn').forEach(x=>{
     let on=false;
-    if(x.dataset.city) on = x.dataset.city===FC;
-    if(x.dataset.tier) on = x.dataset.tier===FT;
-    if(x.dataset.book) on = FB;
+    if(x.dataset.city)on=x.dataset.city===FC;
+    if(x.dataset.tier)on=x.dataset.tier===FT;
+    if(x.dataset.book)on=FB;
     x.setAttribute('aria-pressed',on?'true':'false');
   });
   renderItems();
 });
 renderItems();
 
-/* ============ FIG 1: TIME AUDIT ============ */
+/* time audit: SEGS in hours from midnight of the first day */
 (function(){
-  const svg=document.getElementById('audit-chart');
-  const W=1400,H=190,pad=40,barY=70,barH=54;
-  const start=new Date(2027,0,3), end=new Date(2027,0,8);
-  const totalH=(end-start)/36e5;
-  const x=h=>pad+(h/totalH)*(W-2*pad);
-  const segs=[
-    {a:0,b:13,cls:'t2'},
-    {a:13,b:24,cls:'p'},
-    {a:24,b:48,cls:'f'},
-    {a:48,b:72,cls:'f'},
-    {a:72,b:96,cls:'f'},
-    {a:96,b:107,cls:'p'},
-    {a:107,b:120,cls:'t'}
-  ];
-  const colors={t:'var(--magenta)',t2:'rgba(231,100,155,.55)',p:'rgba(242,169,60,.35)',f:'var(--amber)'};
-  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="none"/>`;
-  segs.forEach(sg=>{
-    const x1=x(sg.a),x2=x(sg.b);
-    s+=`<rect x="${x1}" y="${barY}" width="${x2-x1-1}" height="${barH}" fill="${colors[sg.cls]}"/>`;
-  });
-  for(let d=0;d<=5;d++){
-    const hh=d*24, xx=x(hh);
-    const dt=new Date(start.getTime()+hh*36e5);
-    s+=`<line x1="${xx}" y1="${barY-6}" x2="${xx}" y2="${barY+barH+6}" class="axs"/>`;
-    s+=`<text x="${xx}" y="${barY-14}" class="lbl" text-anchor="${d===0?'start':d===5?'end':'middle'}">${dt.toLocaleDateString('en-CA',{day:'2-digit',month:'short'})}</text>`;
+  const svg=document.getElementById('audit-chart'),W=1400,pad=40,y=64,h=54,N=AUDIT.days,x=v=>pad+v/(N*24)*(W-2*pad);
+  const C={t:'rgba(231,100,155,.6)',p:'rgba(242,169,60,.35)',f:'var(--amber)',e:'var(--jade)'};
+  let s='';
+  AUDIT.segs.forEach(([a,b,c])=>{s+=`<rect x="${x(a)}" y="${y}" width="${x(b)-x(a)-1}" height="${h}" fill="${C[c]}"/>`});
+  for(let d=0;d<=N;d++){
+    s+=`<line x1="${x(d*24)}" y1="${y-6}" x2="${x(d*24)}" y2="${y+h+6}" class="axs"/>`;
+    if(d<N)s+=`<text x="${x(d*24+12)}" y="${y-16}" class="lbl-p" text-anchor="middle">${AUDIT.names[d]}</text><text x="${x(d*24+12)}" y="${y+h+26}" class="lbl" text-anchor="middle">${AUDIT.notes[d]||''}</text>`;
   }
-  s+=`<line x1="${pad}" y1="${barY+barH+0.5}" x2="${W-pad}" y2="${barY+barH+0.5}" class="ax"/>`;
-  s+=`<text x="${x(24)}" y="${barY+barH+34}" class="lbl-a">3 full days — 4→6 Jan</text>`;
-  s+=`<text x="${x(0)}" y="${barY+barH+34}" class="lbl">↙ Mumbai flight</text>`;
-  s+=`<text x="${x(120)}" y="${barY+barH+34}" class="lbl" text-anchor="end">Muscat ↘</text>`;
   svg.innerHTML=s;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
 })();
 
-/* ============ FIG 2: SAADIYAT OPENINGS ============ */
-(function(){
-  const svg=document.getElementById('saadiyat-chart');
-  const W=1400,H=300,padL=290,padR=40,padT=24,rowH=48;
-  const t0=new Date(2017,0,1), t1=new Date(2027,6,1);
-  const x=d=>padL+((d-t0)/(t1-t0))*(W-padL-padR);
-  const PLACES=[
-    {n:'Louvre Abu Dhabi',o:new Date(2017,10,11),note:'Nov 2017'},
-    {n:'teamLab Phenomena',o:new Date(2025,3,18),note:'Apr 2025'},
-    {n:'Zayed National Museum',o:new Date(2025,11,3),note:'Dec 2025'},
-    {n:'Guggenheim Abu Dhabi',o:new Date(2026,11,11),note:'11 Dec 2026'}
-  ];
-  const wA=x(new Date(2027,0,3)), wB=x(new Date(2027,0,7));
+/* bars: one pair per day, the active plan lit */
+function bars(id,rows,max,unit,na,nb){
+  const svg=document.getElementById(id),W=1400,H=300,pl=60,pr=30,pt=30,pb=56,gw=(W-pl-pr)/rows.length,y=v=>pt+(1-v/max)*(H-pt-pb);
   let s='';
-  s+=`<rect x="${wA-2}" y="${padT}" width="${Math.max(wB-wA,4)}" height="${PLACES.length*rowH+8}" fill="rgba(231,100,155,.12)" stroke="var(--magenta)" stroke-width="1"/>`;
-  s+=`<text x="${(wA+wB)/2}" y="${padT-8}" class="lbl-a" text-anchor="end">You are here: 3–7 Jan 2027 ↓</text>`;
-  for(let yr=2017;yr<=2027;yr++){
-    const xx=x(new Date(yr,0,1));
-    s+=`<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${padT+PLACES.length*rowH+8}" class="axs"/>`;
-    s+=`<text x="${xx}" y="${padT+PLACES.length*rowH+30}" class="lbl" text-anchor="middle">${yr}</text>`;
-  }
-  s+=`<line x1="${padL-2}" y1="${padT}" x2="${x(t1)}" y2="${padT}" class="ax"/>`;
-  PLACES.forEach((p,i)=>{
-    const y=padT+22+i*rowH;
-    s+=`<text x="${padL-16}" y="${y+4}" class="lbl-p" text-anchor="end">${p.n}</text>`;
-    const x1=x(p.o), x2=x(t1);
-    s+=`<rect x="${x1}" y="${y-10}" width="${Math.max(x2-x1,3)}" height="20" rx="2" fill="rgba(242,169,60,.6)"/>`;
-    s+=`<circle cx="${x1}" cy="${y}" r="4.5" fill="var(--amber)"/>`;
-    const lblX = (x2-x1) > 190 ? x1+12 : x1-10;
-    const anch = (x2-x1) > 190 ? 'start' : 'end';
-    s+=`<text x="${lblX}" y="${y+4}" class="lbl" text-anchor="${anch}" fill="${(x2-x1)>190?'var(--ink)':'var(--amber)'}">${p.note}</text>`;
-  });
-  svg.innerHTML=s;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-})();
-
-/* ============ FIG 3: THE HOTEL BILL ============ */
-(function(){
-  const svg=document.getElementById('bill-chart');
-  const W=1400,H=320,padL=60,padR=190,padT=30,padB=52;
-  const BASE=600;
-  const COLS=[
-    {n:'Dubai · 5-star',parts:[{l:'Base',v:BASE,c:'rgba(242,169,60,.28)'},{l:'Municipality 10%',v:60,c:'var(--jade)'},{l:'Service 10%',v:60,c:'var(--amber)'},{l:'VAT 5%',v:36,c:'var(--magenta)'},{l:'Tourism Dirham',v:20,c:'var(--paper-dim)'}]},
-    {n:'Dubai · 4-star',parts:[{l:'Base',v:BASE,c:'rgba(242,169,60,.28)'},{l:'Municipality 10%',v:60,c:'var(--jade)'},{l:'Service 10%',v:60,c:'var(--amber)'},{l:'VAT 5%',v:36,c:'var(--magenta)'},{l:'Tourism Dirham',v:15,c:'var(--paper-dim)'}]},
-    {n:'Abu Dhabi',parts:[{l:'Base',v:BASE,c:'rgba(242,169,60,.28)'},{l:'Tourism + municipality 8%',v:48,c:'var(--jade)'},{l:'Service 10%',v:60,c:'var(--amber)'},{l:'VAT 5%',v:35,c:'var(--magenta)'}]}
-  ];
-  const max=820;
-  const y=v=>padT+(1-v/max)*(H-padT-padB);
-  const bw=(W-padL-padR)/COLS.length;
-  let s='';
-  [0,200,400,600,800].forEach(v=>{
-    s+=`<line x1="${padL}" y1="${y(v)}" x2="${W-padR}" y2="${y(v)}" class="axs"/>`;
-    s+=`<text x="${padL-10}" y="${y(v)+4}" class="lbl" text-anchor="end">${v}</text>`;
-  });
-  COLS.forEach((col,i)=>{
-    const x0=padL+i*bw+bw*0.22, bwid=bw*0.56;
-    let acc=0;
-    col.parts.forEach(p=>{
-      const yTop=y(acc+p.v), hgt=y(acc)-y(acc+p.v);
-      s+=`<rect x="${x0}" y="${yTop}" width="${bwid}" height="${hgt}" fill="${p.c}"/>`;
-      acc+=p.v;
+  for(let v=0;v<=max;v+=max/4)s+=`<line x1="${pl}" y1="${y(v)}" x2="${W-pr}" y2="${y(v)}" class="axs"/><text x="${pl-10}" y="${y(v)+4}" class="lbl" text-anchor="end">${v}${unit}</text>`;
+  rows.forEach(([lab,a,b],i)=>{
+    const x0=pl+i*gw,bw=gw*.24;
+    [[a,'a',.22],[b,'b',.54]].forEach(([v,k,o])=>{
+      const on=CURRENT_PLAN===k,xx=x0+gw*o;
+      s+=`<rect x="${xx}" y="${y(v)}" width="${bw}" height="${H-pb-y(v)}" fill="${on?'var(--amber)':'rgba(242,169,60,.3)'}" rx="1"/><text x="${xx+bw/2}" y="${y(v)-7}" class="${on?'lbl-a':'lbl'}" text-anchor="middle">${v}${unit}</text>`;
     });
-    const pct=Math.round((acc/BASE-1)*100);
-    s+=`<text x="${x0+bwid/2}" y="${y(acc)-24}" class="lbl-a" text-anchor="middle">AED ${acc}</text>`;
-    s+=`<text x="${x0+bwid/2}" y="${y(acc)-9}" class="lbl" text-anchor="middle">+${pct}%</text>`;
-    s+=`<text x="${x0+bwid/2}" y="${H-padB+20}" class="lbl-p" text-anchor="middle">${col.n}</text>`;
+    s+=`<text x="${x0+gw/2}" y="${H-pb+24}" class="lbl-p" text-anchor="middle">${lab}</text>`;
   });
-  s+=`<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" class="ax"/>`;
-  s+=`<line x1="${padL}" y1="${y(BASE)}" x2="${W-padR+150}" y2="${y(BASE)}" stroke="var(--rule)" stroke-dasharray="4 4"/>`;
-  s+=`<text x="${W-padR+10}" y="${y(BASE)-8}" class="lbl">quoted rate</text>`;
-  s+=`<text x="${W-padR+10}" y="${y(BASE)+14}" class="lbl">AED 600</text>`;
+  s+=`<line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" class="ax"/><text x="${W-pr}" y="16" class="lbl-a" text-anchor="end">Lit: ${CURRENT_PLAN==='a'?na:nb}</text>`;
   svg.innerHTML=s;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-})();
+}
 
-/* ============ HOTEL BILL CALCULATOR ============ */
-const AED_PER_CAD=2.7;
-function renderCalc(){
-  document.getElementById('legs').innerHTML=`
-    <label class="leg-row">
-      <input type="radio" name="emirate" value="dubai" checked>
-      <span class="lname">Dubai — 10% municipality + 10% service + 5% VAT + Tourism Dirham</span>
-      <span class="lyen">+25–30%</span>
-      <span class="lnote">Tourism Dirham is flat per room per night, by star rating</span>
-    </label>
-    <label class="leg-row">
-      <input type="radio" name="emirate" value="auh">
-      <span class="lname">Abu Dhabi — 4% tourism + 4% municipality + 10% service + 5% VAT</span>
-      <span class="lyen">+18–20%</span>
-      <span class="lnote">The old AED 15 per-night charge was abolished in September 2023</span>
-    </label>
-    <label class="leg-row">
-      <input type="radio" name="star" value="20" checked>
-      <span class="lname">5-star hotel</span>
-      <span class="lyen">AED 20/night</span>
-      <span class="lnote">Dubai Tourism Dirham — ignored in Abu Dhabi</span>
-    </label>
-    <label class="leg-row">
-      <input type="radio" name="star" value="15">
-      <span class="lname">4-star hotel or deluxe apartment</span>
-      <span class="lyen">AED 15/night</span>
-    </label>
-    <label class="leg-row">
-      <input type="radio" name="star" value="10">
-      <span class="lname">3-star hotel or standard apartment</span>
-      <span class="lyen">AED 10/night</span>
-    </label>
-    <label class="leg-row">
-      <input type="radio" name="star" value="7">
-      <span class="lname">1–2-star hotel or guesthouse</span>
-      <span class="lyen">AED 7/night</span>
-    </label>
-    <label class="leg-row" style="cursor:default">
-      <span style="width:15px"></span>
-      <span class="lname">Quoted room rate, AED per night</span>
-      <span class="lyen"><input id="rate" type="number" min="0" step="25" value="600" style="width:92px;background:var(--ink-3);border:1px solid var(--rule);color:var(--amber);font-family:var(--mono);font-size:12.5px;padding:4px 6px;border-radius:2px"></span>
-      <span class="lnote">Over 4 nights, 3–7 January 2027</span>
-    </label>`;
+document.getElementById('legs').innerHTML=COSTS.map((l,i)=>`
+  <label class="leg-row"><input type="checkbox" data-i="${i}" ${l.def?'checked':''}><span class="lname">${l.n}</span><span class="lyen">${l.d.toLocaleString('en-CA')} ${CUR.code}</span>${l.note?`<span class="lnote">${l.note}</span>`:''}</label>`).join('');
+function calcTotals(){
+  let t=0; document.querySelectorAll('#legs input').forEach(c=>{if(c.checked)t+=COSTS[+c.dataset.i].d});
+  const cad=t*CUR.cad, f=n=>Math.round(n).toLocaleString('en-CA');
+  document.getElementById('ptp').innerHTML=`${f(t)}<small>${CUR.code}</small>`;
+  document.getElementById('cad').innerHTML=`$${f(cad)}<small>CAD</small>`;
+  document.getElementById('perday').innerHTML=`$${f(cad/CUR.nights)}<small>CAD</small>`;
 }
-function calcBill(){
-  const em=document.querySelector('input[name="emirate"]:checked').value;
-  const star=Number(document.querySelector('input[name="star"]:checked').value);
-  const rate=Math.max(0,Number(document.getElementById('rate').value)||0);
-  const nights=4;
-  let perNight;
-  if(em==='dubai'){
-    const sub=rate*1.20;
-    perNight=sub*1.05+star;
-  } else {
-    const sub=rate*1.18;
-    perNight=sub*1.05;
-  }
-  const base=rate*nights, total=Math.round(perNight*nights), add=total-base;
-  const pct=base>0?Math.round((total/base-1)*100):0;
-  document.getElementById('base').innerHTML=`AED ${base.toLocaleString('en-CA')}<small>quoted</small>`;
-  document.getElementById('addons').innerHTML=`AED ${add.toLocaleString('en-CA')}<small>added</small>`;
-  document.getElementById('total').innerHTML=`AED ${total.toLocaleString('en-CA')}<small>≈ C$${Math.round(total/AED_PER_CAD).toLocaleString('en-CA')}</small>`;
-  const v=document.getElementById('verdict');
-  v.textContent=`+${pct}% over the quoted rate`;
-  v.className=pct>=25?'lose':'win';
-}
-renderCalc();
-document.getElementById('legs').addEventListener('change',calcBill);
-document.getElementById('legs').addEventListener('input',calcBill);
-calcBill();
+document.getElementById('legs').addEventListener('change',calcTotals); calcTotals();
+
+
 </script>
-
-</body></html>
+</body>
+</html>
