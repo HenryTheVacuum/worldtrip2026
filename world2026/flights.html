@@ -112,7 +112,7 @@ tr.st-flown td{opacity:.72}
 
 <header>
   <h1>Flight <em>Planner</em></h1>
-  <p class="sub">31 flights · 18 Oct 2026 → ~9 Apr 2027 · flown, booked and still to book</p>
+  <p class="sub">31 flights · 18 Oct 2026 → ~14 Apr 2027 · flown, booked and still to book</p>
   <div class="warn-box">
     <b>Read this first</b>
     <p>Flown and booked legs show the real flights from your confirmations. For the legs still to book, prices are <span style="color:var(--paper);font-weight:600">modelled estimates</span>, not live fares, and carriers reflect known routes that airlines change constantly — verify every one. Use the <span style="color:var(--paper);font-weight:600">Actual</span> column for what you paid or real quotes; totals update live and save in your browser.</p>
@@ -149,7 +149,7 @@ tr.st-flown td{opacity:.72}
 </dl>
 
 <h2>The problem legs</h2>
-<p class="lede">The hard part of the Asia flying is behind you. What's left to book carries most of the risk: The one real hurdle is Algeria: it needs a visa in advance, and there is no direct flight on to Morocco.</p>
+<p class="lede">The hard part of the Asia flying is behind you. What's left to book carries most of the risk: The one real hurdle is Algeria, which needs a visa arranged in advance.</p>
 
 <div class="cards" id="analysis"></div>
 
@@ -193,10 +193,10 @@ const LEGS=[
 {f:"NBO",t:"CAI",fc:"Nairobi",tc:"Cairo",km:3545,date:"7 Mar",st:"plan",stops:0,route:"Kenya Airways, EgyptAir non-stop",est:[280, 450, 1100],note:"Yellow fever certificate checked on arrival",hard:true},
 {f:"CAI",t:"AMM",fc:"Cairo",tc:"Amman",km:472,date:"15 Mar",st:"plan",stops:0,route:"EgyptAir, Royal Jordanian — frequent",est:[120, 220, 520],note:"Or overland via Aqaba and the Nuweiba ferry"},
 {f:"AMM",t:"ALG",fc:"Amman",tc:"Algiers",km:3049,date:"20 Mar",st:"plan",stops:0,route:"Royal Jordanian, Air Algérie — a few days a week",est:[280, 450, 1000],note:"Pick the date around the schedule. Algeria visa first",hard:true},
-{f:"ALG",t:"TUN",fc:"Algiers",tc:"Tunis",km:625,date:"26 Mar",st:"plan",stops:0,route:"Tunisair, Air Algérie",est:[110, 190, 450],note:"Connect straight on to Casablanca, on one ticket"},
-{f:"TUN",t:"CMN",fc:"Tunis",tc:"Casablanca",km:1664,date:"26 Mar",st:"plan",stops:0,route:"Tunisair, Royal Air Maroc",est:[140, 240, 560],note:"No direct Algeria–Morocco flights exist",hard:true},
-{f:"CMN",t:"LIS",fc:"Casablanca",tc:"Lisbon",km:616,date:"3 Apr",st:"plan",stops:0,route:"TAP, Royal Air Maroc — frequent",est:[80, 160, 420],note:"First Schengen entry — EES registration"},
-{f:"LIS",t:"YYZ",fc:"Lisbon",tc:"Toronto",km:5741,date:"9 Apr",st:"plan",stops:0,route:"Air Canada, TAP non-stop",est:[450, 800, 2600],note:"No fixed date — book once the back half firms up"}
+{f:"ALG",t:"TUN",fc:"Algiers",tc:"Tunis",km:625,date:"26 Mar",st:"plan",stops:0,route:"Air Algérie, Tunisair, Nouvelair — daily",est:[110, 190, 450],note:""},
+{f:"TUN",t:"CMN",fc:"Tunis",tc:"Casablanca",km:1664,date:"31 Mar",st:"plan",stops:0,route:"Royal Air Maroc, Tunisair, Nouvelair — daily",est:[140, 240, 560],note:""},
+{f:"CMN",t:"LIS",fc:"Casablanca",tc:"Lisbon",km:616,date:"8 Apr",st:"plan",stops:0,route:"TAP, Royal Air Maroc — frequent",est:[80, 160, 420],note:"First Schengen entry — EES registration"},
+{f:"LIS",t:"YYZ",fc:"Lisbon",tc:"Toronto",km:5741,date:"14 Apr",st:"plan",stops:0,route:"Air Canada, TAP non-stop",est:[450, 800, 2600],note:"No fixed date — book once the back half firms up"}
 ];
 
 const ANALYSIS=[
@@ -208,9 +208,9 @@ const ANALYSIS=[
  body:`<p>Kenya Airways and EgyptAir fly it non-stop. Egypt checks for a yellow fever certificate when you arrive from Kenya, and the jab must be at least 10 days old — so get it before Nairobi, ideally before leaving Asia.</p>
  <p>Getting to Nairobi from Muscat means connecting in Dubai: book both legs on one ticket so a late first flight is the airline's problem.</p>`},
 
-{title:'ALG → CMN · Algeria to Morocco',verdict:'Neighbours, no direct flight',bad:true,
- body:`<p>Algeria closed its airspace to Moroccan aircraft in 2021 and the land border has been shut since 1994, so there is no direct way across. The usual route is <b>through Tunis</b>; Madrid, Barcelona or Paris also work.</p>
- <p>Book it as one ticket and leave a comfortable connection. Fares are for two short flights, so expect to pay more than the map distance suggests.</p>`},
+{title:'ALG → TUN → CMN · Across North Africa',verdict:'Solved by Tunisia',bad:false,
+ body:`<p>Algeria and Morocco have no direct flights: Algerian airspace has been closed to Moroccan aircraft since 2021 and the land border since 1994. Stopping in Tunisia gets around it, with short non-stops on both sides.</p>
+ <p>If Tunisia ever comes off the route, Algiers–Casablanca still connects through Tunis.</p>`},
 
 {title:'PPS → MNL → HKG · Leaving Palawan',verdict:'Booked',bad:false,
  body:`<p>Puerto Princesa → Manila on <b>PR1786</b> (15 Jan, 14:35), a night by the airport, then Manila → Hong Kong on <b>PR318</b> (16 Jan, 10:00).</p>
