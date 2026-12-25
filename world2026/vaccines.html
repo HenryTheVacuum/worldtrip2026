@@ -64,9 +64,9 @@ input.chk{width:16px;height:16px;accent-color:var(--amber);cursor:pointer}
   color:var(--paper-dim);font-family:var(--body);font-size:12.5px;padding:4px 2px}
 .note:focus{outline:none;border-bottom-color:var(--amber);color:var(--paper)}
 
-.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);
+.totals{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);
   border:1px solid var(--rule);margin:22px 0}
-.tot{background:var(--ink-2);padding:15px 17px}
+.tot{flex:1 1 150px;background:var(--ink-2);padding:15px 17px}
 .tot dt{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .tot dd{margin:0;font-family:var(--display);font-weight:700;font-size:28px;line-height:1}
 .tot.big dd{color:var(--amber)}
