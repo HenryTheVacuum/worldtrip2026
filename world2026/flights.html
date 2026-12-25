@@ -291,7 +291,7 @@ function totals(){
   document.getElementById('tAct').innerHTML=entered?money(act)+`<small>${entered} legs</small>`:'<span style="color:var(--muted);font-size:20px">—</span>';
   document.getElementById('tBest').innerHTML=money(best)+'<small>CAD</small>';
   document.getElementById('tKm').innerHTML=Math.round(km).toLocaleString('en-CA')+'<small>km</small>';
-  document.getElementById('tHrs').innerHTML=Math.round(hrs)+'<small>hrs</small>';
+  {const h=Math.round(hrs),d=Math.floor(h/24);document.getElementById('tHrs').innerHTML=(d?d+'<small>d</small> ':'')+(h%24)+'<small>h</small>';}
   document.getElementById('miniEntered').textContent=entered;
   document.getElementById('miniTotal').textContent=money(best);
 }
