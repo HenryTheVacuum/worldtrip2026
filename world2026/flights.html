@@ -112,7 +112,7 @@ tr.st-flown td{opacity:.72}
 
 <header>
   <h1>Flight <em>Planner</em></h1>
-  <p class="sub">28 flights · 18 Oct 2026 → ~4 Apr 2027 · flown, booked and still to book</p>
+  <p class="sub">29 flights · 18 Oct 2026 → ~7 Apr 2027 · flown, booked and still to book</p>
   <div class="warn-box">
     <b>Read this first</b>
     <p>Flown and booked legs show the real flights from your confirmations. For the legs still to book, prices are <span style="color:var(--paper);font-weight:600">modelled estimates</span>, not live fares, and carriers reflect known routes that airlines change constantly — verify every one. Use the <span style="color:var(--paper);font-weight:600">Actual</span> column for what you paid or real quotes; totals update live and save in your browser.</p>
@@ -126,7 +126,7 @@ tr.st-flown td{opacity:.72}
   <button class="tbtn" id="hardOnly" aria-pressed="false">Problem legs only</button>
   <button class="tbtn" id="toBook" aria-pressed="false">Still to book</button>
   <span class="spacer"></span>
-  <span class="totals-mini">Entered: <b id="miniEntered">0</b>/28 · Total <b id="miniTotal">$0</b></span>
+  <span class="totals-mini">Entered: <b id="miniEntered">0</b>/29 · Total <b id="miniTotal">$0</b></span>
   <button class="tbtn" id="clearBtn">Clear inputs</button>
 </div>
 
@@ -149,7 +149,7 @@ tr.st-flown td{opacity:.72}
 </dl>
 
 <h2>The problem legs</h2>
-<p class="lede">The hard part of the Asia flying is behind you. What's left to book carries most of the risk: Africa has poor point-to-point connectivity, Palawan is slow to leave, and Cape Town to Cape Verde still means flying a long way in the wrong direction.</p>
+<p class="lede">The hard part of the Asia flying is behind you. What's left to book carries most of the risk: Africa has poor point-to-point connectivity, and Cape Town to Cape Verde still means flying a long way in the wrong direction.</p>
 
 <div class="cards" id="analysis"></div>
 
@@ -178,22 +178,23 @@ const LEGS=[
 {f:"DPS",t:"TPE",fc:"Bali",tc:"Taipei",km:3819,date:"20 Dec",st:"booked",stops:0,fl:"China Airlines CI772 · 15:45 · Business",note:""},
 {f:"TPE",t:"CEB",fc:"Taipei",tc:"Cebu",km:1668,date:"24 Dec",st:"booked",stops:0,fl:"China Airlines CI705 · 08:05 · Business",note:"Klook driver meets it at 11:10"},
 {f:"CEB",t:"USU",fc:"Cebu",tc:"Coron",km:469,date:"3 Jan",st:"booked",stops:0,fl:"Cebu Pacific · 13:40",note:""},
-{f:"PPS",t:"HKG",fc:"Puerto Princesa",tc:"Hong Kong",km:1490,date:"13 Jan",st:"plan",stops:1,route:"Usually via <span class=\"hub\">MNL</span> — Cebu Pacific, Philippine Airlines",est:[150, 260, 550],note:"~3h by road from Port Barton first",hard:true},
-{f:"HKG",t:"HAN",fc:"Hong Kong",tc:"Hanoi",km:845,date:"16 Jan",st:"plan",stops:0,route:"Cathay, Vietnam Airlines, HK Express",est:[120, 210, 520],note:"Vietnam e-visa first"},
-{f:"HAN",t:"SAI",fc:"Hanoi",tc:"Siem Reap",km:889,date:"23 Jan",st:"plan",stops:1,route:"Check for a Vietnam Airlines direct; otherwise via <span class=\"hub\">SGN</span> or <span class=\"hub\">BKK</span>",est:[150, 250, 520],note:"New airport, 40–50 km out"},
-{f:"SAI",t:"KUL",fc:"Siem Reap",tc:"Kuala Lumpur",km:1213,date:"27 Jan",st:"plan",stops:0,route:"AirAsia non-stop",est:[90, 160, 400],note:"Verify it runs from SAI"},
-{f:"KUL",t:"CMB",fc:"Kuala Lumpur",tc:"Colombo",km:2467,date:"30 Jan",st:"plan",stops:0,route:"SriLankan, AirAsia, Malaysia Airlines",est:[180, 300, 760],note:"Sri Lanka ETA first"},
-{f:"CMB",t:"MLE",fc:"Colombo",tc:"Malé",km:777,date:"8 Feb",st:"plan",stops:0,route:"SriLankan non-stop, frequent",est:[130, 220, 520],note:""},
-{f:"MLE",t:"BOM",fc:"Malé",tc:"Mumbai",km:1658,date:"12 Feb",st:"plan",stops:0,route:"IndiGo, Air India",est:[150, 260, 620],note:"Check BOM vs Navi Mumbai (NMI)"},
-{f:"BOM",t:"DXB",fc:"Mumbai",tc:"Dubai",km:1927,date:"17 Feb",st:"plan",stops:0,route:"Emirates, IndiGo, Air India — very frequent",est:[130, 240, 620],note:""},
-{f:"DXB",t:"MCT",fc:"Dubai",tc:"Muscat",km:349,date:"21 Feb",st:"plan",stops:0,route:"Oman Air, Emirates, flydubai",est:[80, 150, 420],note:"5h drive is often faster door to door"},
-{f:"MCT",t:"CAI",fc:"Muscat",tc:"Cairo",km:2755,date:"25 Feb",st:"plan",stops:0,route:"Oman Air, EgyptAir — verify the non-stop",est:[180, 320, 700],note:"Replaces the Riyadh legs"},
-{f:"CAI",t:"ZNZ",fc:"Cairo",tc:"Zanzibar",km:4126,date:"5 Mar",st:"plan",stops:1,route:"No non-stop. Via <span class=\"hub\">ADD</span> (Ethiopian), <span class=\"hub\">NBO</span> or <span class=\"hub\">DOH</span>",est:[380, 620, 1500],note:"Ethiopian via Addis usually cheapest",hard:true},
-{f:"ZNZ",t:"CPT",fc:"Zanzibar",tc:"Cape Town",km:3745,date:"10 Mar",st:"plan",stops:1,route:"No non-stop. Via <span class=\"hub\">DAR</span> + <span class=\"hub\">JNB</span>, or <span class=\"hub\">ADD</span>",est:[420, 700, 1600],note:"Often 2 stops in practice — a long day",hard:true},
-{f:"CPT",t:"RAI",fc:"Cape Town",tc:"Praia",km:7028,date:"17 Mar",st:"plan",stops:2,route:"No African routing. Realistically <span class=\"hub\">LIS</span> — flies past Europe and back",est:[1100, 1800, 3400],note:"The worst leg on the trip — see below",hard:true},
-{f:"RAI",t:"CMN",fc:"Praia",tc:"Casablanca",km:2602,date:"21 Mar",st:"plan",stops:1,route:"Royal Air Maroc seasonal; otherwise via <span class=\"hub\">LIS</span> or <span class=\"hub\">DKR</span>",est:[320, 540, 1200],note:"Verify RAM still flies this",hard:true},
-{f:"CMN",t:"LIS",fc:"Casablanca",tc:"Lisbon",km:616,date:"29 Mar",st:"plan",stops:0,route:"TAP, Royal Air Maroc — frequent",est:[80, 160, 420],note:""},
-{f:"LIS",t:"YYZ",fc:"Lisbon",tc:"Toronto",km:5741,date:"4 Apr",st:"plan",stops:0,route:"Air Canada, TAP non-stop",est:[450, 800, 2600],note:"No fixed date — book once the back half firms up"}
+{f:"PPS",t:"MNL",fc:"Puerto Princesa",tc:"Manila",km:585,date:"15 Jan",st:"booked",stops:0,fl:"Philippine Airlines PR1786 · 14:35",note:"Lands T2 · overnight by NAIA Terminal 3"},
+{f:"MNL",t:"HKG",fc:"Manila",tc:"Hong Kong",km:1146,date:"16 Jan",st:"booked",stops:0,fl:"Philippine Airlines PR318 · 10:00",note:"Leaves from T1 — allow for the terminal change"},
+{f:"HKG",t:"HAN",fc:"Hong Kong",tc:"Hanoi",km:845,date:"19 Jan",st:"plan",stops:0,route:"Cathay, Vietnam Airlines, HK Express",est:[120, 210, 520],note:"Vietnam e-visa first"},
+{f:"HAN",t:"SAI",fc:"Hanoi",tc:"Siem Reap",km:889,date:"26 Jan",st:"plan",stops:1,route:"Check for a Vietnam Airlines direct; otherwise via <span class=\"hub\">SGN</span> or <span class=\"hub\">BKK</span>",est:[150, 250, 520],note:"New airport, 40–50 km out"},
+{f:"SAI",t:"KUL",fc:"Siem Reap",tc:"Kuala Lumpur",km:1213,date:"30 Jan",st:"plan",stops:0,route:"AirAsia non-stop",est:[90, 160, 400],note:"Verify it runs from SAI"},
+{f:"KUL",t:"CMB",fc:"Kuala Lumpur",tc:"Colombo",km:2467,date:"2 Feb",st:"plan",stops:0,route:"SriLankan, AirAsia, Malaysia Airlines",est:[180, 300, 760],note:"Sri Lanka ETA first"},
+{f:"CMB",t:"MLE",fc:"Colombo",tc:"Malé",km:777,date:"11 Feb",st:"plan",stops:0,route:"SriLankan non-stop, frequent",est:[130, 220, 520],note:""},
+{f:"MLE",t:"BOM",fc:"Malé",tc:"Mumbai",km:1658,date:"15 Feb",st:"plan",stops:0,route:"IndiGo, Air India",est:[150, 260, 620],note:"Check BOM vs Navi Mumbai (NMI)"},
+{f:"BOM",t:"DXB",fc:"Mumbai",tc:"Dubai",km:1927,date:"20 Feb",st:"plan",stops:0,route:"Emirates, IndiGo, Air India — very frequent",est:[130, 240, 620],note:""},
+{f:"DXB",t:"MCT",fc:"Dubai",tc:"Muscat",km:349,date:"24 Feb",st:"plan",stops:0,route:"Oman Air, Emirates, flydubai",est:[80, 150, 420],note:"5h drive is often faster door to door"},
+{f:"MCT",t:"CAI",fc:"Muscat",tc:"Cairo",km:2755,date:"28 Feb",st:"plan",stops:0,route:"Oman Air, EgyptAir — verify the non-stop",est:[180, 320, 700],note:"Replaces the Riyadh legs"},
+{f:"CAI",t:"ZNZ",fc:"Cairo",tc:"Zanzibar",km:4126,date:"8 Mar",st:"plan",stops:1,route:"No non-stop. Via <span class=\"hub\">ADD</span> (Ethiopian), <span class=\"hub\">NBO</span> or <span class=\"hub\">DOH</span>",est:[380, 620, 1500],note:"Ethiopian via Addis usually cheapest",hard:true},
+{f:"ZNZ",t:"CPT",fc:"Zanzibar",tc:"Cape Town",km:3745,date:"13 Mar",st:"plan",stops:1,route:"No non-stop. Via <span class=\"hub\">DAR</span> + <span class=\"hub\">JNB</span>, or <span class=\"hub\">ADD</span>",est:[420, 700, 1600],note:"Often 2 stops in practice — a long day",hard:true},
+{f:"CPT",t:"RAI",fc:"Cape Town",tc:"Praia",km:7028,date:"20 Mar",st:"plan",stops:2,route:"No African routing. Realistically <span class=\"hub\">LIS</span> — flies past Europe and back",est:[1100, 1800, 3400],note:"The worst leg on the trip — see below",hard:true},
+{f:"RAI",t:"CMN",fc:"Praia",tc:"Casablanca",km:2602,date:"24 Mar",st:"plan",stops:1,route:"Royal Air Maroc seasonal; otherwise via <span class=\"hub\">LIS</span> or <span class=\"hub\">DKR</span>",est:[320, 540, 1200],note:"Verify RAM still flies this",hard:true},
+{f:"CMN",t:"LIS",fc:"Casablanca",tc:"Lisbon",km:616,date:"1 Apr",st:"plan",stops:0,route:"TAP, Royal Air Maroc — frequent",est:[80, 160, 420],note:""},
+{f:"LIS",t:"YYZ",fc:"Lisbon",tc:"Toronto",km:5741,date:"7 Apr",st:"plan",stops:0,route:"Air Canada, TAP non-stop",est:[450, 800, 2600],note:"No fixed date — book once the back half firms up"}
 ];
 
 const ANALYSIS=[
@@ -203,13 +204,13 @@ const ANALYSIS=[
  <div class="opt"><b>Option B — cut it</b>Dropping Cape Verde removes the two worst legs left on the trip and saves roughly $1,400–3,000 plus two travel days.</div>
  <div class="opt"><b>Option C — accept it</b>Budget a full travel day and a Lisbon overnight.</div>`},
 
-{title:'PPS → HKG · Leaving Palawan',verdict:'A full travel day',bad:true,
- body:`<p>Port Barton has no airport. The day starts with about three hours by road to Puerto Princesa, and Hong Kong flights from there usually connect through <b>Manila</b>. Leave Port Barton early on 13 Jan and expect to land in Hong Kong in the evening.</p>
- <p>If the connection doesn't line up on the 13th, everything after it — Vietnam, Cambodia, Kuala Lumpur, Sri Lanka — slides back a day. That costs nothing, since none of it is booked yet.</p>`},
+{title:'PPS → MNL → HKG · Leaving Palawan',verdict:'Booked',bad:false,
+ body:`<p>Puerto Princesa → Manila on <b>PR1786</b> (15 Jan, 14:35), a night by the airport, then Manila → Hong Kong on <b>PR318</b> (16 Jan, 10:00).</p>
+ <p>Watch the terminals: the evening flight lands at <b>Terminal 2</b>, the hotel is across from <b>Terminal 3</b>, and the morning flight leaves from <b>Terminal 1</b>. They are not connected airside, so leave time for the road transfer.</p>`},
 
 {title:'CAI → ZNZ · Cairo to Zanzibar',verdict:'Fine with a connection',bad:false,
  body:`<p>Ethiopian via Addis Ababa is normally both cheapest and fastest. Kenya Airways via Nairobi also works. Gulf carriers via Doha or Dubai exist but backtrack east and cost more.</p>
- <p>Book Zanzibar with free cancellation: arriving 5 March puts you right at the edge of the long rains.</p>`},
+ <p>Book Zanzibar with free cancellation: arriving 8 March puts you right at the edge of the long rains, which usually build from mid-March.</p>`},
 
 {title:'ZNZ → CPT · Zanzibar to Cape Town',verdict:'Hard but workable',bad:false,
  body:`<p>No non-stop exists. The clean version is Zanzibar → Dar es Salaam → Johannesburg → Cape Town, or a single connection on Ethiopian via Addis. Expect 9–13 hours door to door either way.</p>`},
