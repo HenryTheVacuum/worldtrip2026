@@ -45,8 +45,6 @@ a{color:var(--amber);text-underline-offset:3px}
 .title .l1{display:block;font-weight:400;font-size:clamp(44px,10.8vw,148px);color:transparent;-webkit-text-stroke:1.4px var(--paper-dim)}
 .title .l2{display:block;font-weight:800;font-size:clamp(64px,16.6vw,226px);letter-spacing:-.012em;color:var(--paper)}
 .title .l2 em{font-style:normal;color:var(--amber)}
-.subline{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;margin-top:clamp(20px,3vw,34px);font-family:var(--mono);font-size:clamp(11px,1.25vw,13px);letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim)}
-.subline .sep{color:var(--rule)}
 
 /* clock */
 .clockbox{margin-top:clamp(24px,3.4vw,40px)}
@@ -315,6 +313,8 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
   <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="strip">
+      <span class="amb"><span id="hDays">171</span> days</span>
+      <span class="amb"><span id="hCountries">26</span> countries</span>
       <span><span class="k">Dep</span> YYZ Toronto · 18 Oct 2026</span>
       <span class="amb">→</span>
       <span><span class="k">Arr</span> HND Tokyo · 19 Oct 2026</span>
@@ -326,16 +326,6 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
       <span class="l1">Jesse &amp; Tiffany</span>
       <span class="l2">West<em>bound</em></span>
     </h1>
-
-    <div class="subline">
-      <span>Toronto to Toronto, the long way</span>
-      <span class="sep">/</span>
-      <span>About 171 days</span>
-      <span class="sep">/</span>
-      <span>26 countries</span>
-      <span class="sep">/</span>
-      <span>One direction</span>
-    </div>
 
     <div class="mapwrap" style="margin-top:clamp(28px,4vw,44px)">
       <div class="scroller">
@@ -1009,7 +999,7 @@ const VISA=[
   STOPS.forEach(q=>{const c=CLIMATE[q.id];if(!c)return;
     for(let t=D(q.arrive);t<D(q.depart);t=new Date(+t+DAY)){ if(c[t.getUTCMonth()]===0){rain++;break;} }});
   const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
-  set('sDays',days); set('sCountries',countries); set('sDone',`${done}<span>/ ${countries}</span>`);
+  set('sDays',days); set('sCountries',countries); set('hDays',days); set('hCountries',countries); set('sDone',`${done}<span>/ ${countries}</span>`);
   set('sFlights',fl); set('sKm',Math.round(km/50)*50>=1000?(Math.round(km/50)*50).toLocaleString('en-CA')+'<span>km</span>':''); set('sRain',rain);
 })();
 
