@@ -112,7 +112,7 @@ tr.st-flown td{opacity:.72}
 
 <header>
   <h1>Flight <em>Planner</em></h1>
-  <p class="sub">31 flights · 18 Oct 2026 → ~14 Apr 2027 · flown, booked and still to book</p>
+  <p class="sub">29 flights · 18 Oct 2026 → ~7 Apr 2027 · flown, booked and still to book</p>
   <div class="warn-box">
     <b>Read this first</b>
     <p>Flown and booked legs show the real flights from your confirmations. For the legs still to book, prices are <span style="color:var(--paper);font-weight:600">modelled estimates</span>, not live fares, and carriers reflect known routes that airlines change constantly — verify every one. Use the <span style="color:var(--paper);font-weight:600">Actual</span> column for what you paid or real quotes; totals update live and save in your browser.</p>
@@ -126,7 +126,7 @@ tr.st-flown td{opacity:.72}
   <button class="tbtn" id="hardOnly" aria-pressed="false">Problem legs only</button>
   <button class="tbtn" id="toBook" aria-pressed="false">Still to book</button>
   <span class="spacer"></span>
-  <span class="totals-mini">Entered: <b id="miniEntered">0</b>/31 · Total <b id="miniTotal">$0</b></span>
+  <span class="totals-mini">Entered: <b id="miniEntered">0</b>/29 · Total <b id="miniTotal">$0</b></span>
   <button class="tbtn" id="clearBtn">Clear inputs</button>
 </div>
 
@@ -188,25 +188,19 @@ const LEGS=[
 {f:"MLE",t:"BOM",fc:"Malé",tc:"Mumbai",km:1658,date:"15 Feb",st:"plan",stops:0,route:"IndiGo, Air India",est:[150, 260, 620],note:"Check BOM vs Navi Mumbai (NMI)"},
 {f:"BOM",t:"DXB",fc:"Mumbai",tc:"Dubai",km:1927,date:"20 Feb",st:"plan",stops:0,route:"Emirates, IndiGo, Air India — very frequent",est:[130, 240, 620],note:""},
 {f:"DXB",t:"MCT",fc:"Dubai",tc:"Muscat",km:349,date:"24 Feb",st:"plan",stops:0,route:"Oman Air, Emirates, flydubai",est:[80, 150, 420],note:"5h drive is often faster door to door"},
-{f:"MCT",t:"DXB",fc:"Muscat",tc:"Dubai",km:349,date:"28 Feb",st:"plan",stops:0,route:"Oman Air, Emirates, flydubai",est:[80, 150, 420],note:"Connect straight on to Nairobi"},
-{f:"DXB",t:"NBO",fc:"Dubai",tc:"Nairobi",km:3559,date:"28 Feb",st:"plan",stops:0,route:"Emirates, Kenya Airways, flydubai",est:[300, 520, 1400],note:"Book as one ticket with the Muscat leg. Kenya eTA first"},
-{f:"NBO",t:"CAI",fc:"Nairobi",tc:"Cairo",km:3545,date:"7 Mar",st:"plan",stops:0,route:"Kenya Airways, EgyptAir non-stop",est:[280, 450, 1100],note:"Yellow fever certificate checked on arrival",hard:true},
-{f:"CAI",t:"AMM",fc:"Cairo",tc:"Amman",km:472,date:"15 Mar",st:"plan",stops:0,route:"EgyptAir, Royal Jordanian — frequent",est:[120, 220, 520],note:"Or overland via Aqaba and the Nuweiba ferry"},
-{f:"AMM",t:"ALG",fc:"Amman",tc:"Algiers",km:3049,date:"20 Mar",st:"plan",stops:0,route:"Royal Jordanian, Air Algérie — a few days a week",est:[280, 450, 1000],note:"Pick the date around the schedule. Algeria visa first",hard:true},
-{f:"ALG",t:"TUN",fc:"Algiers",tc:"Tunis",km:625,date:"26 Mar",st:"plan",stops:0,route:"Air Algérie, Tunisair, Nouvelair — daily",est:[110, 190, 450],note:""},
-{f:"TUN",t:"CMN",fc:"Tunis",tc:"Casablanca",km:1664,date:"31 Mar",st:"plan",stops:0,route:"Royal Air Maroc, Tunisair, Nouvelair — daily",est:[140, 240, 560],note:""},
-{f:"CMN",t:"LIS",fc:"Casablanca",tc:"Lisbon",km:616,date:"8 Apr",st:"plan",stops:0,route:"TAP, Royal Air Maroc — frequent",est:[80, 160, 420],note:"First Schengen entry — EES registration"},
-{f:"LIS",t:"YYZ",fc:"Lisbon",tc:"Toronto",km:5741,date:"14 Apr",st:"plan",stops:0,route:"Air Canada, TAP non-stop",est:[450, 800, 2600],note:"No fixed date — book once the back half firms up"}
+{f:"MCT",t:"CAI",fc:"Muscat",tc:"Cairo",km:2755,date:"28 Feb",st:"plan",stops:0,route:"Oman Air, EgyptAir, Air Arabia Egypt — daily non-stops",est:[180, 320, 700],note:"Egypt e-visa first"},
+{f:"CAI",t:"AMM",fc:"Cairo",tc:"Amman",km:472,date:"8 Mar",st:"plan",stops:0,route:"EgyptAir, Royal Jordanian — frequent",est:[120, 220, 520],note:"Or overland via Aqaba and the Nuweiba ferry"},
+{f:"AMM",t:"ALG",fc:"Amman",tc:"Algiers",km:3049,date:"13 Mar",st:"plan",stops:0,route:"Royal Jordanian, Air Algérie — a few days a week",est:[280, 450, 1000],note:"Pick the date around the schedule. Algeria visa first",hard:true},
+{f:"ALG",t:"TUN",fc:"Algiers",tc:"Tunis",km:625,date:"19 Mar",st:"plan",stops:0,route:"Air Algérie, Tunisair, Nouvelair — daily",est:[110, 190, 450],note:""},
+{f:"TUN",t:"CMN",fc:"Tunis",tc:"Casablanca",km:1664,date:"24 Mar",st:"plan",stops:0,route:"Royal Air Maroc, Tunisair, Nouvelair — daily",est:[140, 240, 560],note:""},
+{f:"CMN",t:"LIS",fc:"Casablanca",tc:"Lisbon",km:616,date:"1 Apr",st:"plan",stops:0,route:"TAP, Royal Air Maroc — frequent",est:[80, 160, 420],note:"First Schengen entry — EES registration"},
+{f:"LIS",t:"YYZ",fc:"Lisbon",tc:"Toronto",km:5741,date:"7 Apr",st:"plan",stops:0,route:"Air Canada, TAP non-stop",est:[450, 800, 2600],note:"No fixed date — book once the back half firms up"}
 ];
 
 const ANALYSIS=[
 {title:'AMM → ALG · Getting into Algeria',verdict:'Visa before anything',bad:true,
  body:`<p>Algeria is the only stop left that needs a full visa from an embassy — there is no e-visa and no visa on arrival for Canadians. Allow 3–6 weeks, and check whether the embassy will take an application from abroad; if not, it has to be done before leaving Toronto or by courier.</p>
- <p>The flight itself is easy: Royal Jordanian and Air Algérie fly Amman–Algiers non-stop, but only a few days a week, so set the 20 March date around the schedule.</p>`},
-
-{title:'NBO → CAI · Kenya to Egypt',verdict:'Bring the yellow card',bad:false,
- body:`<p>Kenya Airways and EgyptAir fly it non-stop. Egypt checks for a yellow fever certificate when you arrive from Kenya, and the jab must be at least 10 days old — so get it before Nairobi, ideally before leaving Asia.</p>
- <p>Getting to Nairobi from Muscat means connecting in Dubai: book both legs on one ticket so a late first flight is the airline's problem.</p>`},
+ <p>The flight itself is easy: Royal Jordanian and Air Algérie fly Amman–Algiers non-stop, but only a few days a week, so set the 13 March date around the schedule.</p>`},
 
 {title:'ALG → TUN → CMN · Across North Africa',verdict:'Solved by Tunisia',bad:false,
  body:`<p>Algeria and Morocco have no direct flights: Algerian airspace has been closed to Moroccan aircraft since 2021 and the land border since 1994. Stopping in Tunisia gets around it, with short non-stops on both sides.</p>

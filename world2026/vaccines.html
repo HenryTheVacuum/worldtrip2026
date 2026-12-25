@@ -89,7 +89,7 @@ h3.sub{font-family:var(--display);font-weight:700;text-transform:uppercase;font-
 <div class="warn-box">
   <b>Not medical advice</b>
   <p>This is a planning checklist, not a prescription. A travel-health clinician decides what you actually need based on your history, your exact dates and current outbreak data. Costs are <em>rough Canadian estimates per person</em> and vary a lot between clinics.</p>
-  <p>The one hard rule on this route: <em>yellow fever</em>. Kenya is a risk country, and Egypt checks the certificate when you fly in from Nairobi. No card can mean no entry.</p>
+  <p>No stop on this route requires a vaccine certificate. <em>Yellow fever</em> proof is only asked of people arriving from a risk country, and none is on the list. If you add one in sub-Saharan Africa or South America, check again.</p>
 </div>
 
 <div class="toolbar">
@@ -118,8 +118,8 @@ h3.sub{font-family:var(--display);font-weight:700;text-transform:uppercase;font-
   <div class="tot"><dt>Book clinic by</dt><dd id="tBook"></dd></div>
 </dl>
 
-<h3 class="sub">The three that need planning</h3>
-<p class="lede2">Most of this list is one appointment. These three aren't.</p>
+<h3 class="sub">What needs planning</h3>
+<p class="lede2">Most of this list is one appointment. Rabies isn't.</p>
 <div class="cards" id="analysis"></div>
 
 </div>
@@ -128,20 +128,14 @@ h3.sub{font-family:var(--display);font-weight:700;text-transform:uppercase;font-
 /* status: req = entry requirement, rec = strongly recommended, dis = discuss with clinician
    cost: rough CAD per person, whole course */
 const VAX=[
-{name:'Yellow fever',sub:'ICVP certificate',status:'req',
- why:'Kenya is a risk country and <b>Egypt checks the certificate</b> on arrival from one. This is an entry requirement, not a health suggestion.',
- sched:'1 dose · <b>≥10 days</b> before Cairo (7 Mar) — ideally before Kenya',cost:175,
- stops:'Kenya → Egypt',
- note:'Designated centres only — confirm when booking'},
-
 {name:'Routine boosters',sub:'Tdap, MMR, polio, varicella',status:'req',
  why:'Baseline cover assumed by every travel clinic before they add anything else. Polio boosters matter for several stops on this route.',
  sched:'Top-ups as needed',cost:60,stops:'Everywhere',note:'Bring your childhood record'},
 
 {name:'Hepatitis A',sub:'',status:'rec',
- why:'Food and water transmission. Relevant across almost the whole route — Southeast Asia, South Asia, Kenya, Egypt, North Africa.',
+ why:'Food and water transmission. Relevant across almost the whole route — Southeast Asia, South Asia, Egypt, North Africa.',
  sched:'2 doses · 0 and 6–12 months',cost:130,
- stops:'22 of 27 countries',note:'Dose 1 gives good cover; dose 2 can wait'},
+ stops:'22 of 26 countries',note:'Dose 1 gives good cover; dose 2 can wait'},
 
 {name:'Hepatitis B',sub:'',status:'rec',
  why:'Standard for long trips. Covers medical exposure anywhere care is needed unexpectedly.',
@@ -163,10 +157,10 @@ const VAX=[
  sched:'2 doses · 28 days apart',cost:400,
  stops:'Vietnam, Laos, Cambodia, Nepal, Bali',note:'Most likely to be declined by the clinic'},
 
-{name:'Malaria prophylaxis',sub:'Tablets, not a vaccine',status:'req',
- why:'<b>The Masai Mara and western Kenya have real transmission</b>; Nairobi itself is low risk. Also relevant in rural Cambodia, Laos and parts of India. Drug choice depends on where and how long.',
+{name:'Malaria prophylaxis',sub:'Tablets, not a vaccine',status:'dis',
+ why:'Relevant in <b>rural Cambodia, Laos and parts of India</b>. Your stops there are mostly towns and cities, so ask whether you need it at all.',
  sched:'Start before arrival · continue after',cost:120,
- stops:'Kenya, Cambodia, Laos, India',note:'Doxycycline is cheapest but causes sun sensitivity'},
+ stops:'Cambodia, Laos, India',note:'Doxycycline is cheapest but causes sun sensitivity'},
 
 {name:'Cholera / travellers’ diarrhoea',sub:'Dukoral',status:'dis',
  why:'Modest benefit. Some travellers take it for long trips through South and Southeast Asia; many clinicians consider it optional.',
@@ -175,11 +169,6 @@ const VAX=[
 ];
 
 const ANALYSIS=[
-{title:'Yellow fever · the one that can stop you boarding',bad:true,
- body:`<p>Kenya sits on the WHO risk list, and <b>Egypt requires the certificate from anyone arriving from a risk country</b>. Your Nairobi → Cairo flight on 7 March is exactly that crossing.</p>
- <p>It must be given <b>at least 10 days before</b> you reach Egypt — and since Kenya is where the risk is, get it before Nairobi on 28 February, and the certificate is now valid for life. Carry the physical yellow card with your passport — a photo is not always accepted.</p>
- <p>If you already had it before leaving Canada, the card is valid for life — just carry it. If not, the easiest stop is <b>Hong Kong (16–19 Jan)</b>: the Department of Health's Travel Health Centres are the only places there that give it, need a consultation first, and book by phone. The certificate they issue is the same international yellow card.</p>`},
-
 {title:'Rabies · a supply problem, not a disease risk',bad:false,
  body:`<p>Actual traveller deaths are very rare. What is not rare is the scramble: a scratch from a street dog in Kathmandu, then two days of phone calls trying to locate immunoglobulin.</p>
  <p>Pre-exposure does not remove the need for treatment — it removes the need for <b>immunoglobulin specifically</b>, which is the part that is hard to find. Boosters are available almost anywhere.</p>
@@ -187,7 +176,7 @@ const ANALYSIS=[
 
 {title:'Timing · why August 2026',bad:false,
  body:`<p>Rabies is three doses over 21–28 days and Japanese encephalitis is two over 28. If you decide on either in September, you run out of runway before an October 18 departure.</p>
- <p>Book the clinic for <b>early August 2026</b>. That leaves room for a multi-dose series, the 10-day yellow fever window, and a second appointment if something is out of stock.</p>
+ <p>Book the clinic for <b>early August 2026</b>. That leaves room for a multi-dose series and a second appointment if something is out of stock.</p>
  <p>Bring the full itinerary with dates. The clinician decides the list, and a short urban stop is assessed very differently from a long rural one.</p>`}
 ];
 
