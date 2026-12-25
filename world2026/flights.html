@@ -188,18 +188,18 @@ const LEGS=[
 {f:"MLE",t:"BOM",fc:"Malé",tc:"Mumbai",km:1658,date:"21 Feb",st:"plan",stops:0,route:"IndiGo, Air India",est:[150, 260, 620],note:"Check BOM vs Navi Mumbai (NMI)"},
 {f:"BOM",t:"DXB",fc:"Mumbai",tc:"Dubai",km:1927,date:"26 Feb",st:"plan",stops:0,route:"Emirates, IndiGo, Air India — very frequent",est:[130, 240, 620],note:""},
 {f:"DXB",t:"MCT",fc:"Dubai",tc:"Muscat",km:349,date:"2 Mar",st:"plan",stops:0,route:"Oman Air, Emirates, flydubai",est:[80, 150, 420],note:"5h drive is often faster door to door"},
-{f:"MCT",t:"CAI",fc:"Muscat",tc:"Cairo",km:2755,date:"6 Mar",st:"plan",stops:0,route:"Oman Air, EgyptAir, Air Arabia Egypt — daily non-stops",est:[180, 320, 700],note:"Egypt e-visa first"},
-{f:"CAI",t:"AMM",fc:"Cairo",tc:"Amman",km:472,date:"14 Mar",st:"plan",stops:0,route:"EgyptAir, Royal Jordanian — frequent",est:[120, 220, 520],note:"Or overland via Aqaba and the Nuweiba ferry"},
-{f:"AMM",t:"ALG",fc:"Amman",tc:"Algiers",km:3049,date:"19 Mar",st:"plan",stops:0,route:"Royal Jordanian, Air Algérie — a few days a week",est:[280, 450, 1000],note:"Pick the date around the schedule. Algeria visa first",hard:true},
+{f:"MCT",t:"AMM",fc:"Muscat",tc:"Amman",km:2368,date:"6 Mar",st:"plan",stops:0,route:"Oman Air daily, Royal Jordanian some days",est:[170, 300, 680],note:""},
+{f:"AMM",t:"CAI",fc:"Amman",tc:"Cairo",km:472,date:"11 Mar",st:"plan",stops:0,route:"EgyptAir, Royal Jordanian — frequent",est:[120, 220, 520],note:"Egypt e-visa first. Eid week — book early"},
+{f:"CAI",t:"ALG",fc:"Cairo",tc:"Algiers",km:2707,date:"19 Mar",st:"plan",stops:0,route:"EgyptAir, Air Algérie — daily",est:[240, 400, 950],note:"Algeria visa first",hard:true},
 {f:"ALG",t:"TUN",fc:"Algiers",tc:"Tunis",km:625,date:"25 Mar",st:"plan",stops:0,route:"Air Algérie, Tunisair, Nouvelair — daily",est:[110, 190, 450],note:""},
 {f:"TUN",t:"CMN",fc:"Tunis",tc:"Casablanca",km:1664,date:"30 Mar",st:"plan",stops:0,route:"Royal Air Maroc, Tunisair, Nouvelair — daily",est:[140, 240, 560],note:""},
 {f:"CMN",t:"YYZ",fc:"Casablanca",tc:"Toronto",km:6174,date:"7 Apr",st:"plan",stops:0,route:"Royal Air Maroc non-stop — Wed, Fri, Sun",est:[450, 850, 2800],note:"7 April is a Wednesday, so it lines up"}
 ];
 
 const ANALYSIS=[
-{title:'AMM → ALG · Getting into Algeria',verdict:'Visa before anything',bad:true,
- body:`<p>Algeria is the only stop left that needs a full visa from an embassy — there is no e-visa and no visa on arrival for Canadians. Allow 3–6 weeks, and check whether the embassy will take an application from abroad; if not, it has to be done before leaving Toronto or by courier.</p>
- <p>The flight itself is easy: Royal Jordanian and Air Algérie fly Amman–Algiers non-stop, but only a few days a week, so set the 19 March date around the schedule.</p>`},
+{title:'CAI → ALG · Getting into Algeria',verdict:'Visa before anything',bad:true,
+ body:`<p>Algeria is the only stop left that needs a full visa from an embassy — there is no e-visa and no visa on arrival for Canadians. Allow 3–6 weeks, and check whether the embassy will take an application from abroad; if not, it probably means couriering the paperwork to Canada.</p>
+ <p>The flight itself is easy: EgyptAir and Air Algérie both fly Cairo–Algiers non-stop, about four hours, with a choice of flights every day.</p>`},
 
 {title:'ALG → TUN → CMN · Across North Africa',verdict:'Solved by Tunisia',bad:false,
  body:`<p>Algeria and Morocco have no direct flights: Algerian airspace has been closed to Moroccan aircraft since 2021 and the land border since 1994. Stopping in Tunisia gets around it, with short non-stops on both sides.</p>
