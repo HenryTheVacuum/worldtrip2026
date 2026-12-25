@@ -819,6 +819,14 @@ function buildMap(){
       return [A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,B[0]-A[0],B[1]-A[1]];};
     return {x1:P[0][0],y1:P[0][1],x2:P[P.length-1][0],y2:P[P.length-1][1],d,at,len:cum[cum.length-1]};
   };
+  // a short hop drawn as a deep, round U under the two dots, so there is room for its arrow and time
+  const DIP={nepal:34};
+  const dipPts=(a,b,h)=>{
+    const [x1,y1]=PXY(a),[x2,y2]=PXY(b),k=Math.sign(x2-x1)*7,ax=x1-k,ay=y1+h,bx=x2+k,by=y2+h;
+    const at=t=>{const u=1-t,f=(p,q,r,s)=>u*u*u*p+3*u*u*t*q+3*u*t*t*r+t*t*t*s,g=(p,q,r,s)=>u*u*(q-p)+2*u*t*(r-q)+t*t*(s-r);
+      return [f(x1,ax,bx,x2),f(y1,ay,by,y2),g(x1,ax,bx,x2),g(y1,ay,by,y2)];};
+    return {x1,y1,x2,y2,at,d:`M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${ax.toFixed(1)} ${ay.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`};
+  };
   // point and direction part-way along a leg
   const along=(p,t)=>{
     if(p.at)return p.at(t);
@@ -836,7 +844,7 @@ function buildMap(){
     const t=Math.round((gcKm(a,b)/800+0.75)*2)/2;
     return (t%1===0?t.toFixed(0):t.toFixed(1))+'h';
   };
-  const PILL={nepal:[0.5, -13],bali:[0.72, 0],korea:[0.5, 8],cruise:0,thailand:[0.3, 0],srilanka:[0.45, 0],oman:0,laos:[0.46, 0],cambodia:[0.5, 12],singapore:[0.4, 0],vietnam:0,algeria:[0.5, 0],tunisia:[0.42, 14],uae:[0.42, 0],egypt:[0.4, 14]};   // [t along arc, perpendicular px] for legs whose midpoint labels collide
+  const PILL={nepal:[0.5, -15],bali:[0.72, 0],korea:[0.5, 8],cruise:0,thailand:[0.3, 0],srilanka:[0.45, 0],oman:0,laos:[0.46, 0],cambodia:[0.5, 12],singapore:[0.4, 0],vietnam:0,algeria:[0.5, 0],tunisia:[0.42, 14],uae:[0.42, 0],egypt:[0.4, 14]};   // [t along arc, perpendicular px] for legs whose midpoint labels collide
   const timeLabel=(p,txt,key,destId,fromName,toName)=>{
     if(PILL[destId]===0)return '';         // 0 = no pill on this leg
     const pos=PILL[destId]||[0.5,0];      // [t along arc, perpendicular px]
@@ -857,7 +865,7 @@ function buildMap(){
   const RAMP=[[240,208,70],[76,146,214],[154,169,176],[224,85,85]];
   // pink run: the Himalayan legs into Bhutan, Nepal and out to Laos, light -> deep
   const TINT={bhutan:'rgb(247,168,205)',nepal:'rgb(231,100,155)',laos:'rgb(199,62,124)'};
-  const BEND={laos:-0.68,nepal:-0.45,thailand:-0.04,srilanka:0.05,bhutan:-0.15,vietnam:-0.15,hk:-0.2,philippines:-0.2,taiwan:0.08,algeria:0.38,morocco:-0.5,uae:0.3,jordan:-0.26};
+  const BEND={laos:-0.68,thailand:-0.04,srilanka:0.05,bhutan:-0.15,vietnam:-0.15,hk:-0.2,philippines:-0.2,taiwan:0.08,algeria:0.38,morocco:-0.5,uae:0.3,jordan:-0.26};
   const legColour=t=>{
     const x=Math.max(0,Math.min(1,t))*(RAMP.length-1);
     const i=Math.min(Math.floor(x),RAMP.length-2), f=x-i;
@@ -881,7 +889,7 @@ function buildMap(){
   COLS.push(legColour(1));                        // the flight home
   for(let i=0;i<STOPS.length-1;i++){
     const to=STOPS[i+1];
-    const p=LANE[to.id]?lanePts(STOPS[i],to,LANE[to.id]):arcPts(STOPS[i],to,BEND[to.id]||0.12);
+    const p=DIP[to.id]?dipPts(STOPS[i],to,DIP[to.id]):LANE[to.id]?lanePts(STOPS[i],to,LANE[to.id]):arcPts(STOPS[i],to,BEND[to.id]||0.12);
     const col=COLS[i], from=i>0?COLS[i-1]:col;
     defs+=`<linearGradient id="lg${i}" gradientUnits="userSpaceOnUse" x1="${p.x1.toFixed(1)}" y1="${p.y1.toFixed(1)}" x2="${p.x2.toFixed(1)}" y2="${p.y2.toFixed(1)}">`+
           `<stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${col}"/></linearGradient>`;
@@ -891,6 +899,7 @@ function buildMap(){
     const L=p.len||Math.hypot(p.x2-p.x1,p.y2-p.y1);
     if(p.len>190){ arrows+=arrow(p,col,0.2,to.id,STOPS[i].id)+arrow(p,col,0.57,to.id,STOPS[i].id); }
     else if(L>190){ arrows+=arrow(p,col,0.26,to.id,STOPS[i].id)+arrow(p,col,0.74,to.id,STOPS[i].id); }
+    else if(DIP[to.id]){ arrows+=arrow(p,col,0.5,to.id,STOPS[i].id); }      // arrow at the bottom of the U
     else if(L>34){ arrows+=arrow(p,col,0.72,to.id,STOPS[i].id); }
     legTimes+=timeLabel(p,sea?'SHIP':VIA[to.id]?'VIA '+VIA[to.id].code:flightTime(STOPS[i],to),STOPS[i].id,to.id,STOPS[i].country,to.country);
   }
