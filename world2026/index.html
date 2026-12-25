@@ -285,6 +285,8 @@ h3.sub-head+.frame-wrap{margin-bottom:34px}
 .stop-idx{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.1em}
 .stop-name{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.8vw,42px);line-height:.95;margin:0}
 .stop-sub{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.stop-top{display:inline-flex;align-items:center;gap:9px;margin-right:10px}
+.stop-top .stag{margin:0;flex:none;position:relative;top:-1px}
 .stop-when>span{white-space:nowrap}
 @media (max-width:1000px){.stop-when{display:block;margin-top:7px;letter-spacing:.08em}}
 .stop-meta{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--paper-dim);text-align:right;white-space:nowrap}
@@ -996,8 +998,8 @@ function buildStops(){
   <button class="stop-btn" aria-expanded="false" aria-controls="body-${s.id}">
     <span class="stop-idx">${String(i+1).padStart(2,'0')}</span>
     <span>
-      <span class="stop-name">${FLAGS[s.id]||""} ${s.country}</span>
-      <span class="stop-sub"><span class="stag stag-${status(s)}">${STATUS_TXT[status(s)]}</span><span class="stop-when"><span>${fmtDate(D(s.arrive))} → ${fmtDate(D(s.depart))} ·</span> <span>${s.hub} ·</span> <span>${s.utcLabel}</span></span></span>
+      <span class="stop-top"><span class="stop-name">${FLAGS[s.id]||""} ${s.country}</span><span class="stag stag-${status(s)}">${STATUS_TXT[status(s)]}</span></span>
+      <span class="stop-sub"><span class="stop-when"><span>${fmtDate(D(s.arrive))} → ${fmtDate(D(s.depart))} ·</span> <span>${s.hub} ·</span> <span>${s.utcLabel}</span></span></span>
     </span>
     <span class="stop-meta"><span class="d">${n} ${n===1?'night':'nights'}</span> · ${s.code}<span class="chev">▾</span></span>
   </button>
