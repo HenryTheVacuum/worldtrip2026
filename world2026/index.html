@@ -172,6 +172,8 @@ a{color:var(--amber);text-underline-offset:3px}
 .wp-hit{fill:transparent;cursor:pointer}
 .wpnode{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .wpnode:focus{outline:none}
+svg:focus{outline:none}          /* a tap focuses the whole chart; the dots keep their own keyboard ring */
+.mapwrap,.scroller,.scroller svg{-webkit-tap-highlight-color:transparent}
 #map,.leg-hit,.legtime,.wp-hit{-webkit-tap-highlight-color:transparent}
 #map{-webkit-touch-callout:none}
 .wpnode:focus-visible .wp{stroke:var(--amber);stroke-width:2}
