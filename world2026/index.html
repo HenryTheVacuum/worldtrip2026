@@ -38,11 +38,7 @@ a{color:var(--amber);text-underline-offset:3px}
 .gridbg{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(to right,var(--rule-soft) 1px,transparent 1px),linear-gradient(to bottom,var(--rule-soft) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(120% 90% at 50% 0%,#000 15%,transparent 78%);-webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 15%,transparent 78%)}
 
 /* hero */
-.hero{position:relative;padding-block:0 clamp(30px,5vw,52px);overflow:hidden}
-.strip{font-family:var(--mono);font-size:clamp(10px,1.15vw,12px);letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-block:1px solid var(--rule);padding-block:11px;margin-bottom:clamp(30px,5vw,54px)}
-.strip{font-family:'IBM Plex Sans Condensed','Arial Narrow',var(--body);font-size:clamp(9px,3.1vw,16px);letter-spacing:0;text-transform:none;flex-wrap:nowrap;white-space:nowrap;gap:0 clamp(5px,1.9vw,20px);padding-block:9px;border-top:0}
-.strip b{font-weight:600;color:var(--paper)}
-.strip .k{color:var(--muted)}.strip .amb{color:var(--amber)}
+.hero{position:relative;padding-block:clamp(14px,2vw,26px) clamp(30px,5vw,52px);overflow:hidden}
 .title{font-family:var(--display);text-transform:uppercase;margin:0;line-height:.82}
 .title .l1{display:block;font-weight:400;font-size:clamp(44px,10.8vw,148px);color:transparent;-webkit-text-stroke:1.4px var(--paper-dim)}
 .title .l2{display:block;font-weight:800;font-size:clamp(64px,16.6vw,226px);letter-spacing:-.012em;color:var(--paper)}
@@ -348,14 +344,6 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 <header class="hero">
   <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="strip">
-      <span class="amb"><span id="hDays">171</span> days</span>
-      <span class="amb"><span id="hCountries">26</span> countries</span>
-      <span><b>Tokyo</b> 18 Oct 2026</span>
-      <span class="amb">→</span>
-      <span><b>Morocco</b> 7 Apr 2027</span>
-    </div>
-
     <h1 class="title">
       <span class="l1">Jesse &amp; Tiffany</span>
       <span class="l2">West<em>bound</em></span>
@@ -1103,7 +1091,7 @@ Canada:[{n:'ArriveCAN advance declaration',u:'https://www.canada.ca/en/mobile/ar
   STOPS.forEach(q=>{const c=CLIMATE[q.id];if(!c)return;
     for(let t=D(q.arrive);t<D(q.depart);t=new Date(+t+DAY)){ if(c[t.getUTCMonth()]===0){rain++;break;} }});
   const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
-  set('sDays',days); set('sCountries',countries); set('hDays',days); set('hCountries',countries); set('sDone',`${done}<span>/ ${countries}</span>`);
+  set('sDays',days); set('sCountries',countries); set('sDone',`${done}<span>/ ${countries}</span>`);
   set('sFlights',fl); set('sKm',Math.round(km/50)*50>=1000?(Math.round(km/50)*50).toLocaleString('en-CA')+'<span>km</span>':''); set('sRain',rain);
 })();
 
