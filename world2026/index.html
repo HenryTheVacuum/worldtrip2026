@@ -790,7 +790,7 @@ function buildMap(){
     const t=Math.round((gcKm(a,b)/800+0.75)*2)/2;
     return (t%1===0?t.toFixed(0):t.toFixed(1))+'h';
   };
-  const PILL={nepal:[0.5, 18],bali:[0.72, 0],korea:[0.5, 8],cruise:0,thailand:[0.3, 0],srilanka:[0.45, 0],oman:0,portugal:[0.5, 14],laos:[0.55, -12],cambodia:[0.5, 12],vietnam:0,jordan:[0.3, -16],algeria:[0.5, -8]};   // [t along arc, perpendicular px] for legs whose midpoint labels collide
+  const PILL={nepal:[0.5, 18],bali:[0.72, 0],korea:[0.5, 8],cruise:0,thailand:[0.3, 0],srilanka:[0.45, 0],oman:0,portugal:[0.5, 14],laos:[0.55, -12],cambodia:[0.5, 12],vietnam:0,jordan:[0.3, -16],algeria:[0.5, 0]};   // [t along arc, perpendicular px] for legs whose midpoint labels collide
   const timeLabel=(p,txt,key,destId,fromName,toName)=>{
     if(PILL[destId]===0)return '';         // 0 = no pill on this leg
     const pos=PILL[destId]||[0.5,0];      // [t along arc, perpendicular px]
@@ -864,7 +864,7 @@ function buildMap(){
   g=`<defs>${defs}</defs>`+g;
   g+=legHits;                    // hover targets sit above the lines, below the dots
 
-  const LABNUDGE={korea:[0, -7],malaysia:[-4, 6],vietnam:[16, -6],singapore:[10, 0],laos:[-12,-6],algeria:[0, -10],uae:[0, -10]};
+  const LABNUDGE={korea:[0, -7],malaysia:[-4, 6],vietnam:[16, -6],singapore:[10, 0],laos:[-12,-6],algeria:[0, -10],uae:[0, -10],tunisia:[0, 6]};
   const off={n:[0,-12],s:[0,18],e:[10,4],w:[-10,4],ne:[8,-8],nw:[-8,-8],sw:[-8,13],se:[8,13]};
   const anch={n:'middle',s:'middle',e:'start',w:'end',ne:'start',nw:'end',sw:'end',se:'start'};
   STOPS.forEach((s,i)=>{
