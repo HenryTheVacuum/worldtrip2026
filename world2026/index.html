@@ -1033,6 +1033,20 @@ function openFromHash(){
   }
 }
 window.addEventListener('hashchange',openFromHash);
+// drop #country from the address once they scroll away from the country list, so a refresh stays put
+(function(){
+  let seen=false, tick=0;
+  const look=()=>{ tick=0;
+    const card=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    if(!card||!card.classList.contains('stop')){seen=false;return;}
+    const r=document.getElementById('stoplist').getBoundingClientRect(), on=r.bottom>40&&r.top<innerHeight-40;
+    if(on){seen=true;return;}                       // the jump down to the list has arrived
+    if(seen){seen=false;try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}}
+  };
+  const ask=()=>{if(!tick)tick=requestAnimationFrame(look);};
+  addEventListener('scroll',ask,{passive:true}); addEventListener('load',ask);
+  addEventListener('hashchange',()=>{seen=false;ask();});
+})();
 
 /* ============ VISA ============ */
 const VISA=[
