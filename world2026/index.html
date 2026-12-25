@@ -113,11 +113,8 @@ a{color:var(--amber);text-underline-offset:3px}
 .ctry{fill:rgba(242,169,60,0);stroke:var(--amber);stroke-width:1.3;stroke-opacity:0;stroke-linejoin:round;pointer-events:none;transition:fill .25s,stroke-opacity .25s}
 .ctry.hl{fill:rgba(242,169,60,.13);stroke-opacity:.9}
 .border{fill:none;stroke:#3A7A8E;stroke-width:.65;stroke-opacity:.85;stroke-linejoin:round;stroke-dasharray:none;pointer-events:none}
-.graticule{stroke:#16404F;stroke-width:.8}
-.tropic{stroke:#1B4757;stroke-width:.7;stroke-dasharray:2 5}
 .cont-lab{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.34em;fill:rgba(226,238,237,.10);pointer-events:none}
 .ocean-lab{font-family:var(--mono);font-size:10px;letter-spacing:.34em;text-transform:uppercase;fill:rgba(46,110,126,.75);pointer-events:none}
-.equator{stroke:#215A6B;stroke-width:.9;stroke-dasharray:5 4}
 .leg{fill:none;stroke:var(--amber);stroke-width:1.7;stroke-linecap:round;opacity:.92}
 .leg-arrow{opacity:.95;pointer-events:none;transition:opacity .15s}
 .leg-hit{fill:none;stroke:transparent;stroke-width:30;cursor:pointer;pointer-events:stroke}
@@ -487,7 +484,7 @@ S("oman","Oman","MCT","Muscat",23.59,58.41,4,"UTC+4","2027-02-24","2027-02-28","
 S("egypt","Egypt","CAI","Cairo",30.04,31.24,2,"UTC+2","2027-02-28","2027-03-08","w",["Cairo", "Luxor", "Aswan"],"Early March is ideal desert weather. The whole stop falls in Ramadan — sites stay open, with shorter hours.","Abu Simbel at opening time, ahead of the first convoy from Aswan."),
 S("jordan","Jordan","AMM","Amman",31.95,35.93,3,"UTC+3","2027-03-08","2027-03-13","e",["Amman", "Petra", "Wadi Rum", "Dead Sea"],"Early March is the start of Jordan’s spring: mild days for Petra’s long walks, cold desert nights in Wadi Rum. You arrive as Ramadan ends, so expect Eid al-Fitr closures and holiday crowds around 9–12 Mar.","Petra by the back trail to the Monastery, a night in a Wadi Rum camp, a float in the Dead Sea."),
 S("algeria","Algeria","ALG","Algiers",36.75,3.06,1,"UTC+1","2027-03-13","2027-03-19","n",["Algiers", "Tipaza", "Constantine"],"Mid-March is spring on the Mediterranean coast — mild and green, with the odd shower. Canadians need a visa arranged in advance; there is no e-visa.","The Casbah of Algiers, the Roman ruins at Tipaza on the sea, and Constantine’s bridges over the gorge."),
-S("tunisia","Tunisia","TUN","Tunis",36.81,10.18,1,"UTC+1","2027-03-19","2027-03-24","e",["Tunis", "Kairouan", "El Jem"],"Late March is mild and green around Tunis, about 19°C by day with the odd shower, and drier and warmer inland. It also breaks up the journey to Morocco, which has no direct flights from Algeria.","The ruins of Carthage, blue-and-white Sidi Bou Said, and the Roman amphitheatre at El Jem."),
+S("tunisia","Tunisia","TUN","Tunis",36.81,10.18,1,"UTC+1","2027-03-19","2027-03-24","se",["Tunis", "Kairouan", "El Jem"],"Late March is mild and green around Tunis, about 19°C by day with the odd shower, and drier and warmer inland. It also breaks up the journey to Morocco, which has no direct flights from Algeria.","The ruins of Carthage, blue-and-white Sidi Bou Said, and the Roman amphitheatre at El Jem."),
 S("morocco","Morocco","CMN","Casablanca",33.57,-7.59,1,"UTC+1","2027-03-24","2027-04-01","w",["Marrakech", "Sahara", "Fes"],"Late March is Moroccan spring, after Ramadan — green Atlas foothills, desert nights cool rather than freezing.","A camel into the Erg Chebbi dunes for a night under the Sahara sky."),
 S("portugal","Portugal","LIS","Lisbon",38.72,-9.14,1,"UTC+1 (summer time)","2027-04-01","2027-04-07","w",["Lisbon", "Sintra"],"Spring in Lisbon, and the flight home. There is no fixed return date — this is where the plan ends for now.","Pastéis in Belém and a slow last walk through Alfama.")
 ];
@@ -707,7 +704,7 @@ function buildMap(){
   const svg=document.getElementById('map');
   const W=1400,H=660,TOP=74,BOT=-48;
   // longitude warp: control points [lon, fraction of width] — compresses the Americas & open ocean
-  const WARP=[[-180,0],[-100,.035],[-60,.068],[-28,.083],[-10,.10],[40,.36],[60,.415],[90,.578],[113,.80],[145,.955],[180,1]];
+  const WARP=[[-180,0],[-100,.030],[-60,.054],[-25,.068],[60,.435],[90,.578],[113,.80],[145,.955],[180,1]];   // -25..60 is one even scale, so Africa, Europe and Arabia keep their shape
   const mx=lon=>{
     if(lon>180)return mx(lon-360)+W;        // unwrapped date-line rings continue off the right edge
     for(let i=1;i<WARP.length;i++){
@@ -718,55 +715,51 @@ function buildMap(){
     }
     return W;
   };
-  // latitude warp: control points [lat, fraction of height] —
-  // southern band (0..-48) compressed to half its linear share, the freed space stretches 40..0 where the route lives
-  const LATW=[[74,0],[40,0.279],[0,0.8035],[-48,1]];
-  const my=lat=>{
-    for(let i=1;i<LATW.length;i++){
-      if(lat>=LATW[i][0]){
-        const [a,fa]=LATW[i-1],[b,fb]=LATW[i];
-        return (fa+(a-lat)/(a-b)*(fb-fa))*H;
-      }
-    }
-    return H;
+  // latitude: two scales, blended across the Arabian Sea.
+  // West of ~52E one even scale, matched to the longitude scale there, so Africa is true to shape;
+  // east of ~75E the 40..0 band is stretched, because that is where most of the route lives.
+  const LAT_W=[[74,0],[40,0.279],[-48,1.087]], LAT_E=[[74,0],[40,0.279],[0,0.8035],[-48,1]];
+  const band=(T,lat)=>{
+    let i=1; while(i<T.length-1&&lat<T[i][0])i++;
+    const [a,fa]=T[i-1],[b,fb]=T[i];
+    return (fa+(a-lat)/(a-b)*(fb-fa))*H;
+  };
+  const my=(lat,lon)=>{
+    const t=Math.min(1,Math.max(0,(lon-52)/23)), e=lon>180?1:t*t*(3-2*t);
+    return band(LAT_W,lat)*(1-e)+band(LAT_E,lat)*e;
   };
   let g='';
-  for(let lon=-180;lon<=180;lon+=30)g+=`<line class="graticule" x1="${mx(lon).toFixed(1)}" y1="0" x2="${mx(lon).toFixed(1)}" y2="${H}"/>`;
-  for(let lat=60;lat>=-40;lat-=20)g+=`<line class="${lat===0?'equator':'graticule'}" x1="0" y1="${my(lat).toFixed(1)}" x2="${W}" y2="${my(lat).toFixed(1)}"/>`;
-  g+=`<text class="wp-lab" x="8" y="${(my(0)-7).toFixed(1)}" style="fill:#2E6E7E">EQUATOR</text>`;
-  g+=`<line class="tropic" x1="0" y1="${my(23.44).toFixed(1)}" x2="${W}" y2="${my(23.44).toFixed(1)}"/>`+
-     `<line class="tropic" x1="0" y1="${my(-23.44).toFixed(1)}" x2="${W}" y2="${my(-23.44).toFixed(1)}"/>`;
   for(const poly of LANDP.split('|')){
     let d='',wraps=false;
     for(const ring of poly.split(';')){
-      d+='M'+ring.split(' ').map(p=>{const c=p.split(',');if(+c[0]>180)wraps=true;return mx(+c[0]).toFixed(1)+' '+my(+c[1]).toFixed(1);}).join('L')+'Z';
+      d+='M'+ring.split(' ').map(p=>{const c=p.split(',');if(+c[0]>180)wraps=true;return mx(+c[0]).toFixed(1)+' '+my(+c[1],+c[0]).toFixed(1);}).join('L')+'Z';
     }
     g+=`<path class="land" fill-rule="evenodd" d="${d}"/>`;
     if(wraps)g+=`<path class="land" fill-rule="evenodd" transform="translate(${-W} 0)" d="${d}"/>`;   // the same shape seen at the left edge
   }
   {let d='';
    for(const line of BORDERS.split('|')){
-     d+='M'+line.split(' ').map(p=>{const c=p.split(',');return mx(+c[0]).toFixed(1)+' '+my(+c[1]).toFixed(1);}).join('L');
+     d+='M'+line.split(' ').map(p=>{const c=p.split(',');return mx(+c[0]).toFixed(1)+' '+my(+c[1],+c[0]).toFixed(1);}).join('L');
    }
    g+=`<path class="border" d="${d}"/>`;}
   for(const k in CTRY){
-    const d=CTRY[k].split(';').map(r=>'M'+r.split(' ').map(p=>{const c=p.split(',');return mx(+c[0]).toFixed(1)+' '+my(+c[1]).toFixed(1);}).join('L')+'Z').join('');
+    const d=CTRY[k].split(';').map(r=>'M'+r.split(' ').map(p=>{const c=p.split(',');return mx(+c[0]).toFixed(1)+' '+my(+c[1],+c[0]).toFixed(1);}).join('L')+'Z').join('');
     g+=`<path class="ctry" data-ctry="${k}" fill-rule="evenodd" d="${d}"/>`;
   }
   // continent + ocean names (drawn under the route)
-  const CONT=[['N. AMERICA',-95,52,15],['S. AMERICA',-62,-18,13],['AFRICA',14,10,20],
+  const CONT=[['N. AMERICA',-95,52,15],['S. AMERICA',-62,-18,13],['AFRICA',19,6,20],
               ['EUROPE',16,51,13],['ASIA',92,47,26],['AUSTRALIA',133,-27,15]];
   CONT.forEach(([t,lo,la,fs])=>{
-    g+=`<text class="cont-lab" x="${mx(lo).toFixed(1)}" y="${my(la).toFixed(1)}" font-size="${fs}" text-anchor="middle">${t}</text>`;
+    g+=`<text class="cont-lab" x="${mx(lo).toFixed(1)}" y="${my(la,lo).toFixed(1)}" font-size="${fs}" text-anchor="middle">${t}</text>`;
   });
-  const OCEAN=[['PACIFIC',158,8,0],['ATLANTIC',-24,-10,0],['INDIAN OCEAN',66,-20,0],['PACIFIC',-152,-14,-90]];
+  const OCEAN=[['PACIFIC',158,8,0],['ATLANTIC',-10,-14,0],['INDIAN OCEAN',76,-20,0],['PACIFIC',-152,-14,-90]];
   OCEAN.forEach(([t,lo,la,rot])=>{
-    const x=mx(lo),y=my(la);
+    const x=mx(lo),y=my(la,lo);
     g+=rot? `<text class="ocean-lab" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})" text-anchor="middle">${t}</text>`
           : `<text class="ocean-lab" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${t}</text>`;
   });
   const DOTNUDGE={};        // px, visual only — does not affect distances
-  const PXY=o=>{const n=(o&&o.id&&DOTNUDGE[o.id])||[0,0];return [mx(o.lon)+n[0], my(o.lat)+n[1]];};
+  const PXY=o=>{const n=(o&&o.id&&DOTNUDGE[o.id])||[0,0];return [mx(o.lon)+n[0], my(o.lat,o.lon)+n[1]];};
   const arcPts=(a,b,bend=0.14)=>{
     const [x1,y1]=PXY(a),[x2,y2]=PXY(b);
     const cx=(x1+x2)/2,cy=(y1+y2)/2,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1;
@@ -790,7 +783,7 @@ function buildMap(){
     const t=Math.round((gcKm(a,b)/800+0.75)*2)/2;
     return (t%1===0?t.toFixed(0):t.toFixed(1))+'h';
   };
-  const PILL={nepal:[0.5, 18],bali:[0.72, 0],korea:[0.5, 8],cruise:0,thailand:[0.3, 0],srilanka:[0.45, 0],oman:0,portugal:[0.5, 14],laos:[0.55, -12],cambodia:[0.5, 12],vietnam:0,jordan:[0.3, -16],algeria:[0.5, 0]};   // [t along arc, perpendicular px] for legs whose midpoint labels collide
+  const PILL={nepal:[0.5, 18],bali:[0.72, 0],korea:[0.5, 8],cruise:0,thailand:[0.3, 0],srilanka:[0.45, 0],oman:0,portugal:[0.45, 13],laos:[0.55, -12],cambodia:[0.5, 12],vietnam:0,jordan:[0, -20],algeria:[0.5, 0],tunisia:[0.42, 14],uae:[0.42, 0]};   // [t along arc, perpendicular px] for legs whose midpoint labels collide
   const timeLabel=(p,txt,key,destId,fromName,toName)=>{
     if(PILL[destId]===0)return '';         // 0 = no pill on this leg
     const pos=PILL[destId]||[0.5,0];      // [t along arc, perpendicular px]
@@ -807,13 +800,13 @@ function buildMap(){
   const tor={lon:ORIGIN.lon,lat:ORIGIN.lat},jp={lon:STOPS[0].lon,lat:STOPS[0].lat};
   g+=`<path class="leg leg-long draw" style="stroke:rgb(240,208,70)" d="${arc(tor,{lon:-179.5,lat:52},0.13)}"/>`;
   g+=`<path class="leg leg-long draw" style="stroke:rgb(240,208,70)" d="${arc({lon:179.5,lat:52},jp,0.13)}"/>`;
-  g+=`<text class="wp-num" x="6" y="${(my(52)-9).toFixed(1)}">◀ PACIFIC · ${flightTime(tor,jp)}</text>`;
-  g+=`<text class="wp-num" x="${W-6}" y="${(my(52)-9).toFixed(1)}" text-anchor="end">PACIFIC ▶</text>`;
+  g+=`<text class="wp-num" x="6" y="${(my(52,0)-9).toFixed(1)}">◀ PACIFIC · ${flightTime(tor,jp)}</text>`;
+  g+=`<text class="wp-num" x="${W-6}" y="${(my(52,0)-9).toFixed(1)}" text-anchor="end">PACIFIC ▶</text>`;
   // 4-tone ramp: yellow (Oct) -> blue -> grey -> red (Feb)
   const RAMP=[[240,208,70],[76,146,214],[154,169,176],[224,85,85]];
   // pink run: the Himalayan legs into Bhutan, Nepal and out to Laos, light -> deep
   const TINT={bhutan:'rgb(247,168,205)',nepal:'rgb(231,100,155)',laos:'rgb(199,62,124)'};
-  const BEND={laos:0.22,thailand:-0.04,srilanka:0.05,bhutan:-0.15,vietnam:-0.15,hk:-0.2,philippines:-0.2,taiwan:0.08,algeria:0.3,morocco:-0.25,egypt:-0.28};
+  const BEND={laos:0.22,thailand:-0.04,srilanka:0.05,bhutan:-0.15,vietnam:-0.15,hk:-0.2,philippines:-0.2,taiwan:0.08,algeria:0.26,morocco:-0.5,egypt:-0.28,uae:0.3};
   const legColour=t=>{
     const x=Math.max(0,Math.min(1,t))*(RAMP.length-1);
     const i=Math.min(Math.floor(x),RAMP.length-2), f=x-i;
@@ -864,7 +857,7 @@ function buildMap(){
   g=`<defs>${defs}</defs>`+g;
   g+=legHits;                    // hover targets sit above the lines, below the dots
 
-  const LABNUDGE={korea:[0, -7],malaysia:[-4, 6],vietnam:[16, -6],singapore:[10, 0],laos:[-12,-6],algeria:[0, -10],uae:[0, -10],tunisia:[0, 6]};
+  const LABNUDGE={korea:[0, -7],malaysia:[-4, 6],vietnam:[16, -6],singapore:[10, 0],laos:[-12,-6],algeria:[2, -12],uae:[0, -10],tunisia:[2, -1]};
   const off={n:[0,-12],s:[0,18],e:[10,4],w:[-10,4],ne:[8,-8],nw:[-8,-8],sw:[-8,13],se:[8,13]};
   const anch={n:'middle',s:'middle',e:'start',w:'end',ne:'start',nw:'end',sw:'end',se:'start'};
   STOPS.forEach((s,i)=>{
@@ -881,7 +874,7 @@ function buildMap(){
       <text class="wp-lab" x="${(X+o[0]).toFixed(1)}" y="${(Y+o[1]).toFixed(1)}" text-anchor="${a}"><tspan class="wp-flag">${FLAGS[s.id]}</tspan> ${s.country}</text>
       <text class="wp-num" x="${(X+o[0]).toFixed(1)}" y="${(Y+o[1]+12).toFixed(1)}" text-anchor="${a}"><tspan class="wp-date">${s.arrive.slice(8)}/${s.arrive.slice(5,7)}</tspan>  <tspan class="t-day">${TEMPS[s.id][0]}°</tspan><tspan class="t-sep">/</tspan><tspan class="t-night">${TEMPS[s.id][1]}°</tspan></text></g>`;
   });
-  const TX=mx(tor.lon),TY=my(tor.lat);
+  const TX=mx(tor.lon),TY=my(tor.lat,tor.lon);
   g+=`<rect x="${(TX-7).toFixed(1)}" y="${(TY-7).toFixed(1)}" width="14" height="14" transform="rotate(45 ${TX.toFixed(1)} ${TY.toFixed(1)})" class="wp wp-home"/>
       <text class="wp-lab" x="${TX.toFixed(1)}" y="${(TY-16).toFixed(1)}" text-anchor="middle" style="fill:var(--paper)"><tspan class="wp-flag">\u{1F1E8}\u{1F1E6}</tspan> TORONTO</text>
       <text class="wp-num" x="${TX.toFixed(1)}" y="${(TY-5).toFixed(1)}" text-anchor="middle" style="fill:var(--muted)">START · FINISH</text>`;
