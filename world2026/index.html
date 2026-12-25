@@ -437,7 +437,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 <div class="split">
 <section class="section" id="itinerary">
   <div class="wrap">
-    <p class="eyebrow"><span class="n">01</span> The dossier</p>
+    <p class="eyebrow"><span class="n">01</span> The itinerary</p>
     <h2 class="head">25 countries</h2>
     <p class="lede">Rebuilt from the bookings. Each entry is tagged <b>done</b>, <b>booked</b> or <b>planned</b>: the route inside the country, why the window works, and the one thing you're there for.</p>
   </div>
@@ -445,7 +445,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 <section class="section" id="route">
   <div class="wrap">
     <p class="eyebrow"><span class="n">02</span> Country pages</p>
-    <h2 class="head">Open a<br>dossier</h2>
+    <h2 class="head">Open an<br>itinerary</h2>
     <p class="lede">Every country has its own page: the day-by-day plan, what's actually worth doing, getting around, and the ground rules for entry and money. Find the country in the list below, tap its row to expand it, then tap <b>Open the [country] page →</b>. Tapping a country on the map shows its dates and weather.</p>
 
   </div>
@@ -1006,7 +1006,7 @@ function buildStops(){
     <span class="stop-meta"><span class="d">${n} ${n===1?'night':'nights'}</span> · ${s.code}<span class="chev">▾</span></span>
   </button>
   <div class="stop-body" id="body-${s.id}"><div class="stop-inner"><div class="stop-pad">
-    <div class="field"><h4>Dossier</h4>${PAGES[s.id]?`<a class="pagelink" href="${PAGES[s.id]}">Open the ${s.country} page &rarr;</a>`:`<span class="pagepending">Not written yet</span>`}</div>
+    <div class="field"><h4>Itinerary</h4>${PAGES[s.id]?`<a class="pagelink" href="${PAGES[s.id]}">Open the ${s.country} page &rarr;</a>`:`<span class="pagepending">Not written yet</span>`}</div>
     <div class="field"><h4>${s.id==='cruise'?'Voyage':'Route'}</h4><div class="chain">${chain}</div></div>
     <div class="field"><h4>Why this window</h4><p>${s.why}</p></div>
     <div class="field"><h4>Don't miss</h4><p>${s.see}</p></div>
