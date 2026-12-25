@@ -7,7 +7,7 @@ index.html          The hub (map, clocks, climate, country list, paperwork,
                     panels are embedded, so it works on its own.
 flights.html        Stand-alone flight planner (same as the embedded one)
 vaccines.html       Stand-alone vaccine checklist (same as the embedded one)
-countries/          One page per country, japan.html, korea.html, ... portugal.html.
+countries/          One page per country, japan.html, korea.html, ... morocco.html.
                     Each country card on index.html links here, and each
                     country page links back to index.html.
 countries/_duplicates/bhutan-alt.html  Second Bhutan draft, not linked
