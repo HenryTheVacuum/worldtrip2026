@@ -55,7 +55,7 @@ a{color:var(--amber);text-underline-offset:3px}
 .scroller::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
 .scroller>svg{display:block;min-width:900px;width:100%;height:auto}
 .hint{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
-@media (min-width:980px){.hint{display:none}}
+@media (min-width:980px){.hint:not(.maphint){display:none}}
 .clk-grid{stroke:var(--rule-soft);stroke-width:1}
 .clk-axis{stroke:var(--rule);stroke-width:1}
 .clk-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;fill:var(--muted)}
@@ -108,7 +108,7 @@ a{color:var(--amber);text-underline-offset:3px}
 /* map */
 .mapwrap{border:1px solid var(--rule);background:var(--ink-2);position:relative}
 .mapwrap svg{display:block;width:100%;height:auto}
-.mapwrap .scroller>svg{min-width:1150px}
+.mapwrap .scroller>svg{min-width:1430px}
 .land{fill:#123A48;stroke:#2B6577;stroke-width:.7;stroke-linejoin:round}
 .ctry{fill:rgba(242,169,60,0);stroke:var(--amber);stroke-width:1.3;stroke-opacity:0;stroke-linejoin:round;pointer-events:none;transition:fill .25s,stroke-opacity .25s}
 .ctry.hl{fill:rgba(242,169,60,.13);stroke-opacity:.9}
@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
 
     <div class="mapwrap" style="margin-top:clamp(28px,4vw,44px)">
       <div class="scroller">
-      <svg id="map" viewBox="0 0 1400 660" role="img"
+      <svg id="map" viewBox="0 0 1740 660" role="img"
            aria-label="Stylised world chart of the route: Toronto across the Pacific to Japan, Korea and China, the Himalaya, Laos, a cruise from Singapore to Bali, Taiwan and the Philippines, a second Southeast Asia loop, then South Asia, the Gulf, Egypt and Jordan, Algeria, Tunisia, Morocco and Portugal, and home to Toronto."></svg>
       </div>
       <div class="map-info" id="mapinfo" aria-live="polite">
@@ -339,10 +339,9 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
         <span><i class="sea"></i>By ship</span>
         <span><i class="now"></i>You are here</span>
         <span><i class="m"></i>Pacific crossing · wraps the chart edge</span>
-        <span style="color:var(--jade)">Flight times are estimated block time</span><span><span style="color:var(--amber)">Day</span> / <span style="color:#63A6C7">night</span> °C · climate normals for those dates</span><span>Longitude compressed outside the route corridor</span>
-      </div>
+        <span style="color:var(--jade)">Flight times are estimated block time</span><span><span style="color:var(--amber)">Day</span> / <span style="color:#63A6C7">night</span> °C · climate normals for those dates</span>      </div>
     </div>
-    <p class="hint" style="margin-bottom:0">Scroll the map sideways →</p>
+    <p class="hint maphint" style="margin-bottom:0">← Scroll the map sideways →</p>
 
     <div class="clim-cap">
       <span>Fig. 2 — The rainy-season dodge</span>
@@ -702,30 +701,34 @@ const PAGES={
 };
 function buildMap(){
   const svg=document.getElementById('map');
-  const W=1400,H=660,TOP=74,BOT=-48;
-  // longitude warp: control points [lon, fraction of width] — compresses the Americas & open ocean
-  const WARP=[[-180,0],[-100,.030],[-60,.054],[-25,.068],[60,.435],[90,.578],[113,.80],[145,.955],[180,1]];   // -25..60 is one even scale, so Africa, Europe and Arabia keep their shape
+  const W=1740,H=660;
+  // longitude warp: control points [lon, px]. The Pacific and Atlantic are squeezed; the Americas get
+  // an even scale of their own, and -25..60 another, so the Americas, Africa, Europe and Arabia keep their shape
+  const WARP=[[-180,0],[-125,54],[-35,405],[-25,435],[60,949],[90,1149],[113,1460],[145,1677],[180,1740]];
   const mx=lon=>{
     if(lon>180)return mx(lon-360)+W;        // unwrapped date-line rings continue off the right edge
     for(let i=1;i<WARP.length;i++){
       if(lon<=WARP[i][0]){
         const [a,fa]=WARP[i-1],[b,fb]=WARP[i];
-        return (fa+(lon-a)/(b-a)*(fb-fa))*W;
+        return fa+(lon-a)/(b-a)*(fb-fa);
       }
     }
     return W;
   };
-  // latitude: two scales, blended across the Arabian Sea.
-  // West of ~52E one even scale, matched to the longitude scale there, so Africa is true to shape;
+  // latitude: three scales, blended over open water.
+  // West of ~35W the scale runs far enough south to fit Cape Horn, blended into Africa's across the Atlantic.
+  // Up to ~52E one even scale, matched to the longitude scale there, so Africa is true to shape;
   // east of ~75E the 40..0 band is stretched, because that is where most of the route lives.
-  const LAT_W=[[74,0],[40,0.279],[-48,1.087]], LAT_E=[[74,0],[40,0.279],[0,0.8035],[-48,1]];
+  const LAT_A=[[74,0],[40,0.279],[-56,0.985]], LAT_W=[[74,0],[40,0.279],[-48,1.087]], LAT_E=[[74,0],[40,0.279],[0,0.8035],[-48,1]];
   const band=(T,lat)=>{
     let i=1; while(i<T.length-1&&lat<T[i][0])i++;
     const [a,fa]=T[i-1],[b,fb]=T[i];
     return (fa+(a-lat)/(a-b)*(fb-fa))*H;
   };
   const my=(lat,lon)=>{
-    const t=Math.min(1,Math.max(0,(lon-52)/23)), e=lon>180?1:t*t*(3-2*t);
+    const ease=(a,b)=>{const t=Math.min(1,Math.max(0,(lon-a)/(b-a)));return t*t*(3-2*t);};
+    if(lon<-18){const e=ease(-35,-18);return band(LAT_A,lat)*(1-e)+band(LAT_W,lat)*e;}
+    const e=lon>180?1:ease(52,75);
     return band(LAT_W,lat)*(1-e)+band(LAT_E,lat)*e;
   };
   let g='';
@@ -747,12 +750,12 @@ function buildMap(){
     g+=`<path class="ctry" data-ctry="${k}" fill-rule="evenodd" d="${d}"/>`;
   }
   // continent + ocean names (drawn under the route)
-  const CONT=[['N. AMERICA',-95,52,15],['S. AMERICA',-62,-18,13],['AFRICA',19,6,20],
+  const CONT=[['N. AMERICA',-101,60,15],['S. AMERICA',-56,-9,13],['AFRICA',19,6,20],
               ['EUROPE',16,51,13],['ASIA',92,47,26],['AUSTRALIA',133,-27,15]];
   CONT.forEach(([t,lo,la,fs])=>{
     g+=`<text class="cont-lab" x="${mx(lo).toFixed(1)}" y="${my(la,lo).toFixed(1)}" font-size="${fs}" text-anchor="middle">${t}</text>`;
   });
-  const OCEAN=[['PACIFIC',158,8,0],['ATLANTIC',-10,-14,0],['INDIAN OCEAN',76,-20,0],['PACIFIC',-152,-14,-90]];
+  const OCEAN=[['PACIFIC',158,8,0],['ATLANTIC',-42,22,0],['INDIAN OCEAN',76,-20,0],['PACIFIC',-122,-14,-90]];
   OCEAN.forEach(([t,lo,la,rot])=>{
     const x=mx(lo),y=my(la,lo);
     g+=rot? `<text class="ocean-lab" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})" text-anchor="middle">${t}</text>`
@@ -876,8 +879,8 @@ function buildMap(){
   });
   const TX=mx(tor.lon),TY=my(tor.lat,tor.lon);
   g+=`<rect x="${(TX-7).toFixed(1)}" y="${(TY-7).toFixed(1)}" width="14" height="14" transform="rotate(45 ${TX.toFixed(1)} ${TY.toFixed(1)})" class="wp wp-home"/>
-      <text class="wp-lab" x="${TX.toFixed(1)}" y="${(TY-16).toFixed(1)}" text-anchor="middle" style="fill:var(--paper)"><tspan class="wp-flag">\u{1F1E8}\u{1F1E6}</tspan> TORONTO</text>
-      <text class="wp-num" x="${TX.toFixed(1)}" y="${(TY-5).toFixed(1)}" text-anchor="middle" style="fill:var(--muted)">START · FINISH</text>`;
+      <text class="wp-lab" x="${TX.toFixed(1)}" y="${(TY+25).toFixed(1)}" text-anchor="middle" style="fill:var(--paper)"><tspan class="wp-flag">\u{1F1E8}\u{1F1E6}</tspan> TORONTO</text>
+      <text class="wp-num" x="${TX.toFixed(1)}" y="${(TY+37).toFixed(1)}" text-anchor="middle" style="fill:var(--muted)">START · FINISH</text>`;
   g+=arrows;g+=legTimes;
   svg.innerHTML=g;
   svg.querySelectorAll('.draw').forEach(p=>p.style.setProperty('--len',p.getTotalLength()));
@@ -1232,6 +1235,22 @@ const PLANNER_B64="PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhI
 })();
 
 buildClock();buildMap();buildStops();buildClimate();openFromHash();
+// open the map scrolled to where we are now (Toronto before the trip and after it)
+(function(){
+  const svg=document.getElementById('map'),box=svg.parentElement;
+  const here=STOPS.find(q=>status(q)==='now')||STOPS.filter(q=>status(q)==='done').pop();
+  const home=!here||(here===STOPS[STOPS.length-1]&&status(here)==='done');
+  let touched=false;
+  const go=()=>{
+    if(touched)return;
+    const dot=svg.querySelector(home?'.wp-home':`.wpnode[data-wp="${here.id}"] .wp-hit`);
+    if(!dot)return;
+    const b=dot.getBBox();
+    box.scrollLeft=(b.x+b.width/2)*svg.getBoundingClientRect().width/svg.viewBox.baseVal.width-box.clientWidth/2;
+  };
+  ['pointerdown','wheel','touchstart','keydown'].forEach(e=>box.addEventListener(e,()=>{touched=true;},{passive:true}));
+  go(); addEventListener('load',go); addEventListener('resize',go);
+})();
 </script>
 </body>
 </html>
