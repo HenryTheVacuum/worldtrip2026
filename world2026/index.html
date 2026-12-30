@@ -363,6 +363,38 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
   .mapwrap{margin-inline:calc(-1*var(--gut));border-inline:0}
   .map-legend{padding-inline:var(--gut)}
 }
+
+/* play */
+.playrow{position:relative;z-index:3;display:flex;justify-content:center;height:0}
+#play{position:relative;transform:translateY(-50%);display:inline-flex;align-items:center;gap:13px;height:56px;padding:0 24px 0 20px;border:0;border-radius:4px;background:var(--amber);color:var(--ink);font:800 25px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 0 6px var(--ink-2),0 8px 24px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;transition:background .15s,transform .15s}
+#play:hover{background:#FFBF5E}#play:active{transform:translateY(-50%) scale(.97)}#play:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+#play svg{width:20px;height:22px}#play svg path{fill:var(--ink)}#play.busy{background:#C98A2C}
+.mapwrap .map-legend{padding-top:44px}
+/* where we are going: a shade brighter than the rest */
+.ctry.go:not(.here):not(.hl){fill:rgba(115,200,210,.17);stroke:#86D3DC;stroke-opacity:.55;stroke-width:.8}
+/* film */
+.film-on,.film-on body{overflow:hidden}
+.film{position:fixed;inset:0;z-index:200;color:#fff;opacity:0;transition:opacity .35s;touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--body)}.film[hidden]{display:none}.film.in{opacity:1}.film.out{opacity:0;transition-duration:.6s}
+.film .film-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.f-shade{position:absolute;inset:0;background:linear-gradient(rgba(5,22,29,.55),transparent 160px),linear-gradient(transparent calc(100% - 330px),rgba(5,22,29,.94) calc(100% - 80px))}
+.f-top{position:absolute;left:20px;top:calc(16px + env(safe-area-inset-top,0px));transition:opacity .4s}
+.f-day{display:flex;align-items:baseline;gap:9px;font-family:var(--display);line-height:.85}.f-day span{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-dim)}.f-day b{font-weight:800;font-size:76px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.f-date{margin-top:8px;font:500 13.5px var(--mono);letter-spacing:.04em;color:var(--amber)}
+.f-x{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top,0px));width:52px;height:52px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.f-x svg{width:28px;height:28px}.f-x path{stroke:#fff;stroke-width:2.4;stroke-linecap:round;fill:none}
+.f-bot{position:absolute;left:0;right:0;bottom:0;padding:0 20px calc(18px + env(safe-area-inset-bottom,0px));max-width:860px;margin:auto}
+.f-now{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px;transition:opacity .4s}.f-where{font:700 25px/1.1 var(--display);letter-spacing:.015em}.f-where .fl{font-size:21px;margin-right:9px}
+.f-stat{font:500 12px var(--mono);letter-spacing:.05em;white-space:nowrap;color:var(--paper-dim)}.f-stat[data-s=now]{color:var(--jade)}
+.f-ctl{display:flex;align-items:center;gap:14px;margin-top:8px}
+.f-pp{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:var(--amber);cursor:pointer;-webkit-tap-highlight-color:transparent}.f-pp svg{width:26px;height:26px;display:block;margin:auto}.f-pp path{fill:var(--ink)}.f-pp .pl{display:none}.film.paused .f-pp .pl{display:block}.film.paused .f-pp .pa{display:none}
+.f-pp:focus-visible,.f-x:focus-visible,.f-bar:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.f-bar{position:relative;flex:1;height:52px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}.f-bar i{position:absolute;top:50%;display:block}
+.f-tr{left:0;right:0;height:5px;margin-top:-2.500px;border-radius:3px;background:rgba(255,255,255,.24)}.f-fi{left:0;height:5px;margin-top:-2.500px;border-radius:3px;background:var(--amber)}
+.f-tr s{position:absolute;top:-7px;width:2px;height:4px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.45)}.f-tr s[data-s=done]{background:var(--amber)}.f-tr s[data-s=now]{background:var(--jade);height:9px;top:-12px;width:3px}
+.f-kn{width:19px;height:19px;margin:-9.500px 0 0 -9.500px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(242,169,60,.32),0 2px 8px rgba(0,0,0,.6)}
+.f-end{position:absolute;left:24px;bottom:calc(98px + env(safe-area-inset-bottom,0px));opacity:var(--end,0);font:700 27px/1 var(--display);pointer-events:none;text-shadow:0 2px 18px rgba(5,22,29,.8)}.f-end p{margin:0 0 7px;transform:translateY(calc((1 - var(--end,0))*14px))}.f-end b{font-weight:800;font-size:62px;letter-spacing:-.005em;color:var(--paper);margin-right:4px;font-variant-numeric:tabular-nums}
+.film.ending .f-now{opacity:0}.film.ending .f-date,.film.ending .f-day span{color:#fff}
+@media (max-height:520px){.f-shade{background:linear-gradient(rgba(5,22,29,.4),transparent 90px),linear-gradient(transparent calc(100% - 130px),rgba(5,22,29,.8))}.f-day b{font-size:50px}.f-end b{font-size:40px}.f-end{font-size:19px;bottom:96px}.f-now{min-height:22px}.f-ctl{margin-top:0}}
+@media (prefers-reduced-motion:reduce){#play{transition:none}}
 </style>
 </head>
 <body>
@@ -385,6 +417,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--mute
         <div class="mi-meta"></div>
         <div class="mi-chain"></div>
       </div>
+      <div class="playrow"><button id="play" type="button"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0v22l19-11z"/></svg><span>Play the trip</span></button></div>
       <div class="map-legend">
         <span><i class="sea"></i>By ship</span>
         <span><i class="now"></i>We are here</span>
@@ -803,7 +836,7 @@ function buildMap(){
   const HERE=(STOPS.find(q=>status(q)==='now')||{}).id;
   for(const k in CTRY){
     const d=CTRY[k].split(';').map(r=>'M'+r.split(' ').map(p=>{const c=p.split(',');return mx(+c[0]).toFixed(1)+' '+my(+c[1],+c[0]).toFixed(1);}).join('L')+'Z').join('');
-    g+=`<path class="ctry${k===HERE?' here':''}" data-ctry="${k}" fill-rule="evenodd" d="${d}"/>`;
+    g+=`<path class="ctry go${k===HERE?' here':''}" data-ctry="${k}" fill-rule="evenodd" d="${d}"/>`;
   }
   // continent + ocean names (drawn under the route)
   const CONT=[['N. AMERICA',-101,60,15],['S. AMERICA',-56,-9,13],['AFRICA',19,6,20],
@@ -1478,5 +1511,8 @@ buildClock();buildMap();buildStops();buildClimate();openFromHash();
   go(); addEventListener('load',go); addEventListener('resize',go);
 })();
 </script>
+<script>window.TRIP_FLAGS=FLAGS;window.TRIP_COLS=Object.fromEntries([...document.querySelectorAll('#map .leg[data-leg]')].map(l=>{const g=(l.getAttribute('stroke')||l.getAttribute('style')||'').match(/#([A-Za-z0-9]+)/),e=g&&document.getElementById(g[1]);return[l.dataset.leg,e?e.lastElementChild.getAttribute('stop-color'):'#F2A93C'];}));window.TRIP_STATUS=Object.fromEntries(STOPS.map(s=>[s.id,status(s)]));
+{const n=id=>+document.getElementById(id).textContent.replace(/[^0-9]/g,'');window.TRIP_TOTALS={days:n('sDays'),countries:n('sCountries'),km:n('sKm')};}</script>
+<script src="play/trip.js"></script><script src="play/film.js"></script><script src="play/player.js"></script>
 </body>
 </html>
